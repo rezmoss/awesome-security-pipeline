@@ -274,6 +274,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "2d0b6ad97cf3a8b8436a00a1f4b07b3a56b92ca0",
+      "date": "2026-11-29",
+      "dependencies": 1296,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 167,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.26.0",
+      "in_binary": {
+        "dependencies": 10,
+        "records": 53,
+        "stdlib": 41,
+        "total": 45
+      },
+      "in_binary_new": 1,
+      "in_binary_resolved": 1,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 2,
+      "new_severe": 1,
+      "new_vulnerabilities": 2,
+      "osv_confirmed": 168,
+      "osv_only": 2,
+      "ref": "v3.23.1",
+      "release_changed": false,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": true,
+        "signature": null
+      },
+      "release_integrity": "immutable",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": null,
+      "scorecard_date": null,
+      "scorecard_note": "the OpenSSF public dataset entry is 284 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
+      "scorecard_source": null,
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 4,
+        "High": 88,
+        "Low": 19,
+        "Medium": 56,
+        "Negligible": 0,
+        "Unknown": 1
+      },
+      "vulnerable_packages": 56,
+      "workflow": {
+        "High": 4,
+        "Low": 0,
+        "Medium": 6,
+        "files": 25
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -287,8 +357,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "43786179934",
-        "sbom_sha256": "8d8c24ce4b66fd0a99223b9d059227c2e84552dea6d8b31dcd9bcd035ba64f12"
+        "run_id": "44991094649",
+        "sbom_sha256": "3d6929e2a4a24902ba96d4040fe0e07c44b18b020dfbf6ab659aef7dbc4458f4"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -305,8 +375,12 @@
       "distinct_version_changes": null,
       "downgraded": [],
       "file_changes": [],
-      "in_binary_new": [],
-      "in_binary_resolved": [],
+      "in_binary_new": [
+        "GO-2026-6974"
+      ],
+      "in_binary_resolved": [
+        "GO-2026-4602"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
       "kev_method": "snapshot difference",
@@ -316,46 +390,103 @@
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 0,
-      "new_severe": 0,
-      "new_vulnerabilities": [],
-      "previous_ref": "v3.23.1",
-      "release_changed": false,
-      "removed": [],
-      "removed_detail": [],
-      "resolved_advisories": 1,
-      "resolved_vulnerabilities": [
+      "new_advisories": 2,
+      "new_severe": 1,
+      "new_vulnerabilities": [
         {
           "aliases": [
-            "CVE-2026-93753"
+            "CVE-2026-128086",
+            "GHSA-rrfc-gjm9-cgrj"
           ],
-          "ecosystem": "npm",
-          "epss": null,
-          "epss_date": "2026-11-15T12:03:04Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-gcqx-w48m-w2h4",
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-128086",
+            "percentile": 0.43896,
+            "score": 0.00617
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "1.47.0"
+          ],
+          "id": "GO-2026-6975",
+          "in_binary": "package in binary",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.13",
-          "location": "website/yarn.lock",
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
           "locations": [
-            "website/yarn.lock"
+            "go.mod"
           ],
+          "new": {
+            "advisory": "published since last scan",
+            "modified": "2026-11-23T20:30:17.039860504Z",
+            "published": "2026-11-23T20:04:43Z",
+            "reason": "unchanged version"
+          },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-10-27T21:45:04.256048049Z",
-          "osv_published": "2026-09-18T18:31:44Z",
-          "package": "deepmerge",
-          "purl": "pkg:npm/deepmerge@4.2.2",
-          "severity": "Low",
-          "summary": "deepmerge mergeObject() allows prototype poisoning of returned objects",
-          "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
-          "version": "4.2.2"
+          "osv_modified": "2026-11-23T20:30:17.039860504Z",
+          "osv_published": "2026-11-23T20:04:43Z",
+          "package": "go.opentelemetry.io/otel",
+          "purl": "pkg:golang/go.opentelemetry.io/otel@v1.44.0",
+          "severity": "Medium",
+          "summary": "Memory allocation amplification in W3C baggage parsing in go.opentelemetry.io/otel",
+          "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj",
+          "version": "v1.44.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-39821"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-39821",
+            "percentile": 0.79467,
+            "score": 0.01834
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.57.0"
+          ],
+          "id": "GO-2026-5026",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "new": {
+            "advisory": "updated since last scan",
+            "modified": "2026-11-23T21:12:28.671130412Z",
+            "published": "2026-05-22T02:46:43Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-23T21:12:28.671130412Z",
+          "osv_published": "2026-05-22T02:46:43Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "High",
+          "summary": "The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an error. This behavior can lead to privilege escalation in programs using the idna pac",
+          "url": "https://go.dev/cl/767220",
+          "version": "v0.56.0"
         }
       ],
+      "previous_ref": "v3.23.1",
+      "release_changed": false,
+      "removed": [],
+      "removed_detail": [],
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": [],
       "still_affected_version_changed": [],
       "unknown_direction": [],
       "upgraded": [],
@@ -10779,7 +10910,7 @@
       "asset": "gator-v3.23.1-linux-amd64.tar.gz",
       "binary": "gator",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-11-11T02:51:11Z",
+      "db_last_modified": "2026-11-24T15:56:00Z",
       "findings": [
         {
           "aliases": [
@@ -10787,15 +10918,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27137",
-            "percentile": 0.52556,
-            "score": 0.00661
+            "percentile": 0.50629,
+            "score": 0.00738
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.1",
           "id": "GO-2026-4599",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-03-07T17:04:32Z",
           "module": "stdlib",
@@ -10809,15 +10940,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27138",
-            "percentile": 0.32895,
-            "score": 0.00382
+            "percentile": 0.21838,
+            "score": 0.00358
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.1",
           "id": "GO-2026-4600",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-03-07T17:04:32Z",
           "module": "stdlib",
@@ -10831,15 +10962,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-25679",
-            "percentile": 0.58372,
+            "percentile": 0.54693,
             "score": 0.00827
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.1",
           "id": "GO-2026-4601",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-03-06T21:03:42Z",
           "module": "stdlib",
@@ -10849,41 +10980,19 @@
         },
         {
           "aliases": [
-            "CVE-2026-27139"
-          ],
-          "epss": {
-            "cve": "CVE-2026-27139",
-            "percentile": 0.1247,
-            "score": 0.00219
-          },
-          "epss_date": "2026-11-21T12:00:24Z",
-          "fixed_version": "v1.26.1",
-          "id": "GO-2026-4602",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
-          "level": "symbol",
-          "modified": "2026-03-06T21:03:42Z",
-          "module": "stdlib",
-          "published": "2026-03-06T21:03:42Z",
-          "summary": "FileInfo can escape from a Root in os",
-          "version": "v1.26.0"
-        },
-        {
-          "aliases": [
             "CVE-2026-27142"
           ],
           "epss": {
             "cve": "CVE-2026-27142",
-            "percentile": 0.32025,
-            "score": 0.00374
+            "percentile": 0.2545,
+            "score": 0.00396
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.1",
           "id": "GO-2026-4603",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-03-06T21:03:42Z",
           "module": "stdlib",
@@ -10897,15 +11006,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32289",
-            "percentile": 0.225,
-            "score": 0.00295
+            "percentile": 0.21417,
+            "score": 0.00353
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4865",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -10919,15 +11028,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33810",
-            "percentile": 0.28753,
-            "score": 0.00346
+            "percentile": 0.28453,
+            "score": 0.00424
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4866",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -10941,15 +11050,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32288",
-            "percentile": 0.22498,
-            "score": 0.00295
+            "percentile": 0.05194,
+            "score": 0.00194
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4869",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -10963,15 +11072,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32283",
-            "percentile": 0.50106,
-            "score": 0.00609
+            "percentile": 0.44252,
+            "score": 0.00623
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4870",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -10985,15 +11094,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33814",
-            "percentile": 0.58768,
+            "percentile": 0.55249,
             "score": 0.0084
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4918",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11007,15 +11116,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32281",
-            "percentile": 0.30544,
+            "percentile": 0.22185,
             "score": 0.00361
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4946",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -11029,15 +11138,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32280",
-            "percentile": 0.50923,
+            "percentile": 0.44402,
             "score": 0.00626
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4947",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -11051,15 +11160,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39836",
-            "percentile": 0.51245,
-            "score": 0.00633
+            "percentile": 0.4407,
+            "score": 0.0062
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4971",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11073,15 +11182,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42499",
-            "percentile": 0.57416,
-            "score": 0.00798
+            "percentile": 0.56415,
+            "score": 0.00868
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4977",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11095,15 +11204,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39826",
-            "percentile": 0.31697,
-            "score": 0.00371
+            "percentile": 0.25117,
+            "score": 0.00393
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4980",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11117,15 +11226,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33811",
-            "percentile": 0.59846,
+            "percentile": 0.56706,
             "score": 0.00875
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4981",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11139,15 +11248,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39823",
-            "percentile": 0.24813,
-            "score": 0.00314
+            "percentile": 0.18978,
+            "score": 0.00333
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4982",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11161,15 +11270,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39820",
-            "percentile": 0.56952,
-            "score": 0.00784
+            "percentile": 0.56414,
+            "score": 0.00868
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4986",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11183,17 +11292,17 @@
           ],
           "epss": {
             "cve": "CVE-2026-39821",
-            "percentile": 0.79447,
+            "percentile": 0.79467,
             "score": 0.01834
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-5026",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
-          "modified": "2026-08-21T20:38:00Z",
+          "modified": "2026-11-23T20:03:04Z",
           "module": "stdlib",
           "published": "2026-05-22T02:46:43Z",
           "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna",
@@ -11205,15 +11314,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27145",
-            "percentile": 0.45234,
+            "percentile": 0.37777,
             "score": 0.00523
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.4",
           "id": "GO-2026-5037",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-06-02T21:39:47Z",
           "module": "stdlib",
@@ -11227,15 +11336,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42504",
-            "percentile": 0.46291,
+            "percentile": 0.38981,
             "score": 0.0054
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.4",
           "id": "GO-2026-5038",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-06-02T21:39:47Z",
           "module": "stdlib",
@@ -11249,15 +11358,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42507",
-            "percentile": 0.31617,
-            "score": 0.0037
+            "percentile": 0.27053,
+            "score": 0.00412
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.4",
           "id": "GO-2026-5039",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-06-02T21:39:47Z",
           "module": "stdlib",
@@ -11271,15 +11380,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42505",
-            "percentile": 0.32966,
-            "score": 0.00382
+            "percentile": 0.27136,
+            "score": 0.00413
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.5",
           "id": "GO-2026-5856",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-07-07T21:34:47Z",
           "module": "stdlib",
@@ -11293,15 +11402,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-46600",
-            "percentile": 0.46852,
-            "score": 0.00549
+            "percentile": 0.44666,
+            "score": 0.0063
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-5942",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-08-14T15:30:22Z",
           "module": "stdlib",
@@ -11315,15 +11424,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33818",
-            "percentile": 0.47948,
+            "percentile": 0.40908,
             "score": 0.00568
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-5972",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -11337,15 +11446,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56859",
-            "percentile": 0.47947,
+            "percentile": 0.40908,
             "score": 0.00568
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-6088",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -11359,15 +11468,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56862",
-            "percentile": 0.47948,
+            "percentile": 0.40908,
             "score": 0.00568
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-6090",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -11381,15 +11490,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56858",
-            "percentile": 0.24216,
+            "percentile": 0.16306,
             "score": 0.0031
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-6091",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -11403,15 +11512,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56860",
-            "percentile": 0.46901,
+            "percentile": 0.39732,
             "score": 0.0055
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-6218",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -11425,15 +11534,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-94448",
-            "percentile": 0.21748,
-            "score": 0.00289
+            "percentile": 0.19718,
+            "score": 0.00338
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6599",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11447,15 +11556,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97030",
-            "percentile": 0.21749,
-            "score": 0.00289
+            "percentile": 0.19721,
+            "score": 0.00338
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6600",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11469,15 +11578,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78659",
-            "percentile": 0.591,
+            "percentile": 0.55716,
             "score": 0.00851
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6603",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11491,15 +11600,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56866",
-            "percentile": 0.49817,
-            "score": 0.00604
+            "percentile": 0.45764,
+            "score": 0.00648
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6605",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11513,15 +11622,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97031",
-            "percentile": 0.58588,
-            "score": 0.00835
+            "percentile": 0.49548,
+            "score": 0.00716
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6607",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11535,15 +11644,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-94440",
-            "percentile": 0.54264,
+            "percentile": 0.49032,
             "score": 0.00706
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6608",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11557,15 +11666,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78660",
-            "percentile": 0.45199,
+            "percentile": 0.37745,
             "score": 0.00523
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6610",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11579,15 +11688,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78669",
-            "percentile": 0.58012,
+            "percentile": 0.5414,
             "score": 0.00817
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6611",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11601,15 +11710,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78663",
-            "percentile": 0.58355,
-            "score": 0.00827
+            "percentile": 0.63027,
+            "score": 0.01032
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6612",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11623,15 +11732,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-94439",
-            "percentile": 0.50456,
-            "score": 0.00616
+            "percentile": 0.45764,
+            "score": 0.00648
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6613",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11645,15 +11754,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97032",
-            "percentile": 0.52144,
-            "score": 0.00651
+            "percentile": 0.50227,
+            "score": 0.00729
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6617",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -11667,15 +11776,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-111943",
-            "percentile": 0.43772,
+            "percentile": 0.35935,
             "score": 0.00501
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.10",
           "id": "GO-2026-6809",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-21T00:27:29Z",
           "module": "stdlib",
@@ -11689,15 +11798,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97054",
-            "percentile": 0.42192,
+            "percentile": 0.33768,
             "score": 0.00479
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.11",
           "id": "GO-2026-6859",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-11-11T02:51:11Z",
           "module": "stdlib",
@@ -11712,18 +11821,64 @@
           ],
           "epss": {
             "cve": "CVE-2026-81870",
-            "percentile": 0.18677,
-            "score": 0.00266
+            "percentile": 0.05279,
+            "score": 0.00195
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "",
           "id": "GO-2026-6505",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-01T20:23:56Z",
           "module": "go.opentelemetry.io/otel",
+          "published": "2026-10-01T20:23:56Z",
+          "summary": "OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs in go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+          "version": "v1.44.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-128085",
+            "GHSA-q7gw-24fr-5p69"
+          ],
+          "epss": {
+            "cve": "CVE-2026-128085",
+            "percentile": 0.37857,
+            "score": 0.00524
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "",
+          "id": "GO-2026-6974",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "symbol",
+          "modified": "2026-11-23T20:04:43Z",
+          "module": "go.opentelemetry.io/otel",
+          "published": "2026-11-23T20:04:43Z",
+          "summary": "AttributeValueLengthLimit bypass via U+FFFD runes in go.opentelemetry.io/otel/sdk",
+          "version": "v1.44.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-81870",
+            "GHSA-8wmf-6v46-5gfg"
+          ],
+          "epss": {
+            "cve": "CVE-2026-81870",
+            "percentile": 0.05279,
+            "score": 0.00195
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v1.45.0",
+          "id": "GO-2026-6505",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "symbol",
+          "modified": "2026-10-01T20:23:56Z",
+          "module": "go.opentelemetry.io/otel/sdk",
           "published": "2026-10-01T20:23:56Z",
           "summary": "OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs in go.opentelemetry.io/otel/exporters/otlp/otlptrace",
           "version": "v1.44.0"
@@ -11735,21 +11890,43 @@
           ],
           "epss": {
             "cve": "CVE-2026-81870",
-            "percentile": 0.18677,
-            "score": 0.00266
+            "percentile": 0.05279,
+            "score": 0.00195
           },
-          "epss_date": "2026-11-21T12:00:24Z",
-          "fixed_version": "v1.45.0",
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "",
           "id": "GO-2026-6505",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-01T20:23:56Z",
-          "module": "go.opentelemetry.io/otel/sdk",
+          "module": "go.opentelemetry.io/otel/sdk/metric",
           "published": "2026-10-01T20:23:56Z",
           "summary": "OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs in go.opentelemetry.io/otel/exporters/otlp/otlptrace",
           "version": "v1.44.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-39821"
+          ],
+          "epss": {
+            "cve": "CVE-2026-39821",
+            "percentile": 0.79467,
+            "score": 0.01834
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v0.57.0",
+          "id": "GO-2026-5026",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "symbol",
+          "modified": "2026-11-23T20:03:04Z",
+          "module": "golang.org/x/net",
+          "published": "2026-05-22T02:46:43Z",
+          "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna",
+          "version": "v0.56.0"
         },
         {
           "aliases": [
@@ -11757,15 +11934,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78659",
-            "percentile": 0.591,
+            "percentile": 0.55716,
             "score": 0.00851
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6603",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -11779,15 +11956,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78660",
-            "percentile": 0.45199,
+            "percentile": 0.37745,
             "score": 0.00523
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6610",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -11801,15 +11978,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78669",
-            "percentile": 0.58012,
+            "percentile": 0.5414,
             "score": 0.00817
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6611",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -11823,15 +12000,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78663",
-            "percentile": 0.58355,
-            "score": 0.00827
+            "percentile": 0.63027,
+            "score": 0.01032
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6612",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -11845,15 +12022,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97032",
-            "percentile": 0.52144,
-            "score": 0.00651
+            "percentile": 0.50227,
+            "score": 0.00729
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6617",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -11868,15 +12045,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-84304",
-            "percentile": 0.50072,
+            "percentile": 0.43331,
             "score": 0.00609
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.83.1",
           "id": "GO-2026-6348",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-09-15T18:39:25Z",
           "module": "google.golang.org/grpc",
@@ -11891,15 +12068,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-84445",
-            "percentile": 0.51647,
+            "percentile": 0.45337,
             "score": 0.00641
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.82.2",
           "id": "GO-2026-6443",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-10-06T21:18:54Z",
           "module": "google.golang.org/grpc",
@@ -11909,19 +12086,41 @@
         },
         {
           "aliases": [
+            "CVE-2026-27139"
+          ],
+          "epss": {
+            "cve": "CVE-2026-27139",
+            "percentile": 0.01259,
+            "score": 0.0013
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v1.26.1",
+          "id": "GO-2026-4602",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "package",
+          "modified": "2026-11-23T20:03:16Z",
+          "module": "stdlib",
+          "published": "2026-03-06T21:03:42Z",
+          "summary": "FileInfo can escape from a Root in os",
+          "version": "v1.26.0"
+        },
+        {
+          "aliases": [
             "CVE-2026-32282"
           ],
           "epss": {
             "cve": "CVE-2026-32282",
-            "percentile": 0.22679,
-            "score": 0.00297
+            "percentile": 0.04569,
+            "score": 0.00182
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.2",
           "id": "GO-2026-4864",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "package",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -11935,15 +12134,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39822",
-            "percentile": 0.14202,
-            "score": 0.00232
+            "percentile": 0.04585,
+            "score": 0.00182
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.5",
           "id": "GO-2026-4970",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "package",
           "modified": "2026-07-07T21:34:47Z",
           "module": "stdlib",
@@ -11957,15 +12156,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39825",
-            "percentile": 0.33906,
-            "score": 0.0039
+            "percentile": 0.27136,
+            "score": 0.00413
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.3",
           "id": "GO-2026-4976",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "package",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -11979,15 +12178,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56853",
-            "percentile": 0.47948,
+            "percentile": 0.40908,
             "score": 0.00568
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.6",
           "id": "GO-2026-6089",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "package",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -12001,15 +12200,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78667",
-            "percentile": 0.52639,
+            "percentile": 0.46683,
             "score": 0.00663
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6609",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "package",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -12019,20 +12218,43 @@
         },
         {
           "aliases": [
+            "CVE-2026-128086",
+            "GHSA-rrfc-gjm9-cgrj"
+          ],
+          "epss": {
+            "cve": "CVE-2026-128086",
+            "percentile": 0.43896,
+            "score": 0.00617
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v1.47.0",
+          "id": "GO-2026-6975",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "package",
+          "modified": "2026-11-23T20:04:43Z",
+          "module": "go.opentelemetry.io/otel",
+          "published": "2026-11-23T20:04:43Z",
+          "summary": "Memory allocation amplification in W3C baggage parsing in go.opentelemetry.io/otel",
+          "version": "v1.44.0"
+        },
+        {
+          "aliases": [
             "CVE-2026-81870",
             "GHSA-8wmf-6v46-5gfg"
           ],
           "epss": {
             "cve": "CVE-2026-81870",
-            "percentile": 0.18677,
-            "score": 0.00266
+            "percentile": 0.05279,
+            "score": 0.00195
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.45.0",
           "id": "GO-2026-6505",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-01T20:23:56Z",
           "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
@@ -12047,15 +12269,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-81870",
-            "percentile": 0.18677,
-            "score": 0.00266
+            "percentile": 0.05279,
+            "score": 0.00195
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.45.0",
           "id": "GO-2026-6505",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-01T20:23:56Z",
           "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
@@ -12064,14 +12286,60 @@
           "version": "v1.44.0"
         },
         {
+          "aliases": [
+            "CVE-2026-128085",
+            "GHSA-q7gw-24fr-5p69"
+          ],
+          "epss": {
+            "cve": "CVE-2026-128085",
+            "percentile": 0.37857,
+            "score": 0.00524
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v1.47.0",
+          "id": "GO-2026-6974",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "module",
+          "modified": "2026-11-23T20:04:43Z",
+          "module": "go.opentelemetry.io/otel/sdk",
+          "published": "2026-11-23T20:04:43Z",
+          "summary": "AttributeValueLengthLimit bypass via U+FFFD runes in go.opentelemetry.io/otel/sdk",
+          "version": "v1.44.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-128085",
+            "GHSA-q7gw-24fr-5p69"
+          ],
+          "epss": {
+            "cve": "CVE-2026-128085",
+            "percentile": 0.37857,
+            "score": 0.00524
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v1.47.0",
+          "id": "GO-2026-6974",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "module",
+          "modified": "2026-11-23T20:04:43Z",
+          "module": "go.opentelemetry.io/otel/trace",
+          "published": "2026-11-23T20:04:43Z",
+          "summary": "AttributeValueLengthLimit bypass via U+FFFD runes in go.opentelemetry.io/otel/sdk",
+          "version": "v1.44.0"
+        },
+        {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.58.1-0.20261009181718-2f1f834330b2",
           "id": "GO-2026-5932",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-11-02T22:01:43Z",
           "module": "golang.org/x/crypto",
@@ -12085,15 +12353,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56854",
-            "percentile": 0.39555,
+            "percentile": 0.30677,
             "score": 0.00446
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-6303",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-08-28T14:47:45Z",
           "module": "golang.org/x/crypto",
@@ -12107,15 +12375,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78662",
-            "percentile": 0.366,
+            "percentile": 0.27522,
             "score": 0.00415
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.56.0",
           "id": "GO-2026-6354",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-09-02T19:12:04Z",
           "module": "golang.org/x/crypto",
@@ -12129,15 +12397,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56855",
-            "percentile": 0.43073,
+            "percentile": 0.35117,
             "score": 0.00491
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.56.0",
           "id": "GO-2026-6355",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-09-02T19:12:04Z",
           "module": "golang.org/x/crypto",
@@ -12151,15 +12419,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78661",
-            "percentile": 0.42319,
+            "percentile": 0.33963,
             "score": 0.00481
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.62.0",
           "id": "GO-2026-6860",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-27T21:16:18Z",
           "module": "golang.org/x/net",
@@ -12173,15 +12441,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97045",
-            "percentile": 0.25674,
-            "score": 0.00322
+            "percentile": 0.19722,
+            "score": 0.00338
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.62.0",
           "id": "GO-2026-6866",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-27T21:16:18Z",
           "module": "golang.org/x/net",
@@ -12195,15 +12463,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56851",
-            "percentile": 0.41104,
-            "score": 0.00466
+            "percentile": 0.43354,
+            "score": 0.00609
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.41.0",
           "id": "GO-2026-6629",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-07T14:09:43Z",
           "module": "golang.org/x/text",
@@ -12218,15 +12486,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-84303",
-            "percentile": 0.24395,
+            "percentile": 0.16449,
             "score": 0.00311
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.83.1",
           "id": "GO-2026-6441",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-09-15T18:39:25Z",
           "module": "google.golang.org/grpc",
@@ -12280,11 +12548,11 @@
     ],
     "name": "gatekeeper",
     "osv": {
-      "advisories": 168,
+      "advisories": 170,
       "available": true,
-      "confirmed": 166,
+      "confirmed": 168,
       "coverage": {
-        "confirmed": 166
+        "confirmed": 168
       },
       "osv_only": [
         {
@@ -12322,7 +12590,7 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-22T05:55:55+00:00",
+      "queried_at": "2026-11-29T05:54:56+00:00",
       "states": {}
     },
     "ref": "v3.23.1",
@@ -12350,12 +12618,12 @@
     },
     "released_at": "2026-08-27T22:03:10Z",
     "repository": "open-policy-agent/gatekeeper",
-    "sbom_sha256": "3d6929e2a4a24902ba96d4040fe0e07c44b18b020dfbf6ab659aef7dbc4458f4",
+    "sbom_sha256": "a20369c70078185837c2602e1b81ffa079c47209be6f9f2e73acb8702b889d1a",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "43786179934"
+        "run_id": "44991094649"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
@@ -12399,13 +12667,13 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "8d8c24ce4b66fd0a99223b9d059227c2e84552dea6d8b31dcd9bcd035ba64f12",
+      "previous_sbom_sha256": "3d6929e2a4a24902ba96d4040fe0e07c44b18b020dfbf6ab659aef7dbc4458f4",
       "removed": 0,
-      "sbom_sha256": "3d6929e2a4a24902ba96d4040fe0e07c44b18b020dfbf6ab659aef7dbc4458f4"
+      "sbom_sha256": "a20369c70078185837c2602e1b81ffa079c47209be6f9f2e73acb8702b889d1a"
     },
-    "scanned_at": "2026-11-22T05:55:48+00:00",
+    "scanned_at": "2026-11-29T05:54:50+00:00",
     "scorecard": null,
-    "scorecard_note": "the OpenSSF public dataset entry is 277 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
+    "scorecard_note": "the OpenSSF public dataset entry is 284 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
     "vulnerabilities": [
       {
         "aliases": [
@@ -12414,10 +12682,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78663",
-          "percentile": 0.58355,
-          "score": 0.00827
+          "percentile": 0.63027,
+          "score": 0.01032
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -12426,7 +12694,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -12435,7 +12703,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:14.440833902Z",
+        "osv_modified": "2026-11-23T21:12:28.295006823Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.56.0",
@@ -12451,10 +12719,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-90711",
-          "percentile": 0.17798,
-          "score": 0.0026
+          "percentile": 0.189,
+          "score": 0.00332
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.0.8"
@@ -12462,7 +12730,7 @@
         "id": "GHSA-jqcg-44mw-7w3h",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12487,10 +12755,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-102422",
-          "percentile": 0.42238,
-          "score": 0.0048
+          "percentile": 0.48268,
+          "score": 0.00692
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.11.0"
@@ -12498,7 +12766,7 @@
         "id": "GHSA-pqg4-j6r4-53mv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12523,10 +12791,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-54466",
-          "percentile": 0.32702,
+          "percentile": 0.23866,
           "score": 0.0038
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.7.5"
@@ -12534,7 +12802,7 @@
         "id": "GHSA-xv26-6w52-cph6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12559,10 +12827,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-44495",
-          "percentile": 0.59212,
-          "score": 0.00854
+          "percentile": 0.63334,
+          "score": 0.01041
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -12570,7 +12838,7 @@
         "id": "GHSA-3g43-6gmg-66jw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12595,10 +12863,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-25639",
-          "percentile": 0.86606,
-          "score": 0.02759
+          "percentile": 0.82561,
+          "score": 0.0212
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.30.3"
@@ -12606,7 +12874,7 @@
         "id": "GHSA-43fc-jf86-j433",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12631,10 +12899,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42035",
-          "percentile": 0.36823,
-          "score": 0.00417
+          "percentile": 0.28446,
+          "score": 0.00424
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -12642,7 +12910,7 @@
         "id": "GHSA-6chq-wfr3-2hj9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12667,10 +12935,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-44496",
-          "percentile": 0.92877,
-          "score": 0.05405
+          "percentile": 0.60417,
+          "score": 0.00966
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.32.0"
@@ -12678,7 +12946,7 @@
         "id": "GHSA-hfxv-24rg-xrqf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12703,10 +12971,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-44486",
-          "percentile": 0.47002,
-          "score": 0.00552
+          "percentile": 0.51624,
+          "score": 0.0076
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.32.0"
@@ -12714,7 +12982,7 @@
         "id": "GHSA-j5f8-grm9-p9fc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12739,10 +13007,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-27152",
-          "percentile": 0.57229,
-          "score": 0.00792
+          "percentile": 0.51198,
+          "score": 0.0075
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.30.0"
@@ -12750,7 +13018,7 @@
         "id": "GHSA-jr5f-v2jv-69x6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12775,10 +13043,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-44487",
-          "percentile": 0.53658,
-          "score": 0.00689
+          "percentile": 0.51624,
+          "score": 0.0076
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.32.0"
@@ -12786,7 +13054,7 @@
         "id": "GHSA-p92q-9vqr-4j8v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12811,10 +13079,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42033",
-          "percentile": 0.60509,
-          "score": 0.00899
+          "percentile": 0.6807,
+          "score": 0.01198
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -12822,7 +13090,7 @@
         "id": "GHSA-pf86-5x62-jrwf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12847,10 +13115,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-44492",
-          "percentile": 0.96281,
-          "score": 0.1228
+          "percentile": 0.52584,
+          "score": 0.00783
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.32.0"
@@ -12858,7 +13126,7 @@
         "id": "GHSA-pjwm-pj3p-43mv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12883,10 +13151,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42043",
-          "percentile": 0.54958,
-          "score": 0.00724
+          "percentile": 0.42914,
+          "score": 0.00602
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -12894,7 +13162,7 @@
         "id": "GHSA-pmwg-cvhr-8vh7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12919,10 +13187,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-111181",
-          "percentile": 0.33641,
-          "score": 0.00388
+          "percentile": 0.3475,
+          "score": 0.00488
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.20.9"
@@ -12930,7 +13198,7 @@
         "id": "GHSA-27r3-jxmh-p828",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12955,10 +13223,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-13149",
-          "percentile": 0.30852,
-          "score": 0.00364
+          "percentile": 0.30567,
+          "score": 0.00445
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.16"
@@ -12966,7 +13234,7 @@
         "id": "GHSA-3jxr-9vmj-r5cp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -12991,10 +13259,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-102276",
-          "percentile": 0.43044,
+          "percentile": 0.35086,
           "score": 0.00491
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.19"
@@ -13002,7 +13270,7 @@
         "id": "GHSA-6j4f-fj2g-mc7p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13027,10 +13295,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-14257",
-          "percentile": 0.5175,
-          "score": 0.00643
+          "percentile": 0.55269,
+          "score": 0.00841
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.17"
@@ -13038,7 +13306,7 @@
         "id": "GHSA-mh99-v99m-4gvg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13063,10 +13331,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-102278",
-          "percentile": 0.43044,
+          "percentile": 0.35087,
           "score": 0.00491
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.20"
@@ -13074,7 +13342,7 @@
         "id": "GHSA-qhr7-859c-m2p7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13099,10 +13367,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-69152",
-          "percentile": 0.48143,
-          "score": 0.00571
+          "percentile": 0.51093,
+          "score": 0.00748
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.18"
@@ -13110,7 +13378,7 @@
         "id": "GHSA-rgw5-rvv9-x895",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13135,10 +13403,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73088",
-          "percentile": 0.52419,
+          "percentile": 0.46357,
           "score": 0.00658
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.28.7"
@@ -13146,7 +13414,7 @@
         "id": "GHSA-73wf-gq98-2v4g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13171,10 +13439,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73088",
-          "percentile": 0.52419,
+          "percentile": 0.46357,
           "score": 0.00658
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.28.7"
@@ -13182,7 +13450,7 @@
         "id": "GHSA-73wf-gq98-2v4g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13207,10 +13475,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73088",
-          "percentile": 0.52419,
+          "percentile": 0.46357,
           "score": 0.00658
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.28.7"
@@ -13218,7 +13486,7 @@
         "id": "GHSA-73wf-gq98-2v4g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13243,10 +13511,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73089",
-          "percentile": 0.52309,
+          "percentile": 0.46227,
           "score": 0.00655
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.28.7"
@@ -13254,7 +13522,7 @@
         "id": "GHSA-c83g-rgw3-j3cx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13279,10 +13547,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73089",
-          "percentile": 0.52309,
+          "percentile": 0.46227,
           "score": 0.00655
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.28.7"
@@ -13290,7 +13558,7 @@
         "id": "GHSA-c83g-rgw3-j3cx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13315,10 +13583,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73089",
-          "percentile": 0.52309,
+          "percentile": 0.46227,
           "score": 0.00655
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.28.7"
@@ -13326,7 +13594,7 @@
         "id": "GHSA-c83g-rgw3-j3cx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13351,10 +13619,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-87776",
-          "percentile": 0.42068,
-          "score": 0.00477
+          "percentile": 0.43244,
+          "score": 0.00608
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.8.2"
@@ -13362,7 +13630,7 @@
         "id": "GHSA-vc2v-76pw-4v95",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13387,10 +13655,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-13676",
-          "percentile": 0.538,
+          "percentile": 0.48285,
           "score": 0.00692
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.3"
@@ -13398,7 +13666,7 @@
         "id": "GHSA-4c8g-83qw-93j6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13423,10 +13691,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-18446",
-          "percentile": 0.32703,
+          "percentile": 0.23865,
           "score": 0.0038
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.5"
@@ -13434,7 +13702,7 @@
         "id": "GHSA-7p8r-x3mc-p8w7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13459,10 +13727,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-75975",
-          "percentile": 0.12591,
-          "score": 0.0022
+          "percentile": 0.23633,
+          "score": 0.00377
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.6"
@@ -13470,7 +13738,7 @@
         "id": "GHSA-f65p-4m7j-42xc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13495,10 +13763,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-75899",
-          "percentile": 0.12591,
-          "score": 0.0022
+          "percentile": 0.23632,
+          "score": 0.00377
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.6"
@@ -13506,7 +13774,7 @@
         "id": "GHSA-fph4-wmhf-6fwf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13531,10 +13799,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-76172",
-          "percentile": 0.14161,
-          "score": 0.00232
+          "percentile": 0.25625,
+          "score": 0.00398
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.6"
@@ -13542,7 +13810,7 @@
         "id": "GHSA-jqff-g426-hqxp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13567,10 +13835,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84292",
-          "percentile": 0.15101,
-          "score": 0.00239
+          "percentile": 0.23866,
+          "score": 0.0038
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.7"
@@ -13578,7 +13846,7 @@
         "id": "GHSA-qw65-cvwx-89v3",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13603,10 +13871,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-16221",
-          "percentile": 0.38619,
+          "percentile": 0.2975,
           "score": 0.00436
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.4"
@@ -13614,7 +13882,7 @@
         "id": "GHSA-v2hh-gcrm-f6hx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13639,10 +13907,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-111755",
-          "percentile": 0.41561,
-          "score": 0.00471
+          "percentile": 0.36463,
+          "score": 0.00507
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.16.1"
@@ -13650,7 +13918,7 @@
         "id": "GHSA-8r9p-f939-6h3c",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13675,10 +13943,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-116689",
-          "percentile": 0.1893,
-          "score": 0.00266
+          "percentile": 0.28998,
+          "score": 0.0043
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.16.2"
@@ -13686,7 +13954,7 @@
         "id": "GHSA-mrwp-f3q8-3g9p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13711,10 +13979,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-111756",
-          "percentile": 0.41561,
-          "score": 0.00471
+          "percentile": 0.36463,
+          "score": 0.00507
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.16.1"
@@ -13722,7 +13990,7 @@
         "id": "GHSA-q3jh-wrc6-jgq8",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -13747,10 +14015,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56854",
-          "percentile": 0.39555,
+          "percentile": 0.30677,
           "score": 0.00446
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -13759,7 +14027,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13784,10 +14052,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78662",
-          "percentile": 0.366,
+          "percentile": 0.27522,
           "score": 0.00415
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.56.0"
@@ -13796,7 +14064,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13821,10 +14089,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56855",
-          "percentile": 0.43073,
+          "percentile": 0.35117,
           "score": 0.00491
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.56.0"
@@ -13833,7 +14101,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13842,7 +14110,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:14.167817306Z",
+        "osv_modified": "2026-11-23T21:12:30.007987498Z",
         "osv_published": "2026-09-02T19:12:04Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.53.0",
@@ -13853,24 +14121,24 @@
       },
       {
         "aliases": [
-          "CVE-2026-78659"
+          "CVE-2026-39821"
         ],
         "ecosystem": "golang",
         "epss": {
-          "cve": "CVE-2026-78659",
-          "percentile": 0.591,
-          "score": 0.00851
+          "cve": "CVE-2026-39821",
+          "percentile": 0.79467,
+          "score": 0.01834
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
-          "0.60.0"
+          "0.57.0"
         ],
-        "id": "GO-2026-6603",
+        "id": "GO-2026-5026",
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13879,7 +14147,44 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:13.462737073Z",
+        "osv_modified": "2026-11-23T21:12:28.671130412Z",
+        "osv_published": "2026-05-22T02:46:43Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+        "severity": "High",
+        "summary": "The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an error. This behavior can lead to privilege escalation in programs using the idna pac",
+        "url": "https://go.dev/cl/767220",
+        "version": "v0.56.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-78659"
+        ],
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-78659",
+          "percentile": 0.55716,
+          "score": 0.00851
+        },
+        "epss_date": "2026-11-28T12:00:21Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.60.0"
+        ],
+        "id": "GO-2026-6603",
+        "in_binary": "vulnerable code in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.11.27",
+        "location": "go.mod",
+        "locations": [
+          "go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-11-25T10:42:40.640138137Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.56.0",
@@ -13895,10 +14200,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78660",
-          "percentile": 0.45199,
+          "percentile": 0.37745,
           "score": 0.00523
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -13907,7 +14212,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13916,7 +14221,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:14.502576208Z",
+        "osv_modified": "2026-11-26T10:57:27.006307313Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.56.0",
@@ -13932,10 +14237,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78669",
-          "percentile": 0.58012,
+          "percentile": 0.5414,
           "score": 0.00817
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -13944,7 +14249,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13953,7 +14258,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:14.349122729Z",
+        "osv_modified": "2026-11-25T10:42:40.818562830Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.56.0",
@@ -13969,10 +14274,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97032",
-          "percentile": 0.52144,
-          "score": 0.00651
+          "percentile": 0.50227,
+          "score": 0.00729
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -13981,7 +14286,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -13990,7 +14295,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:14.222191133Z",
+        "osv_modified": "2026-11-23T21:12:28.960393562Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.56.0",
@@ -14006,10 +14311,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78661",
-          "percentile": 0.42319,
+          "percentile": 0.33963,
           "score": 0.00481
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -14018,7 +14323,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -14043,10 +14348,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56851",
-          "percentile": 0.41104,
-          "score": 0.00466
+          "percentile": 0.43354,
+          "score": 0.00609
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.41.0"
@@ -14055,7 +14360,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -14064,7 +14369,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-14T13:12:14.100810021Z",
+        "osv_modified": "2026-11-23T21:12:29.495073874Z",
         "osv_published": "2026-10-07T14:09:43Z",
         "package": "golang.org/x/text",
         "purl": "pkg:golang/golang.org/x/text@v0.39.0",
@@ -14080,10 +14385,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-84445",
-          "percentile": 0.51647,
+          "percentile": 0.45337,
           "score": 0.00641
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.82.2"
@@ -14092,7 +14397,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -14117,10 +14422,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-84304",
-          "percentile": 0.50072,
+          "percentile": 0.43331,
           "score": 0.00609
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.83.1"
@@ -14129,7 +14434,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -14154,10 +14459,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-71330",
-          "percentile": 0.38026,
-          "score": 0.0043
+          "percentile": 0.51463,
+          "score": 0.00756
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.0.3"
@@ -14165,7 +14470,7 @@
         "id": "GHSA-w3rx-r6r6-pgpr",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14190,10 +14495,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118772",
-          "percentile": 0.48142,
-          "score": 0.00571
+          "percentile": 0.48745,
+          "score": 0.007
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "17.13.9"
@@ -14201,7 +14506,7 @@
         "id": "GHSA-4528-x5fx-h6hg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14226,10 +14531,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-92599",
-          "percentile": 0.48682,
+          "percentile": 0.41797,
           "score": 0.00582
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "17.13.7"
@@ -14237,7 +14542,7 @@
         "id": "GHSA-6h2x-m376-mqjq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14262,10 +14567,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84375",
-          "percentile": 0.46362,
-          "score": 0.00541
+          "percentile": 0.49591,
+          "score": 0.00716
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.15.2"
@@ -14273,7 +14578,7 @@
         "id": "GHSA-2883-xcg3-v3hh",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14298,10 +14603,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84375",
-          "percentile": 0.46362,
-          "score": 0.00541
+          "percentile": 0.49591,
+          "score": 0.00716
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.3.2"
@@ -14309,7 +14614,7 @@
         "id": "GHSA-2883-xcg3-v3hh",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14334,10 +14639,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-59869",
-          "percentile": 0.48871,
-          "score": 0.00585
+          "percentile": 0.37334,
+          "score": 0.00517
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.15.0"
@@ -14345,7 +14650,7 @@
         "id": "GHSA-52cp-r559-cp3m",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14370,10 +14675,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-59869",
-          "percentile": 0.48871,
-          "score": 0.00585
+          "percentile": 0.37334,
+          "score": 0.00517
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.3.0"
@@ -14381,7 +14686,7 @@
         "id": "GHSA-52cp-r559-cp3m",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14403,7 +14708,7 @@
         "aliases": [],
         "ecosystem": "npm",
         "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.15.1"
@@ -14411,7 +14716,7 @@
         "id": "GHSA-5p4m-2wfm-xmqj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14433,7 +14738,7 @@
         "aliases": [],
         "ecosystem": "npm",
         "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.3.1"
@@ -14441,7 +14746,7 @@
         "id": "GHSA-5p4m-2wfm-xmqj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14466,10 +14771,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2022-37603",
-          "percentile": 0.86297,
-          "score": 0.02702
+          "percentile": 0.85171,
+          "score": 0.02458
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.1"
@@ -14477,7 +14782,7 @@
         "id": "GHSA-3rfm-jhwj-7488",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14502,10 +14807,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2022-37599",
-          "percentile": 0.86625,
-          "score": 0.02761
+          "percentile": 0.84234,
+          "score": 0.02325
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.1"
@@ -14513,7 +14818,7 @@
         "id": "GHSA-hhq3-ff78-jv3g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14538,10 +14843,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-27904",
-          "percentile": 0.45364,
-          "score": 0.00525
+          "percentile": 0.42928,
+          "score": 0.00602
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.4"
@@ -14549,7 +14854,7 @@
         "id": "GHSA-23c5-xmqv-rm74",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14574,10 +14879,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-27904",
-          "percentile": 0.45364,
-          "score": 0.00525
+          "percentile": 0.42928,
+          "score": 0.00602
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.4"
@@ -14585,7 +14890,7 @@
         "id": "GHSA-23c5-xmqv-rm74",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14610,10 +14915,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-26996",
-          "percentile": 0.47987,
-          "score": 0.00569
+          "percentile": 0.45184,
+          "score": 0.00638
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.3"
@@ -14621,7 +14926,7 @@
         "id": "GHSA-3ppc-4f35-3m26",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14646,10 +14951,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-26996",
-          "percentile": 0.47987,
-          "score": 0.00569
+          "percentile": 0.45184,
+          "score": 0.00638
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.3"
@@ -14657,7 +14962,7 @@
         "id": "GHSA-3ppc-4f35-3m26",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14682,10 +14987,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-27903",
-          "percentile": 0.48379,
-          "score": 0.00576
+          "percentile": 0.52612,
+          "score": 0.00784
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.3"
@@ -14693,7 +14998,7 @@
         "id": "GHSA-7r86-cg39-jmmj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14718,10 +15023,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-27903",
-          "percentile": 0.48379,
-          "score": 0.00576
+          "percentile": 0.52612,
+          "score": 0.00784
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.3"
@@ -14729,7 +15034,7 @@
         "id": "GHSA-7r86-cg39-jmmj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14754,10 +15059,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2022-3517",
-          "percentile": 0.83556,
-          "score": 0.02279
+          "percentile": 0.8381,
+          "score": 0.02274
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.0.5"
@@ -14765,7 +15070,7 @@
         "id": "GHSA-f8q6-p94x-37v3",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14790,10 +15095,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-67214",
-          "percentile": 0.26605,
-          "score": 0.0033
+          "percentile": 0.43223,
+          "score": 0.00607
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.3.16"
@@ -14801,7 +15106,7 @@
         "id": "GHSA-28wg-ghj8-5hjv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14826,10 +15131,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-67213",
-          "percentile": 0.2675,
-          "score": 0.00331
+          "percentile": 0.42098,
+          "score": 0.00587
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.3.18"
@@ -14837,7 +15142,7 @@
         "id": "GHSA-2v37-7h3g-55p8",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14862,10 +15167,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73086",
-          "percentile": 0.22633,
-          "score": 0.00296
+          "percentile": 0.35547,
+          "score": 0.00497
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.3.12"
@@ -14873,7 +15178,7 @@
         "id": "GHSA-xwg4-73v4-xw9w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14898,10 +15203,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119190",
-          "percentile": 0.15519,
-          "score": 0.00242
+          "percentile": 0.13276,
+          "score": 0.00281
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -14909,7 +15214,7 @@
         "id": "GHSA-5x38-2vff-x55p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14934,10 +15239,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119192",
-          "percentile": 0.08032,
+          "percentile": 0.04633,
           "score": 0.00184
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -14945,7 +15250,7 @@
         "id": "GHSA-6qrw-m8cv-hcxf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -14970,10 +15275,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118779",
-          "percentile": 0.52885,
-          "score": 0.00669
+          "percentile": 0.47188,
+          "score": 0.00672
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -14981,7 +15286,7 @@
         "id": "GHSA-7wch-p9px-956x",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15006,16 +15311,16 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-85393",
-          "percentile": 0.17807,
-          "score": 0.0026
+          "percentile": 0.20093,
+          "score": 0.00341
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-86w9-cpqp-85rv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15040,10 +15345,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119188",
-          "percentile": 0.46099,
-          "score": 0.00537
+          "percentile": 0.45501,
+          "score": 0.00644
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -15051,7 +15356,7 @@
         "id": "GHSA-8hrf-8g6f-7xwp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15076,10 +15381,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119187",
-          "percentile": 0.36554,
-          "score": 0.00415
+          "percentile": 0.455,
+          "score": 0.00644
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -15087,7 +15392,7 @@
         "id": "GHSA-hqq3-7jhf-c5jx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15112,10 +15417,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118782",
-          "percentile": 0.01936,
-          "score": 0.00121
+          "percentile": 0.03787,
+          "score": 0.00171
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -15123,7 +15428,7 @@
         "id": "GHSA-jc66-7q78-782g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15148,10 +15453,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119191",
-          "percentile": 0.37889,
-          "score": 0.00429
+          "percentile": 0.46814,
+          "score": 0.00665
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -15159,7 +15464,7 @@
         "id": "GHSA-rhr8-3pm8-cq29",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15184,10 +15489,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-4867",
-          "percentile": 0.47698,
-          "score": 0.00563
+          "percentile": 0.61646,
+          "score": 0.00996
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.1.13"
@@ -15195,7 +15500,7 @@
         "id": "GHSA-37ch-88jc-xwx2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15220,10 +15525,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2024-45296",
-          "percentile": 0.61579,
-          "score": 0.00932
+          "percentile": 0.72731,
+          "score": 0.01401
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.9.0"
@@ -15231,7 +15536,7 @@
         "id": "GHSA-9wv6-86v2-598j",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15256,10 +15561,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2024-45296",
-          "percentile": 0.61579,
-          "score": 0.00932
+          "percentile": 0.72731,
+          "score": 0.01401
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.3.0"
@@ -15267,7 +15572,7 @@
         "id": "GHSA-9wv6-86v2-598j",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15292,10 +15597,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73646",
-          "percentile": 0.45666,
+          "percentile": 0.3825,
           "score": 0.0053
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.5.18"
@@ -15303,7 +15608,7 @@
         "id": "GHSA-r28c-9q8g-f849",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15328,10 +15633,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2022-25883",
-          "percentile": 0.86623,
-          "score": 0.02761
+          "percentile": 0.84497,
+          "score": 0.02358
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.5.2"
@@ -15339,7 +15644,7 @@
         "id": "GHSA-c2qf-rxjj-qqgw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15361,7 +15666,7 @@
         "aliases": [],
         "ecosystem": "npm",
         "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.0.3"
@@ -15369,7 +15674,7 @@
         "id": "GHSA-5c6j-r48x-rmvq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15394,10 +15699,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-13311",
-          "percentile": 0.30423,
-          "score": 0.0036
+          "percentile": 0.47182,
+          "score": 0.00672
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.9.0"
@@ -15405,7 +15710,7 @@
         "id": "GHSA-395f-4hp3-45gv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15430,10 +15735,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-93749",
-          "percentile": 0.40285,
-          "score": 0.00455
+          "percentile": 0.44659,
+          "score": 0.0063
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.2.2"
@@ -15441,7 +15746,7 @@
         "id": "GHSA-68fv-2mgg-jv7q",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15466,10 +15771,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-73650",
-          "percentile": 0.38507,
+          "percentile": 0.29634,
           "score": 0.00435
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.8.3"
@@ -15477,7 +15782,7 @@
         "id": "GHSA-2p49-hgcm-8545",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15502,10 +15807,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84370",
-          "percentile": 0.45352,
+          "percentile": 0.37919,
           "score": 0.00525
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.8.4"
@@ -15513,7 +15818,7 @@
         "id": "GHSA-w27v-7q3p-w38r",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15538,10 +15843,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2020-7753",
-          "percentile": 0.9021,
+          "percentile": 0.90732,
           "score": 0.03777
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.0.3"
@@ -15549,7 +15854,7 @@
         "id": "GHSA-w5p7-h5w8-2hfq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15574,10 +15879,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-76844",
-          "percentile": 0.53417,
+          "percentile": 0.47724,
           "score": 0.00682
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.4.6"
@@ -15585,7 +15890,7 @@
         "id": "GHSA-g84c-rxfj-3j2c",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15610,10 +15915,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-48779",
-          "percentile": 0.73613,
-          "score": 0.01426
+          "percentile": 0.77164,
+          "score": 0.01665
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.5.11"
@@ -15621,7 +15926,7 @@
         "id": "GHSA-96hv-2xvq-fx4p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15646,10 +15951,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-48779",
-          "percentile": 0.73613,
-          "score": 0.01426
+          "percentile": 0.77164,
+          "score": 0.01665
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.21.0"
@@ -15657,7 +15962,7 @@
         "id": "GHSA-96hv-2xvq-fx4p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15682,10 +15987,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-69873",
-          "percentile": 0.46237,
-          "score": 0.00539
+          "percentile": 0.52571,
+          "score": 0.00783
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.14.0"
@@ -15693,7 +15998,7 @@
         "id": "GHSA-2g4f-4pwh-qvx6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15718,10 +16023,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-69873",
-          "percentile": 0.46237,
-          "score": 0.00539
+          "percentile": 0.52571,
+          "score": 0.00783
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.18.0"
@@ -15729,7 +16034,7 @@
         "id": "GHSA-2g4f-4pwh-qvx6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15754,10 +16059,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-69873",
-          "percentile": 0.46237,
-          "score": 0.00539
+          "percentile": 0.52571,
+          "score": 0.00783
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.18.0"
@@ -15765,7 +16070,7 @@
         "id": "GHSA-2g4f-4pwh-qvx6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15790,10 +16095,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-62718",
-          "percentile": 0.69104,
-          "score": 0.01207
+          "percentile": 0.65947,
+          "score": 0.01122
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.0"
@@ -15801,7 +16106,7 @@
         "id": "GHSA-3p68-rc4w-qgx5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15826,10 +16131,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42034",
-          "percentile": 0.28003,
-          "score": 0.0034
+          "percentile": 0.35633,
+          "score": 0.00498
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -15837,7 +16142,7 @@
         "id": "GHSA-5c9x-8gcm-mpgx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15862,10 +16167,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42039",
-          "percentile": 0.57554,
-          "score": 0.00802
+          "percentile": 0.61938,
+          "score": 0.01003
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -15873,7 +16178,7 @@
         "id": "GHSA-62hf-57xw-28j9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15898,10 +16203,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-67319",
-          "percentile": 0.25179,
+          "percentile": 0.17154,
           "score": 0.00318
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.33.0"
@@ -15909,7 +16214,7 @@
         "id": "GHSA-7q8q-rj6j-mhjq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15934,10 +16239,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-44490",
-          "percentile": 0.26951,
-          "score": 0.00332
+          "percentile": 0.26138,
+          "score": 0.00403
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.32.0"
@@ -15945,7 +16250,7 @@
         "id": "GHSA-898c-q2cr-xwhg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -15970,10 +16275,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-40175",
-          "percentile": 0.81045,
-          "score": 0.01979
+          "percentile": 0.78086,
+          "score": 0.01731
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.0"
@@ -15981,7 +16286,7 @@
         "id": "GHSA-fvcv-3m26-pcqx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16006,10 +16311,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42038",
-          "percentile": 0.27538,
-          "score": 0.00336
+          "percentile": 0.25393,
+          "score": 0.00396
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -16017,7 +16322,7 @@
         "id": "GHSA-m7pr-hjqh-92cm",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16042,10 +16347,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-67316",
-          "percentile": 0.37489,
+          "percentile": 0.28437,
           "score": 0.00424
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.33.0"
@@ -16053,7 +16358,7 @@
         "id": "GHSA-mmx7-hfxf-jppx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16078,10 +16383,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42036",
-          "percentile": 0.28003,
-          "score": 0.0034
+          "percentile": 0.35633,
+          "score": 0.00498
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -16089,7 +16394,7 @@
         "id": "GHSA-vf2m-468p-8v99",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16114,10 +16419,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42041",
-          "percentile": 0.53345,
-          "score": 0.0068
+          "percentile": 0.6369,
+          "score": 0.0105
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -16125,7 +16430,7 @@
         "id": "GHSA-w9j2-pvgh-6h63",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16150,10 +16455,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2023-45857",
-          "percentile": 0.55151,
-          "score": 0.00729
+          "percentile": 0.48592,
+          "score": 0.00698
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.28.0"
@@ -16161,7 +16466,7 @@
         "id": "GHSA-wf5p-g6vw-rhxx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16186,10 +16491,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42042",
-          "percentile": 0.12295,
-          "score": 0.00218
+          "percentile": 0.19599,
+          "score": 0.00337
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -16197,7 +16502,7 @@
         "id": "GHSA-xx6v-rp6x-q39c",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16222,10 +16527,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-45819",
-          "percentile": 0.44096,
+          "percentile": 0.36469,
           "score": 0.00507
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.11.0"
@@ -16233,7 +16538,7 @@
         "id": "GHSA-w5vr-8v7q-w6rv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16258,10 +16563,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-102277",
-          "percentile": 0.37865,
-          "score": 0.00428
+          "percentile": 0.29887,
+          "score": 0.00437
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.21"
@@ -16269,7 +16574,7 @@
         "id": "GHSA-q2hr-2g5m-vwhr",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16294,10 +16599,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-85062",
-          "percentile": 0.44097,
+          "percentile": 0.36466,
           "score": 0.00507
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.9.4"
@@ -16305,7 +16610,7 @@
         "id": "GHSA-2wm5-q62r-hmrv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16330,10 +16635,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-86472",
-          "percentile": 0.16898,
+          "percentile": 0.10217,
           "score": 0.00253
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.8"
@@ -16341,7 +16646,7 @@
         "id": "GHSA-hrr3-gc8f-f4qj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16366,10 +16671,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-110306",
-          "percentile": 0.16432,
-          "score": 0.0025
+          "percentile": 0.13754,
+          "score": 0.00285
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.9"
@@ -16377,7 +16682,7 @@
         "id": "GHSA-w74x-v6f9-j3xg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16402,10 +16707,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-114437",
-          "percentile": 0.0258,
-          "score": 0.00129
+          "percentile": 0.01459,
+          "score": 0.00135
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.4.0"
@@ -16414,7 +16719,7 @@
         "in_binary": "not in released binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -16434,24 +16739,25 @@
       },
       {
         "aliases": [
-          "CVE-2026-128085"
+          "CVE-2026-128086",
+          "GHSA-rrfc-gjm9-cgrj"
         ],
         "ecosystem": "golang",
         "epss": {
-          "cve": "CVE-2026-128085",
-          "percentile": 0.46081,
-          "score": 0.00536
+          "cve": "CVE-2026-128086",
+          "percentile": 0.43896,
+          "score": 0.00617
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.47.0"
         ],
-        "id": "GHSA-q7gw-24fr-5p69",
-        "in_binary": "vulnerable code not in binary",
+        "id": "GO-2026-6975",
+        "in_binary": "package in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -16460,7 +16766,44 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-13T19:15:05.908318974Z",
+        "osv_modified": "2026-11-23T20:30:17.039860504Z",
+        "osv_published": "2026-11-23T20:04:43Z",
+        "package": "go.opentelemetry.io/otel",
+        "purl": "pkg:golang/go.opentelemetry.io/otel@v1.44.0",
+        "severity": "Medium",
+        "summary": "Memory allocation amplification in W3C baggage parsing in go.opentelemetry.io/otel",
+        "url": "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj",
+        "version": "v1.44.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-128085"
+        ],
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-128085",
+          "percentile": 0.37857,
+          "score": 0.00524
+        },
+        "epss_date": "2026-11-28T12:00:21Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "1.47.0"
+        ],
+        "id": "GHSA-q7gw-24fr-5p69",
+        "in_binary": "module in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.11.27",
+        "location": "go.mod",
+        "locations": [
+          "go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-11-23T20:41:29.327229314Z",
         "osv_published": "2026-11-13T19:00:55Z",
         "package": "go.opentelemetry.io/otel/sdk",
         "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.44.0",
@@ -16476,19 +16819,19 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-128085",
-          "percentile": 0.46081,
-          "score": 0.00536
+          "percentile": 0.37857,
+          "score": 0.00524
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.47.0"
         ],
         "id": "GHSA-q7gw-24fr-5p69",
-        "in_binary": "vulnerable code not in binary",
+        "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -16497,7 +16840,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-13T19:15:05.908318974Z",
+        "osv_modified": "2026-11-23T20:41:29.327229314Z",
         "osv_published": "2026-11-13T19:00:55Z",
         "package": "go.opentelemetry.io/otel/trace",
         "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.44.0",
@@ -16513,10 +16856,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97045",
-          "percentile": 0.25674,
-          "score": 0.00322
+          "percentile": 0.19722,
+          "score": 0.00338
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -16525,7 +16868,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -16550,10 +16893,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-84303",
-          "percentile": 0.24395,
+          "percentile": 0.16449,
           "score": 0.00311
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.83.1"
@@ -16562,7 +16905,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -16587,10 +16930,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2022-33987",
-          "percentile": 0.84547,
-          "score": 0.02416
+          "percentile": 0.83457,
+          "score": 0.02228
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "11.8.5"
@@ -16598,7 +16941,7 @@
         "id": "GHSA-pfrx-2q88-qq97",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16623,10 +16966,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-90771",
-          "percentile": 0.33748,
+          "percentile": 0.24701,
           "score": 0.00389
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "17.13.8"
@@ -16634,7 +16977,7 @@
         "id": "GHSA-wr44-6hxh-3jwq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16659,10 +17002,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-53550",
-          "percentile": 0.3662,
-          "score": 0.00415
+          "percentile": 0.24448,
+          "score": 0.00386
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.15.0"
@@ -16670,7 +17013,7 @@
         "id": "GHSA-h67p-54hq-rp68",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16695,10 +17038,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-53550",
-          "percentile": 0.3662,
-          "score": 0.00415
+          "percentile": 0.24448,
+          "score": 0.00386
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.2.0"
@@ -16706,7 +17049,7 @@
         "id": "GHSA-h67p-54hq-rp68",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16731,10 +17074,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-64718",
-          "percentile": 0.37386,
-          "score": 0.00423
+          "percentile": 0.48033,
+          "score": 0.00688
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.2"
@@ -16742,7 +17085,7 @@
         "id": "GHSA-mh29-5h37-fv8m",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16767,10 +17110,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-64718",
-          "percentile": 0.37386,
-          "score": 0.00423
+          "percentile": 0.48033,
+          "score": 0.00688
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.1.1"
@@ -16778,7 +17121,7 @@
         "id": "GHSA-mh29-5h37-fv8m",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16803,10 +17146,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118778",
-          "percentile": 0.11981,
-          "score": 0.00215
+          "percentile": 0.20928,
+          "score": 0.00349
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -16814,7 +17157,7 @@
         "id": "GHSA-525v-9gp9-w22h",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16839,10 +17182,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119186",
-          "percentile": 0.09791,
-          "score": 0.002
+          "percentile": 0.08548,
+          "score": 0.00233
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -16850,7 +17193,7 @@
         "id": "GHSA-5cwg-6vw7-rj6p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16875,10 +17218,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125333",
-          "percentile": 0.47253,
-          "score": 0.00556
+          "percentile": 0.40565,
+          "score": 0.00563
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -16886,7 +17229,7 @@
         "id": "GHSA-6cv4-p8m7-4r25",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16911,10 +17254,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118777",
-          "percentile": 0.34808,
-          "score": 0.00398
+          "percentile": 0.33764,
+          "score": 0.00479
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -16922,7 +17265,7 @@
         "id": "GHSA-6wvx-3r32-xmcg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16947,10 +17290,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119189",
-          "percentile": 0.06525,
-          "score": 0.00171
+          "percentile": 0.12184,
+          "score": 0.00271
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -16958,7 +17301,7 @@
         "id": "GHSA-h46v-rmh6-fq4f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -16983,10 +17326,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125334",
-          "percentile": 0.2754,
-          "score": 0.00336
+          "percentile": 0.22116,
+          "score": 0.0036
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -16994,7 +17337,7 @@
         "id": "GHSA-j8rw-jp99-435v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17019,10 +17362,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125332",
-          "percentile": 0.45709,
-          "score": 0.0053
+          "percentile": 0.40565,
+          "score": 0.00563
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -17030,7 +17373,7 @@
         "id": "GHSA-w4xr-hqv8-ch44",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17055,10 +17398,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-69153",
-          "percentile": 0.39973,
+          "percentile": 0.3114,
           "score": 0.00451
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.5.23"
@@ -17066,7 +17409,7 @@
         "id": "GHSA-fxqj-rqcc-2cmp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17091,10 +17434,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-104844",
-          "percentile": 0.33722,
-          "score": 0.00389
+          "percentile": 0.37202,
+          "score": 0.00515
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.1.5"
@@ -17102,7 +17445,7 @@
         "id": "GHSA-rj75-hqrm-r3gf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17127,10 +17470,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-82417",
-          "percentile": 0.34553,
-          "score": 0.00396
+          "percentile": 0.27823,
+          "score": 0.00418
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.16.0"
@@ -17138,7 +17481,7 @@
         "id": "GHSA-4mjr-xmp4-gh2g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17163,10 +17506,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-110816",
-          "percentile": 0.31325,
-          "score": 0.00368
+          "percentile": 0.27824,
+          "score": 0.00418
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.16.1"
@@ -17174,7 +17517,7 @@
         "id": "GHSA-6pq8-jhm2-2vcw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17199,10 +17542,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-8723",
-          "percentile": 0.34954,
-          "score": 0.00399
+          "percentile": 0.27822,
+          "score": 0.00418
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.15.2"
@@ -17210,7 +17553,7 @@
         "id": "GHSA-q8mj-m7cp-5q26",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17235,10 +17578,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-82562",
-          "percentile": 0.46312,
+          "percentile": 0.39017,
           "score": 0.0054
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.16.0"
@@ -17246,7 +17589,7 @@
         "id": "GHSA-x5fp-wj9c-mxmx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17271,10 +17614,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-34043",
-          "percentile": 0.43786,
-          "score": 0.00502
+          "percentile": 0.47319,
+          "score": 0.00675
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.0.5"
@@ -17282,7 +17625,7 @@
         "id": "GHSA-qj8w-gfj5-8c6v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17307,10 +17650,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84369",
-          "percentile": 0.37965,
+          "percentile": 0.28946,
           "score": 0.0043
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.8.4"
@@ -17318,7 +17661,7 @@
         "id": "GHSA-4vpr-x523-8j87",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17343,10 +17686,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-41907",
-          "percentile": 0.30798,
-          "score": 0.00363
+          "percentile": 0.29943,
+          "score": 0.00438
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "11.1.1"
@@ -17354,7 +17697,7 @@
         "id": "GHSA-w5hq-g745-h8pq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17379,10 +17722,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-30359",
-          "percentile": 0.49541,
-          "score": 0.00598
+          "percentile": 0.45772,
+          "score": 0.00648
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.2.1"
@@ -17390,7 +17733,7 @@
         "id": "GHSA-4v9v-hfq4-rm2v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17415,10 +17758,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-6402",
-          "percentile": 0.2203,
-          "score": 0.00291
+          "percentile": 0.21293,
+          "score": 0.00352
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.2.4"
@@ -17426,7 +17769,7 @@
         "id": "GHSA-79cf-xcqc-c78w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17451,10 +17794,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-30360",
-          "percentile": 0.30066,
-          "score": 0.00357
+          "percentile": 0.24053,
+          "score": 0.00382
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.2.1"
@@ -17462,7 +17805,7 @@
         "id": "GHSA-9jgg-88mc-972h",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17487,10 +17830,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-14620",
-          "percentile": 0.45098,
+          "percentile": 0.37596,
           "score": 0.00521
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.2.6"
@@ -17498,7 +17841,7 @@
         "id": "GHSA-f5vj-f2hx-8m93",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17523,10 +17866,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-14631",
-          "percentile": 0.44813,
+          "percentile": 0.37286,
           "score": 0.00517
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.2.6"
@@ -17534,7 +17877,7 @@
         "id": "GHSA-m28w-2pqf-7qgj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17559,10 +17902,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-9595",
-          "percentile": 0.05487,
-          "score": 0.00163
+          "percentile": 0.08514,
+          "score": 0.00233
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "5.2.5"
@@ -17570,7 +17913,7 @@
         "id": "GHSA-mx8g-39q3-5c79",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17595,10 +17938,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-54490",
-          "percentile": 0.39438,
+          "percentile": 0.30565,
           "score": 0.00445
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.7.5"
@@ -17606,7 +17949,7 @@
         "id": "GHSA-mp7j-qc5w-4988",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17631,10 +17974,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-45736",
-          "percentile": 0.55696,
-          "score": 0.00745
+          "percentile": 0.47369,
+          "score": 0.00675
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.20.1"
@@ -17642,7 +17985,7 @@
         "id": "GHSA-58qx-3vcg-4xpx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17667,10 +18010,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-49356",
-          "percentile": 0.04303,
+          "percentile": 0.02262,
           "score": 0.00152
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.29.6"
@@ -17678,7 +18021,7 @@
         "id": "GHSA-4x5r-pxfx-6jf8",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17703,10 +18046,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-49356",
-          "percentile": 0.04303,
+          "percentile": 0.02262,
           "score": 0.00152
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.29.6"
@@ -17714,7 +18057,7 @@
         "id": "GHSA-4x5r-pxfx-6jf8",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17739,10 +18082,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-42040",
-          "percentile": 0.13288,
-          "score": 0.00225
+          "percentile": 0.12573,
+          "score": 0.00274
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.31.1"
@@ -17750,7 +18093,7 @@
         "id": "GHSA-xhjh-pmcv-23jw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17775,10 +18118,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-12590",
-          "percentile": 0.36252,
+          "percentile": 0.27102,
           "score": 0.00412
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.20.6"
@@ -17786,7 +18129,7 @@
         "id": "GHSA-v422-hmwv-36x6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17811,10 +18154,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-110725",
-          "percentile": 0.2335,
-          "score": 0.00302
+          "percentile": 0.18562,
+          "score": 0.00329
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.9"
@@ -17822,7 +18165,7 @@
         "id": "GHSA-333x-w4r6-6crp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17847,10 +18190,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-110095",
-          "percentile": 0.21834,
-          "score": 0.00289
+          "percentile": 0.18562,
+          "score": 0.00329
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.9"
@@ -17858,7 +18201,7 @@
         "id": "GHSA-xhq7-xmqj-769h",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -17883,10 +18226,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-81870",
-          "percentile": 0.18677,
-          "score": 0.00266
+          "percentile": 0.05279,
+          "score": 0.00195
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.45.0"
@@ -17895,7 +18238,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -17920,10 +18263,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-81870",
-          "percentile": 0.18677,
-          "score": 0.00266
+          "percentile": 0.05279,
+          "score": 0.00195
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.45.0"
@@ -17932,7 +18275,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -17957,10 +18300,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-81870",
-          "percentile": 0.18677,
-          "score": 0.00266
+          "percentile": 0.05279,
+          "score": 0.00195
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.45.0"
@@ -17969,7 +18312,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -17994,10 +18337,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84368",
-          "percentile": 0.33747,
+          "percentile": 0.24702,
           "score": 0.00389
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "17.13.6"
@@ -18005,7 +18348,7 @@
         "id": "GHSA-6w3j-5fw6-r9vr",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18030,10 +18373,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-84367",
-          "percentile": 0.33748,
+          "percentile": 0.24701,
           "score": 0.00389
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "17.13.5"
@@ -18041,7 +18384,7 @@
         "id": "GHSA-gg4h-3hg2-grpc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18066,10 +18409,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118776",
-          "percentile": 0.06563,
-          "score": 0.00171
+          "percentile": 0.05574,
+          "score": 0.00199
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -18077,7 +18420,7 @@
         "id": "GHSA-2vgq-wchc-25w7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18102,10 +18445,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118780",
-          "percentile": 0.07419,
-          "score": 0.00178
+          "percentile": 0.12453,
+          "score": 0.00273
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -18113,7 +18456,7 @@
         "id": "GHSA-4487-j8r4-4g2f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18138,10 +18481,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118775",
-          "percentile": 0.26703,
-          "score": 0.00331
+          "percentile": 0.25054,
+          "score": 0.00392
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -18149,7 +18492,7 @@
         "id": "GHSA-4642-5mcj-2rqw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18174,10 +18517,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125335",
-          "percentile": 0.13722,
-          "score": 0.00229
+          "percentile": 0.08857,
+          "score": 0.00237
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -18185,7 +18528,7 @@
         "id": "GHSA-6889-vf6x-f3g5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18210,10 +18553,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118774",
-          "percentile": 0.02373,
-          "score": 0.00127
+          "percentile": 0.02838,
+          "score": 0.00161
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -18221,7 +18564,7 @@
         "id": "GHSA-9wg5-mj3p-v49q",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18246,10 +18589,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118781",
-          "percentile": 0.36312,
-          "score": 0.00413
+          "percentile": 0.27985,
+          "score": 0.00419
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -18257,7 +18600,7 @@
         "id": "GHSA-h6cr-wjv9-3cpp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18282,10 +18625,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2025-7339",
-          "percentile": 0.10635,
-          "score": 0.00206
+          "percentile": 0.11409,
+          "score": 0.00265
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.1.0"
@@ -18293,7 +18636,7 @@
         "id": "GHSA-76c9-3jph-rj3q",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18318,10 +18661,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-115897",
-          "percentile": 0.2387,
-          "score": 0.00307
+          "percentile": 0.25284,
+          "score": 0.00394
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.1.3"
@@ -18329,7 +18672,7 @@
         "id": "GHSA-m5mm-p8h7-m29v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "website/yarn.lock",
         "locations": [
           "website/yarn.lock"
@@ -18351,7 +18694,7 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.58.1-0.20261009181718-2f1f834330b2"
@@ -18360,7 +18703,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -18485,5 +18828,5 @@
       ]
     }
   },
-  "updated": "2026-11-22"
+  "updated": "2026-11-29"
 }

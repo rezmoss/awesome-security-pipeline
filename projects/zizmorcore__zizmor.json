@@ -251,21 +251,98 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 1,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "0af0be985a4cae71ecfaa64ef574a94b35dc722a",
+      "date": "2026-11-29",
+      "dependencies": 496,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 12,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 14,
+      "ref": "v1.33.1",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": "verified",
+        "failed": [],
+        "immutable_release": true,
+        "signature": null
+      },
+      "release_integrity": "verified",
+      "removed": 1,
+      "resolved_advisories": 4,
+      "resolved_vulnerabilities": 4,
+      "scorecard": null,
+      "scorecard_date": null,
+      "scorecard_note": "the project is not in the OpenSSF public dataset; the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
+      "scorecard_source": null,
+      "unknown_direction": 0,
+      "upgraded": 41,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 63,
+        "Low": 0,
+        "Medium": 0,
+        "files": 11
+      },
+      "workflow_new": 9,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
     "archived": false,
     "category": "Infrastructure as Code Security",
     "changes": {
-      "added": [],
-      "added_detail": [],
+      "added": [
+        "zensical-ui@0.0.41"
+      ],
+      "added_detail": [
+        {
+          "ecosystem": "pypi",
+          "location": "uv.lock",
+          "locations": [
+            "uv.lock"
+          ],
+          "name": "zensical-ui",
+          "version": "0.0.41"
+        }
+      ],
       "advisory_state": "ok",
-      "any": false,
+      "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "43786179934",
-        "sbom_sha256": "46fbdbdc868cf00eacbb91c76cdfa11ec59a9cc2fd1761aec2099f6a2f7bd4c7"
+        "run_id": "44991094649",
+        "sbom_sha256": "ecba703b319fcd0a2a2815792cf3c10793f8d0283a1f0f928581e842f5b1ee5f"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -275,16 +352,26 @@
         "comparable": 0,
         "disjoint_kinds": 0,
         "packages_total": 512,
-        "same_version_pairs": 512
+        "same_version_pairs": 470
       },
-      "distinct_version_changes": null,
+      "distinct_version_changes": 35,
       "downgraded": [],
-      "file_changes": [],
+      "file_changes": [
+        ".github/workflows/benchmark.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/codegen.yml",
+        ".github/workflows/release-binaries.yml",
+        ".github/workflows/release-crates.yml",
+        ".github/workflows/release-docker.yml",
+        ".github/workflows/release-pypi.yml",
+        ".github/workflows/site.yml",
+        ".github/workflows/test-output.yml",
+        ".github/workflows/zizmor.yml",
+        "Cargo.lock",
+        "uv.lock"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
-      "kev_method": "snapshot difference",
-      "kev_new": [],
-      "kev_new_match": [],
       "license_changes": [],
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
@@ -293,20 +380,893 @@
       "new_severe": 0,
       "new_vulnerabilities": [],
       "previous_ref": "v1.32.0",
-      "release_changed": false,
-      "removed": [],
-      "removed_detail": [],
-      "resolved_advisories": 0,
-      "resolved_vulnerabilities": [],
+      "release_changed": true,
+      "removed": [
+        "deepmerge@2.0"
+      ],
+      "removed_detail": [
+        {
+          "ecosystem": "pypi",
+          "location": "uv.lock",
+          "locations": [
+            "uv.lock"
+          ],
+          "name": "deepmerge",
+          "version": "2.0"
+        }
+      ],
+      "resolved_advisories": 4,
+      "resolved_vulnerabilities": [
+        {
+          "aliases": [],
+          "ecosystem": "cargo",
+          "epss": null,
+          "epss_date": "2026-11-21T12:00:24Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.23.45"
+          ],
+          "id": "GHSA-2mjx-qc3c-rqvc",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.20",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-09T09:21:20Z",
+          "osv_published": "2026-09-14T12:00:00Z",
+          "package": "rustls",
+          "purl": "pkg:cargo/rustls@0.23.34",
+          "severity": "Medium",
+          "summary": "Rustls: TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries",
+          "url": "https://github.com/advisories/GHSA-2mjx-qc3c-rqvc",
+          "version": "0.23.34"
+        },
+        {
+          "aliases": [],
+          "ecosystem": "cargo",
+          "epss": null,
+          "epss_date": "2026-11-21T12:00:24Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.23.46"
+          ],
+          "id": "GHSA-c8m5-c952-6cm4",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.20",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-09T09:21:20Z",
+          "osv_published": "2026-10-14T12:00:00Z",
+          "package": "rustls",
+          "purl": "pkg:cargo/rustls@0.23.34",
+          "severity": "Medium",
+          "summary": "Rustls: Session Debug formatting exposes TLS master secrets and resumption PSKs",
+          "url": "https://github.com/advisories/GHSA-c8m5-c952-6cm4",
+          "version": "0.23.34"
+        },
+        {
+          "aliases": [],
+          "ecosystem": "cargo",
+          "epss": null,
+          "epss_date": "2026-11-21T12:00:24Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.23.46"
+          ],
+          "id": "GHSA-h2v8-394m-p7vv",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.20",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-09T09:21:20Z",
+          "osv_published": "2026-10-14T12:00:00Z",
+          "package": "rustls",
+          "purl": "pkg:cargo/rustls@0.23.34",
+          "severity": "Low",
+          "summary": "Rustls: Brotli certificate decompression can allocate an attacker-controlled amount of memory up to 1 GiB before authentication.",
+          "url": "https://github.com/advisories/GHSA-h2v8-394m-p7vv",
+          "version": "0.23.34"
+        },
+        {
+          "aliases": [],
+          "ecosystem": "cargo",
+          "epss": null,
+          "epss_date": "2026-11-21T12:00:24Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.23.46"
+          ],
+          "id": "GHSA-w44r-93j7-qv28",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.20",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-09T09:21:20Z",
+          "osv_published": "2026-10-14T12:00:00Z",
+          "package": "rustls",
+          "purl": "pkg:cargo/rustls@0.23.34",
+          "severity": "Low",
+          "summary": "rustls: An unauthenticated ServerHello poisons the per-name key-exchange record, so later ClientHellos carry only a classical X25519 share",
+          "url": "https://github.com/advisories/GHSA-w44r-93j7-qv28",
+          "version": "0.23.34"
+        }
+      ],
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [],
-      "version_changes": [],
+      "upgraded": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "github-actions-expressions",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "github-actions-models",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "pre-commit-models",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "subfeature",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "tree-sitter-iter",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "yamlpatch",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "yamlpath",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "zizmor-dev",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "zizmor-sarif",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "zizmor",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.12.16",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "annotate-snippets",
+          "to": "0.12.17"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.19.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "fancy-regex",
+          "to": "0.20.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "1.1.10",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "flate2",
+          "to": "1.1.11"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "1.0.0-alpha.8",
+          "level": "prerelease",
+          "location": "Cargo.lock",
+          "package": "http-cache",
+          "to": "1.0.0-alpha.9"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "1.0.0-alpha.9",
+          "level": "prerelease",
+          "location": "Cargo.lock",
+          "package": "http-cache-reqwest",
+          "to": "1.0.0-alpha.10"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.4.33",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "ignore",
+          "to": "0.4.34"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "jsonschema",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "jsonschema-regex",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "jsonschema-value",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "package": "referencing",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.23.34",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "rustls",
+          "to": "0.23.46"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "3.2.0",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "similar",
+          "to": "3.2.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.27.1",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "tree-sitter",
+          "to": "0.27.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.1.2",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "package": "woodruffw-trough-tree-sitter-powershell",
+          "to": "0.1.6"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v5.5.0",
+          "level": "minor",
+          "location": ".github/workflows/benchmark.yml",
+          "package": "CodSpeedHQ/action",
+          "to": "v5.6.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v2.9.2",
+          "level": "patch",
+          "location": ".github/workflows/benchmark.yml",
+          "package": "Swatinem/rust-cache",
+          "to": "v2.9.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v2.9.2",
+          "level": "patch",
+          "location": ".github/workflows/ci.yml",
+          "package": "Swatinem/rust-cache",
+          "to": "v2.9.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v2.9.2",
+          "level": "patch",
+          "location": ".github/workflows/test-output.yml",
+          "package": "Swatinem/rust-cache",
+          "to": "v2.9.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/benchmark.yml",
+          "package": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/ci.yml",
+          "package": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/codegen.yml",
+          "package": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/release-pypi.yml",
+          "package": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/site.yml",
+          "package": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v1.18.0",
+          "level": "minor",
+          "location": ".github/workflows/release-docker.yml",
+          "package": "docker/github-builder/.github/workflows/build.yml",
+          "to": "v1.19.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v4.39.0",
+          "level": "patch",
+          "location": ".github/workflows/test-output.yml",
+          "package": "github/codeql-action/upload-sarif",
+          "to": "v4.39.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v8.1.1",
+          "level": "patch",
+          "location": ".github/workflows/codegen.yml",
+          "package": "peter-evans/create-pull-request",
+          "to": "v8.1.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v1.0.5",
+          "level": "patch",
+          "location": ".github/workflows/release-crates.yml",
+          "package": "rust-lang/crates-io-auth-action",
+          "to": "v1.0.6"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v0.7.1",
+          "level": "minor",
+          "location": ".github/workflows/zizmor.yml",
+          "package": "zizmorcore/zizmor-action",
+          "to": "v0.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "9.1.1",
+          "level": "minor",
+          "location": "uv.lock",
+          "package": "pytest",
+          "to": "9.2.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "5.0.3",
+          "level": "patch",
+          "location": "uv.lock",
+          "package": "pytest-codspeed",
+          "to": "5.0.4"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "0.0.71",
+          "level": "minor",
+          "location": "uv.lock",
+          "package": "zensical",
+          "to": "0.1.0"
+        }
+      ],
+      "version_changes": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "github-actions-expressions",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "github-actions-models",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "pre-commit-models",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "subfeature",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "tree-sitter-iter",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "yamlpatch",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "yamlpath",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "zizmor-dev",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "zizmor-sarif",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "unknown",
+          "from": "1.32.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "zizmor",
+          "to": "1.33.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.12.16",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "annotate-snippets",
+          "to": "0.12.17"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.19.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "fancy-regex",
+          "to": "0.20.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "1.1.10",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "flate2",
+          "to": "1.1.11"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "1.0.0-alpha.8",
+          "level": "prerelease",
+          "location": "Cargo.lock",
+          "name": "http-cache",
+          "to": "1.0.0-alpha.9"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "1.0.0-alpha.9",
+          "level": "prerelease",
+          "location": "Cargo.lock",
+          "name": "http-cache-reqwest",
+          "to": "1.0.0-alpha.10"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.4.33",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "ignore",
+          "to": "0.4.34"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "jsonschema",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "jsonschema-regex",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "jsonschema-value",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.59.0",
+          "level": "minor",
+          "location": "Cargo.lock",
+          "name": "referencing",
+          "to": "0.61.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.23.34",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "rustls",
+          "to": "0.23.46"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "3.2.0",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "similar",
+          "to": "3.2.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.27.1",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "tree-sitter",
+          "to": "0.27.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "cargo",
+          "from": "0.1.2",
+          "level": "patch",
+          "location": "Cargo.lock",
+          "name": "woodruffw-trough-tree-sitter-powershell",
+          "to": "0.1.6"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v5.5.0",
+          "level": "minor",
+          "location": ".github/workflows/benchmark.yml",
+          "name": "CodSpeedHQ/action",
+          "to": "v5.6.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v2.9.2",
+          "level": "patch",
+          "location": ".github/workflows/benchmark.yml",
+          "name": "Swatinem/rust-cache",
+          "to": "v2.9.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v2.9.2",
+          "level": "patch",
+          "location": ".github/workflows/ci.yml",
+          "name": "Swatinem/rust-cache",
+          "to": "v2.9.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v2.9.2",
+          "level": "patch",
+          "location": ".github/workflows/test-output.yml",
+          "name": "Swatinem/rust-cache",
+          "to": "v2.9.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/benchmark.yml",
+          "name": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/ci.yml",
+          "name": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/codegen.yml",
+          "name": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/release-pypi.yml",
+          "name": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v10.3.0",
+          "level": "patch",
+          "location": ".github/workflows/site.yml",
+          "name": "astral-sh/setup-uv",
+          "to": "v10.3.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v1.18.0",
+          "level": "minor",
+          "location": ".github/workflows/release-docker.yml",
+          "name": "docker/github-builder/.github/workflows/build.yml",
+          "to": "v1.19.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v4.39.0",
+          "level": "patch",
+          "location": ".github/workflows/test-output.yml",
+          "name": "github/codeql-action/upload-sarif",
+          "to": "v4.39.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v8.1.1",
+          "level": "patch",
+          "location": ".github/workflows/codegen.yml",
+          "name": "peter-evans/create-pull-request",
+          "to": "v8.1.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v1.0.5",
+          "level": "patch",
+          "location": ".github/workflows/release-crates.yml",
+          "name": "rust-lang/crates-io-auth-action",
+          "to": "v1.0.6"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "github",
+          "from": "v0.7.1",
+          "level": "minor",
+          "location": ".github/workflows/zizmor.yml",
+          "name": "zizmorcore/zizmor-action",
+          "to": "v0.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "9.1.1",
+          "level": "minor",
+          "location": "uv.lock",
+          "name": "pytest",
+          "to": "9.2.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "5.0.3",
+          "level": "patch",
+          "location": "uv.lock",
+          "name": "pytest-codspeed",
+          "to": "5.0.4"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "0.0.71",
+          "level": "minor",
+          "location": "uv.lock",
+          "name": "zensical",
+          "to": "0.1.0"
+        }
+      ],
       "version_set_changes": [],
-      "workflow_new": 0,
+      "workflow_new": 9,
       "workflow_resolved": 0
     },
-    "commit": "21bd300700d43d9ba04b0c1fce72a89391ac80b4",
+    "commit": "0af0be985a4cae71ecfaa64ef574a94b35dc722a",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -391,8 +1351,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "annotate-snippets",
-        "purl": "pkg:cargo/annotate-snippets@0.12.16",
-        "version": "0.12.16"
+        "purl": "pkg:cargo/annotate-snippets@0.12.17",
+        "version": "0.12.17"
       },
       {
         "ecosystem": "cargo",
@@ -1023,8 +1983,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "fancy-regex",
-        "purl": "pkg:cargo/fancy-regex@0.19.0",
-        "version": "0.19.0"
+        "purl": "pkg:cargo/fancy-regex@0.20.2",
+        "version": "0.20.2"
       },
       {
         "ecosystem": "cargo",
@@ -1055,8 +2015,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "flate2",
-        "purl": "pkg:cargo/flate2@1.1.10",
-        "version": "1.1.10"
+        "purl": "pkg:cargo/flate2@1.1.11",
+        "version": "1.1.11"
       },
       {
         "ecosystem": "cargo",
@@ -1327,16 +2287,16 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "http-cache",
-        "purl": "pkg:cargo/http-cache@1.0.0-alpha.8",
-        "version": "1.0.0-alpha.8"
+        "purl": "pkg:cargo/http-cache@1.0.0-alpha.9",
+        "version": "1.0.0-alpha.9"
       },
       {
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
         "name": "http-cache-reqwest",
-        "purl": "pkg:cargo/http-cache-reqwest@1.0.0-alpha.9",
-        "version": "1.0.0-alpha.9"
+        "purl": "pkg:cargo/http-cache-reqwest@1.0.0-alpha.10",
+        "version": "1.0.0-alpha.10"
       },
       {
         "ecosystem": "cargo",
@@ -1487,8 +2447,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "ignore",
-        "purl": "pkg:cargo/ignore@0.4.33",
-        "version": "0.4.33"
+        "purl": "pkg:cargo/ignore@0.4.34",
+        "version": "0.4.34"
       },
       {
         "ecosystem": "cargo",
@@ -1607,24 +2567,24 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "jsonschema",
-        "purl": "pkg:cargo/jsonschema@0.59.0",
-        "version": "0.59.0"
+        "purl": "pkg:cargo/jsonschema@0.61.2",
+        "version": "0.61.2"
       },
       {
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
         "name": "jsonschema-regex",
-        "purl": "pkg:cargo/jsonschema-regex@0.59.0",
-        "version": "0.59.0"
+        "purl": "pkg:cargo/jsonschema-regex@0.61.2",
+        "version": "0.61.2"
       },
       {
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
         "name": "jsonschema-value",
-        "purl": "pkg:cargo/jsonschema-value@0.59.0",
-        "version": "0.59.0"
+        "purl": "pkg:cargo/jsonschema-value@0.61.2",
+        "version": "0.61.2"
       },
       {
         "ecosystem": "cargo",
@@ -2191,8 +3151,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "referencing",
-        "purl": "pkg:cargo/referencing@0.59.0",
-        "version": "0.59.0"
+        "purl": "pkg:cargo/referencing@0.61.2",
+        "version": "0.61.2"
       },
       {
         "ecosystem": "cargo",
@@ -2279,8 +3239,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "rustls",
-        "purl": "pkg:cargo/rustls@0.23.34",
-        "version": "0.23.34"
+        "purl": "pkg:cargo/rustls@0.23.46",
+        "version": "0.23.46"
       },
       {
         "ecosystem": "cargo",
@@ -2519,8 +3479,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "similar",
-        "purl": "pkg:cargo/similar@3.2.0",
-        "version": "3.2.0"
+        "purl": "pkg:cargo/similar@3.2.1",
+        "version": "3.2.1"
       },
       {
         "ecosystem": "cargo",
@@ -2967,8 +3927,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "tree-sitter",
-        "purl": "pkg:cargo/tree-sitter@0.27.1",
-        "version": "0.27.1"
+        "purl": "pkg:cargo/tree-sitter@0.27.2",
+        "version": "0.27.2"
       },
       {
         "ecosystem": "cargo",
@@ -3759,8 +4719,8 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "woodruffw-trough-tree-sitter-powershell",
-        "purl": "pkg:cargo/woodruffw-trough-tree-sitter-powershell@0.1.2",
-        "version": "0.1.2"
+        "purl": "pkg:cargo/woodruffw-trough-tree-sitter-powershell@0.1.6",
+        "version": "0.1.6"
       },
       {
         "ecosystem": "cargo",
@@ -3983,40 +4943,40 @@
         "licenses": [],
         "location": ".github/workflows/benchmark.yml",
         "name": "astral-sh/setup-uv",
-        "purl": "pkg:github/astral-sh/setup-uv@v10.3.0",
-        "version": "v10.3.0"
+        "purl": "pkg:github/astral-sh/setup-uv@v10.3.3",
+        "version": "v10.3.3"
       },
       {
         "ecosystem": "github",
         "licenses": [],
         "location": ".github/workflows/benchmark.yml",
         "name": "CodSpeedHQ/action",
-        "purl": "pkg:github/CodSpeedHQ/action@v5.5.0",
-        "version": "v5.5.0"
+        "purl": "pkg:github/CodSpeedHQ/action@v5.6.3",
+        "version": "v5.6.3"
       },
       {
         "ecosystem": "github",
         "licenses": [],
         "location": ".github/workflows/release-docker.yml",
         "name": "docker/github-builder/.github/workflows/build.yml",
-        "purl": "pkg:github/docker/github-builder@v1.18.0#.github/workflows/build.yml",
-        "version": "v1.18.0"
+        "purl": "pkg:github/docker/github-builder@v1.19.0#.github/workflows/build.yml",
+        "version": "v1.19.0"
       },
       {
         "ecosystem": "github",
         "licenses": [],
         "location": ".github/workflows/test-output.yml",
         "name": "github/codeql-action/upload-sarif",
-        "purl": "pkg:github/github/codeql-action@v4.39.0#upload-sarif",
-        "version": "v4.39.0"
+        "purl": "pkg:github/github/codeql-action@v4.39.3#upload-sarif",
+        "version": "v4.39.3"
       },
       {
         "ecosystem": "github",
         "licenses": [],
         "location": ".github/workflows/codegen.yml",
         "name": "peter-evans/create-pull-request",
-        "purl": "pkg:github/peter-evans/create-pull-request@v8.1.1",
-        "version": "v8.1.1"
+        "purl": "pkg:github/peter-evans/create-pull-request@v8.1.2",
+        "version": "v8.1.2"
       },
       {
         "ecosystem": "github",
@@ -4039,24 +4999,24 @@
         "licenses": [],
         "location": ".github/workflows/release-crates.yml",
         "name": "rust-lang/crates-io-auth-action",
-        "purl": "pkg:github/rust-lang/crates-io-auth-action@v1.0.5",
-        "version": "v1.0.5"
+        "purl": "pkg:github/rust-lang/crates-io-auth-action@v1.0.6",
+        "version": "v1.0.6"
       },
       {
         "ecosystem": "github",
         "licenses": [],
         "location": ".github/workflows/benchmark.yml",
         "name": "Swatinem/rust-cache",
-        "purl": "pkg:github/Swatinem/rust-cache@v2.9.2",
-        "version": "v2.9.2"
+        "purl": "pkg:github/Swatinem/rust-cache@v2.9.3",
+        "version": "v2.9.3"
       },
       {
         "ecosystem": "github",
         "licenses": [],
         "location": ".github/workflows/zizmor.yml",
         "name": "zizmorcore/zizmor-action",
-        "purl": "pkg:github/zizmorcore/zizmor-action@v0.7.1",
-        "version": "v0.7.1"
+        "purl": "pkg:github/zizmorcore/zizmor-action@v0.8.1",
+        "version": "v0.8.1"
       },
       {
         "ecosystem": "pypi",
@@ -4073,14 +5033,6 @@
         "name": "colorama",
         "purl": "pkg:pypi/colorama@0.4.6",
         "version": "0.4.6"
-      },
-      {
-        "ecosystem": "pypi",
-        "licenses": [],
-        "location": "uv.lock",
-        "name": "deepmerge",
-        "purl": "pkg:pypi/deepmerge@2.0",
-        "version": "2.0"
       },
       {
         "ecosystem": "pypi",
@@ -4175,16 +5127,16 @@
         "licenses": [],
         "location": "uv.lock",
         "name": "pytest",
-        "purl": "pkg:pypi/pytest@9.1.1",
-        "version": "9.1.1"
+        "purl": "pkg:pypi/pytest@9.2.0",
+        "version": "9.2.0"
       },
       {
         "ecosystem": "pypi",
         "licenses": [],
         "location": "uv.lock",
         "name": "pytest-codspeed",
-        "purl": "pkg:pypi/pytest-codspeed@5.0.3",
-        "version": "5.0.3"
+        "purl": "pkg:pypi/pytest-codspeed@5.0.4",
+        "version": "5.0.4"
       },
       {
         "ecosystem": "pypi",
@@ -4223,8 +5175,16 @@
         "licenses": [],
         "location": "uv.lock",
         "name": "zensical",
-        "purl": "pkg:pypi/zensical@0.0.71",
-        "version": "0.0.71"
+        "purl": "pkg:pypi/zensical@0.1.0",
+        "version": "0.1.0"
+      },
+      {
+        "ecosystem": "pypi",
+        "licenses": [],
+        "location": "uv.lock",
+        "name": "zensical-ui",
+        "purl": "pkg:pypi/zensical-ui@0.0.41",
+        "version": "0.0.41"
       },
       {
         "ecosystem": "pypi",
@@ -4240,7 +5200,7 @@
         "location": "Cargo.lock",
         "name": "github-actions-expressions",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4248,7 +5208,7 @@
         "location": "Cargo.lock",
         "name": "github-actions-models",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4256,7 +5216,7 @@
         "location": "Cargo.lock",
         "name": "pre-commit-models",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4264,7 +5224,7 @@
         "location": "Cargo.lock",
         "name": "subfeature",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4272,7 +5232,7 @@
         "location": "Cargo.lock",
         "name": "tree-sitter-iter",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4280,7 +5240,7 @@
         "location": "Cargo.lock",
         "name": "yamlpatch",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4288,7 +5248,7 @@
         "location": "Cargo.lock",
         "name": "yamlpath",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4296,7 +5256,7 @@
         "location": "Cargo.lock",
         "name": "zizmor",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4304,7 +5264,7 @@
         "location": "Cargo.lock",
         "name": "zizmor-dev",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       },
       {
         "ecosystem": "unknown",
@@ -4312,7 +5272,7 @@
         "location": "Cargo.lock",
         "name": "zizmor-sarif",
         "purl": "",
-        "version": "1.32.0"
+        "version": "1.33.1"
       }
     ],
     "description": "Analyze GitHub Actions workflows for security issues",
@@ -4349,12 +5309,10 @@
     ],
     "name": "zizmor",
     "osv": {
-      "advisories": 17,
+      "advisories": 14,
       "available": true,
-      "confirmed": 4,
-      "coverage": {
-        "confirmed": 4
-      },
+      "confirmed": 0,
+      "coverage": {},
       "osv_only": [
         {
           "ecosystem": "crates.io",
@@ -4534,16 +5492,30 @@
           "score": "",
           "severity": "Unknown",
           "version": "1.1.4"
+        },
+        {
+          "ecosystem": "crates.io",
+          "ids": [
+            "GHSA-hrj5-67jp-wqp9",
+            "RUSTSEC-2026-0592"
+          ],
+          "modified": "2026-11-22T10:00:02.260974192Z",
+          "package": "url",
+          "path": "Cargo.lock",
+          "published": "2026-11-20T12:00:00Z",
+          "score": "",
+          "severity": "Unknown",
+          "version": "2.5.8"
         }
       ],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-22T05:55:04+00:00",
+      "queried_at": "2026-11-29T05:55:13+00:00",
       "states": {}
     },
-    "ref": "v1.32.0",
+    "ref": "v1.33.1",
     "ref_kind": "release",
     "release_integrity": {
       "asset": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
@@ -4573,25 +5545,52 @@
       "signer": null,
       "verdict": "verified"
     },
-    "released_at": "2026-11-02T23:57:55Z",
+    "released_at": "2026-11-22T22:36:57Z",
     "repository": "zizmorcore/zizmor",
-    "sbom_sha256": "ecba703b319fcd0a2a2815792cf3c10793f8d0283a1f0f928581e842f5b1ee5f",
+    "sbom_sha256": "e9d45eabbfee2bc2689d70b18b0a0a061e8f0e2019aff615d6045fef1b52f17d",
     "sbomlyze_diff": {
-      "added": 0,
+      "added": 1,
       "baseline": {
         "attempt": "1",
-        "run_id": "43786179934"
+        "run_id": "44991094649"
       },
-      "changed": 0,
+      "changed": 41,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {},
+      "drift": {
+        "distinct_version_changes": 35,
+        "downgrades": 0,
+        "file_changes": 12,
+        "integrity_drift": 0,
+        "license_changes": 0,
+        "metadata_drift": 0,
+        "owned_file_drift": 0,
+        "owned_files_changed": 0,
+        "unknown_direction": 0,
+        "upgrades": 41,
+        "version_drift": 41
+      },
       "findings": [
-        "0 version changes among 512 shared packages \u2014 no actual upgrades",
-        "Integrity drift checked only 0 of 512 same-version packages; the rest carry no comparable digest",
-        "Core system packages stable: cargo (443), github (37), pypi (22) unchanged"
+        "Scanned zizmorcore/zizmor changed: v1.32.0 \u2192 v1.33.1",
+        "35 version upgrades (20 minor, 13 patch, 2 prerelease) across 41 occurrences among 511 shared packages",
+        "Integrity drift checked only 0 of 470 same-version packages; the rest carry no comparable digest",
+        "12 file entries changed content (not package integrity drift): /.github/workflows/benchmark.yml, /.github/workflows/ci.yml, /.github/workflows/codegen.yml, /.github/workflows/release-binaries.yml, /.github/workflows/release-crates.yml + 7 more",
+        "cargo: 443 packages before and after (14 version changes)",
+        "github: 37 packages before and after (14 version changes)",
+        "pypi: 22 packages before and after (3 version changes, 2 added/removed/moved)"
       ],
+      "html": "sbomlyze-diff.html",
       "occurrences": {
-        "added": [],
+        "added": [
+          {
+            "ecosystem": "pypi",
+            "location": "uv.lock",
+            "locations": [
+              "uv.lock"
+            ],
+            "name": "zensical-ui",
+            "version": "0.0.41"
+          }
+        ],
         "digest_coverage": {
           "after_only": 0,
           "before_only": 0,
@@ -4599,9 +5598,58 @@
           "comparable": 0,
           "disjoint_kinds": 0,
           "packages_total": 512,
-          "same_version_pairs": 512
+          "same_version_pairs": 470
         },
-        "file_changes": [],
+        "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/benchmark.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/ci.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/codegen.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/release-binaries.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/release-crates.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/release-docker.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/release-pypi.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/site.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/test-output.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/zizmor.yml"
+          },
+          {
+            "owners": [],
+            "path": "Cargo.lock"
+          },
+          {
+            "owners": [],
+            "path": "uv.lock"
+          }
+        ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -4617,144 +5665,1038 @@
         "metadata_changes": [],
         "moved": [],
         "owned_file_drift": [],
-        "removed": [],
-        "source_change": null,
-        "version_changes": [],
+        "removed": [
+          {
+            "ecosystem": "pypi",
+            "location": "uv.lock",
+            "locations": [
+              "uv.lock"
+            ],
+            "name": "deepmerge",
+            "version": "2.0"
+          }
+        ],
+        "source_change": {
+          "from": "v1.32.0",
+          "name": "zizmorcore/zizmor",
+          "to": "v1.33.1"
+        },
+        "version_changes": [
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "github-actions-expressions",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "github-actions-models",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "pre-commit-models",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "subfeature",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "tree-sitter-iter",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "yamlpatch",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "yamlpath",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "zizmor-dev",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "zizmor-sarif",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "unknown",
+            "from": "1.32.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "zizmor",
+            "to": "1.33.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.12.16",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "annotate-snippets",
+            "to": "0.12.17"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.19.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "fancy-regex",
+            "to": "0.20.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "1.1.10",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "flate2",
+            "to": "1.1.11"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "1.0.0-alpha.8",
+            "level": "prerelease",
+            "location": "Cargo.lock",
+            "name": "http-cache",
+            "to": "1.0.0-alpha.9"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "1.0.0-alpha.9",
+            "level": "prerelease",
+            "location": "Cargo.lock",
+            "name": "http-cache-reqwest",
+            "to": "1.0.0-alpha.10"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.4.33",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "ignore",
+            "to": "0.4.34"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.59.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "jsonschema",
+            "to": "0.61.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.59.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "jsonschema-regex",
+            "to": "0.61.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.59.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "jsonschema-value",
+            "to": "0.61.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.59.0",
+            "level": "minor",
+            "location": "Cargo.lock",
+            "name": "referencing",
+            "to": "0.61.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.23.34",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "rustls",
+            "to": "0.23.46"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "3.2.0",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "similar",
+            "to": "3.2.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.27.1",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "tree-sitter",
+            "to": "0.27.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "cargo",
+            "from": "0.1.2",
+            "level": "patch",
+            "location": "Cargo.lock",
+            "name": "woodruffw-trough-tree-sitter-powershell",
+            "to": "0.1.6"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v5.5.0",
+            "level": "minor",
+            "location": ".github/workflows/benchmark.yml",
+            "name": "CodSpeedHQ/action",
+            "to": "v5.6.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v2.9.2",
+            "level": "patch",
+            "location": ".github/workflows/benchmark.yml",
+            "name": "Swatinem/rust-cache",
+            "to": "v2.9.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v2.9.2",
+            "level": "patch",
+            "location": ".github/workflows/ci.yml",
+            "name": "Swatinem/rust-cache",
+            "to": "v2.9.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v2.9.2",
+            "level": "patch",
+            "location": ".github/workflows/test-output.yml",
+            "name": "Swatinem/rust-cache",
+            "to": "v2.9.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v10.3.0",
+            "level": "patch",
+            "location": ".github/workflows/benchmark.yml",
+            "name": "astral-sh/setup-uv",
+            "to": "v10.3.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v10.3.0",
+            "level": "patch",
+            "location": ".github/workflows/ci.yml",
+            "name": "astral-sh/setup-uv",
+            "to": "v10.3.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v10.3.0",
+            "level": "patch",
+            "location": ".github/workflows/codegen.yml",
+            "name": "astral-sh/setup-uv",
+            "to": "v10.3.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v10.3.0",
+            "level": "patch",
+            "location": ".github/workflows/release-pypi.yml",
+            "name": "astral-sh/setup-uv",
+            "to": "v10.3.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v10.3.0",
+            "level": "patch",
+            "location": ".github/workflows/site.yml",
+            "name": "astral-sh/setup-uv",
+            "to": "v10.3.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v1.18.0",
+            "level": "minor",
+            "location": ".github/workflows/release-docker.yml",
+            "name": "docker/github-builder/.github/workflows/build.yml",
+            "to": "v1.19.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v4.39.0",
+            "level": "patch",
+            "location": ".github/workflows/test-output.yml",
+            "name": "github/codeql-action/upload-sarif",
+            "to": "v4.39.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v8.1.1",
+            "level": "patch",
+            "location": ".github/workflows/codegen.yml",
+            "name": "peter-evans/create-pull-request",
+            "to": "v8.1.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v1.0.5",
+            "level": "patch",
+            "location": ".github/workflows/release-crates.yml",
+            "name": "rust-lang/crates-io-auth-action",
+            "to": "v1.0.6"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "github",
+            "from": "v0.7.1",
+            "level": "minor",
+            "location": ".github/workflows/zizmor.yml",
+            "name": "zizmorcore/zizmor-action",
+            "to": "v0.8.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "pypi",
+            "from": "9.1.1",
+            "level": "minor",
+            "location": "uv.lock",
+            "name": "pytest",
+            "to": "9.2.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "pypi",
+            "from": "5.0.3",
+            "level": "patch",
+            "location": "uv.lock",
+            "name": "pytest-codspeed",
+            "to": "5.0.4"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "pypi",
+            "from": "0.0.71",
+            "level": "minor",
+            "location": "uv.lock",
+            "name": "zensical",
+            "to": "0.1.0"
+          }
+        ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "46fbdbdc868cf00eacbb91c76cdfa11ec59a9cc2fd1761aec2099f6a2f7bd4c7",
-      "removed": 0,
-      "sbom_sha256": "ecba703b319fcd0a2a2815792cf3c10793f8d0283a1f0f928581e842f5b1ee5f"
+      "previous_sbom_sha256": "ecba703b319fcd0a2a2815792cf3c10793f8d0283a1f0f928581e842f5b1ee5f",
+      "removed": 1,
+      "sbom_sha256": "e9d45eabbfee2bc2689d70b18b0a0a061e8f0e2019aff615d6045fef1b52f17d"
     },
-    "scanned_at": "2026-11-22T05:55:00+00:00",
+    "scanned_at": "2026-11-29T05:55:07+00:00",
     "scorecard": null,
     "scorecard_note": "the project is not in the OpenSSF public dataset; the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
-    "vulnerabilities": [
-      {
-        "aliases": [],
-        "ecosystem": "cargo",
-        "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.23.45"
-        ],
-        "id": "GHSA-2mjx-qc3c-rqvc",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
-        "location": "Cargo.lock",
-        "locations": [
-          "Cargo.lock"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-09T09:21:20Z",
-        "osv_published": "2026-09-14T12:00:00Z",
-        "package": "rustls",
-        "purl": "pkg:cargo/rustls@0.23.34",
-        "severity": "Medium",
-        "summary": "Rustls: TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries",
-        "url": "https://github.com/advisories/GHSA-2mjx-qc3c-rqvc",
-        "version": "0.23.34"
-      },
-      {
-        "aliases": [],
-        "ecosystem": "cargo",
-        "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.23.46"
-        ],
-        "id": "GHSA-c8m5-c952-6cm4",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
-        "location": "Cargo.lock",
-        "locations": [
-          "Cargo.lock"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-09T09:21:20Z",
-        "osv_published": "2026-10-14T12:00:00Z",
-        "package": "rustls",
-        "purl": "pkg:cargo/rustls@0.23.34",
-        "severity": "Medium",
-        "summary": "Rustls: Session Debug formatting exposes TLS master secrets and resumption PSKs",
-        "url": "https://github.com/advisories/GHSA-c8m5-c952-6cm4",
-        "version": "0.23.34"
-      },
-      {
-        "aliases": [],
-        "ecosystem": "cargo",
-        "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.23.46"
-        ],
-        "id": "GHSA-h2v8-394m-p7vv",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
-        "location": "Cargo.lock",
-        "locations": [
-          "Cargo.lock"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-09T09:21:20Z",
-        "osv_published": "2026-10-14T12:00:00Z",
-        "package": "rustls",
-        "purl": "pkg:cargo/rustls@0.23.34",
-        "severity": "Low",
-        "summary": "Rustls: Brotli certificate decompression can allocate an attacker-controlled amount of memory up to 1 GiB before authentication.",
-        "url": "https://github.com/advisories/GHSA-h2v8-394m-p7vv",
-        "version": "0.23.34"
-      },
-      {
-        "aliases": [],
-        "ecosystem": "cargo",
-        "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.23.46"
-        ],
-        "id": "GHSA-w44r-93j7-qv28",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
-        "location": "Cargo.lock",
-        "locations": [
-          "Cargo.lock"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-09T09:21:20Z",
-        "osv_published": "2026-10-14T12:00:00Z",
-        "package": "rustls",
-        "purl": "pkg:cargo/rustls@0.23.34",
-        "severity": "Low",
-        "summary": "rustls: An unauthenticated ServerHello poisons the per-name key-exchange record, so later ClientHellos carry only a classical X25519 share",
-        "url": "https://github.com/advisories/GHSA-w44r-93j7-qv28",
-        "version": "0.23.34"
-      }
-    ],
+    "vulnerabilities": [],
     "workflow_audit": {
       "files": 11,
-      "findings": []
+      "findings": [
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/benchmark.yml",
+          "line": 36,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/benchmark.yml",
+          "line": 40,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/benchmark.yml",
+          "line": 44,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/benchmark.yml",
+          "line": 49,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 25,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 32,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 45,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 49,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 51,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 94,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 98,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 107,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 123,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/ci.yml",
+          "line": 137,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 25,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 29,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 35,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 64,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 68,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 74,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 102,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 106,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 112,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 141,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 145,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/codegen.yml",
+          "line": 151,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-binaries.yml",
+          "line": 33,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-binaries.yml",
+          "line": 65,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-binaries.yml",
+          "line": 83,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-binaries.yml",
+          "line": 93,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-crates.yml",
+          "line": 25,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-crates.yml",
+          "line": 29,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 42,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 45,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 51,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 72,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 75,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 81,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 100,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 103,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 108,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 125,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 128,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 133,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 143,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 146,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 151,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 168,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/release-pypi.yml",
+          "line": 174,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/site.yml",
+          "line": 29,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/site.yml",
+          "line": 33,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/site.yml",
+          "line": 39,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/site.yml",
+          "line": 43,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/site.yml",
+          "line": 48,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 21,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 26,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 32,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 54,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 59,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 78,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/test-output.yml",
+          "line": 83,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/zizmor.yml",
+          "line": 23,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/zizmor.yml",
+          "line": 28,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        }
+      ]
     }
   },
-  "updated": "2026-11-22"
+  "updated": "2026-11-29"
 }

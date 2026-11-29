@@ -274,6 +274,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "5eb1d104ef85ff2c905c877eb600e8c1dee33a22",
+      "date": "2026-11-29",
+      "dependencies": 79,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 3,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.27.3",
+      "in_binary": {
+        "dependencies": 1,
+        "records": 2,
+        "stdlib": 1,
+        "total": 2
+      },
+      "in_binary_new": 1,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 3,
+      "osv_only": 1,
+      "ref": "v2.30.0",
+      "release_changed": false,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": true,
+        "signature": "key-unchecked"
+      },
+      "release_integrity": "signed",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 6.6,
+      "scorecard_date": "2026-10-19",
+      "scorecard_note": null,
+      "scorecard_source": "carried-forward",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 1,
+        "Low": 0,
+        "Medium": 1,
+        "Negligible": 0,
+        "Unknown": 1
+      },
+      "vulnerable_packages": 2,
+      "workflow": {
+        "High": 1,
+        "Low": 1,
+        "Medium": 0,
+        "files": 5
+      },
+      "workflow_new": 1,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -283,12 +353,12 @@
       "added": [],
       "added_detail": [],
       "advisory_state": "ok",
-      "any": false,
+      "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "43786179934",
-        "sbom_sha256": "c7e2b754dba4ae41a40c3cebecb9b556d4981a7dbdb118f0870f95055ae42308"
+        "run_id": "44991094649",
+        "sbom_sha256": "96420e2c289980820185ef00f47d7832f9ab480558e27f8e4181874d35849b5a"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -305,7 +375,9 @@
       "distinct_version_changes": null,
       "downgraded": [],
       "file_changes": [],
-      "in_binary_new": [],
+      "in_binary_new": [
+        "GO-2026-6278"
+      ],
       "in_binary_resolved": [],
       "integrity_changes": [],
       "integrity_drift": 0,
@@ -330,7 +402,7 @@
       "upgraded": [],
       "version_changes": [],
       "version_set_changes": [],
-      "workflow_new": 0,
+      "workflow_new": 1,
       "workflow_resolved": 0
     },
     "commit": "5eb1d104ef85ff2c905c877eb600e8c1dee33a22",
@@ -1012,7 +1084,7 @@
       "asset": "gosec_2.30.0_linux_amd64.tar.gz",
       "binary": "gosec",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-11-11T02:51:11Z",
+      "db_last_modified": "2026-11-24T15:56:00Z",
       "findings": [
         {
           "aliases": [
@@ -1020,15 +1092,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97054",
-            "percentile": 0.42192,
+            "percentile": 0.33768,
             "score": 0.00479
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.27.4",
           "id": "GO-2026-6859",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-11-11T02:51:11Z",
           "module": "stdlib",
@@ -1037,14 +1109,32 @@
           "version": "v1.27.3"
         },
         {
+          "aliases": [
+            "GHSA-w67g-5rqw-f597"
+          ],
+          "epss": null,
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fixed_version": "v1.5.4-0.20240701034025-d67f41855da4",
+          "id": "GO-2026-6278",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "level": "symbol",
+          "modified": "2026-11-23T20:03:32Z",
+          "module": "github.com/gorilla/websocket",
+          "published": "2026-08-25T15:00:08Z",
+          "summary": "Gorilla WebSocket Uses Cryptographically Weak PRNG for WebSocket Mask Key in github.com/gorilla/websocket",
+          "version": "v1.5.3"
+        },
+        {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.58.1-0.20261009181718-2f1f834330b2",
           "id": "GO-2026-5932",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-11-02T22:01:43Z",
           "module": "golang.org/x/crypto",
@@ -1058,15 +1148,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78661",
-            "percentile": 0.42319,
+            "percentile": 0.33963,
             "score": 0.00481
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.62.0",
           "id": "GO-2026-6860",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-27T21:16:18Z",
           "module": "golang.org/x/net",
@@ -1080,15 +1170,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97045",
-            "percentile": 0.25674,
-            "score": 0.00322
+            "percentile": 0.19722,
+            "score": 0.00338
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v0.62.0",
           "id": "GO-2026-6866",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-10-27T21:16:18Z",
           "module": "golang.org/x/net",
@@ -1118,18 +1208,33 @@
     ],
     "name": "gosec",
     "osv": {
-      "advisories": 3,
+      "advisories": 4,
       "available": true,
       "confirmed": 3,
       "coverage": {
         "confirmed": 3
       },
-      "osv_only": [],
+      "osv_only": [
+        {
+          "ecosystem": "Go",
+          "ids": [
+            "GHSA-w67g-5rqw-f597",
+            "GO-2026-6278"
+          ],
+          "modified": "2026-11-23T20:30:10.450913632Z",
+          "package": "github.com/gorilla/websocket",
+          "path": "go.mod",
+          "published": "2026-08-25T15:00:08Z",
+          "score": "",
+          "severity": "Unknown",
+          "version": "1.5.3"
+        }
+      ],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-22T05:54:31+00:00",
+      "queried_at": "2026-11-29T05:54:17+00:00",
       "states": {}
     },
     "ref": "v2.30.0",
@@ -1163,12 +1268,12 @@
     },
     "released_at": "2026-10-23T09:22:19Z",
     "repository": "securego/gosec",
-    "sbom_sha256": "96420e2c289980820185ef00f47d7832f9ab480558e27f8e4181874d35849b5a",
+    "sbom_sha256": "f702916c653a8859dccba545bc9efe190b495ae46f77cdcb0b848f433a4e6931",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "43786179934"
+        "run_id": "44991094649"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
@@ -1211,11 +1316,11 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "c7e2b754dba4ae41a40c3cebecb9b556d4981a7dbdb118f0870f95055ae42308",
+      "previous_sbom_sha256": "96420e2c289980820185ef00f47d7832f9ab480558e27f8e4181874d35849b5a",
       "removed": 0,
-      "sbom_sha256": "96420e2c289980820185ef00f47d7832f9ab480558e27f8e4181874d35849b5a"
+      "sbom_sha256": "f702916c653a8859dccba545bc9efe190b495ae46f77cdcb0b848f433a4e6931"
     },
-    "scanned_at": "2026-11-22T05:54:24+00:00",
+    "scanned_at": "2026-11-29T05:54:12+00:00",
     "scorecard": {
       "carried_forward": true,
       "checks": [
@@ -1295,7 +1400,7 @@
       "source": "openssf-api",
       "version": "v5.6.0"
     },
-    "scorecard_note": "the OpenSSF public dataset entry is 34 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
+    "scorecard_note": "the OpenSSF public dataset entry is 41 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
     "vulnerabilities": [
       {
         "aliases": [
@@ -1304,10 +1409,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78661",
-          "percentile": 0.42319,
+          "percentile": 0.33963,
           "score": 0.00481
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -1316,7 +1421,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -1341,10 +1446,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97045",
-          "percentile": 0.25674,
-          "score": 0.00322
+          "percentile": 0.19722,
+          "score": 0.00338
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -1353,7 +1458,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -1375,7 +1480,7 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.58.1-0.20261009181718-2f1f834330b2"
@@ -1384,7 +1489,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -1408,6 +1513,16 @@
       "findings": [
         {
           "confidence": "High",
+          "description": "unsafe Git checkout",
+          "file": ".github/workflows/ci.yml",
+          "line": 92,
+          "note": "this step",
+          "rule": "unsafe-checkout",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unsafe-checkout"
+        },
+        {
+          "confidence": "High",
           "description": "use GitHub's dedicated self-repository syntax",
           "file": ".github/workflows/action-integration.yml",
           "line": 25,
@@ -1419,5 +1534,5 @@
       ]
     }
   },
-  "updated": "2026-11-22"
+  "updated": "2026-11-29"
 }

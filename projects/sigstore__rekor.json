@@ -274,6 +274,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "a33fe44769f404932434f452644096ccf70861fc",
+      "date": "2026-11-29",
+      "dependencies": 273,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 1,
+      "fixable": 2,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.27.3",
+      "in_binary": {
+        "dependencies": 0,
+        "records": 1,
+        "stdlib": 1,
+        "total": 1
+      },
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 2,
+      "osv_only": 0,
+      "ref": "v1.6.5",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": "verified",
+        "failed": [],
+        "immutable_release": true,
+        "signature": "key-unchecked"
+      },
+      "release_integrity": "verified",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 9.3,
+      "scorecard_date": "2026-11-28",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 2,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 1,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 1
+      },
+      "vulnerable_packages": 2,
+      "workflow": {
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "files": 9
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -287,27 +357,24 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "43786179934",
-        "sbom_sha256": "eaba31509ea9727bd747e28294d5f534165a7a95d0f705aacaea524cf056169f"
+        "run_id": "44991094649",
+        "sbom_sha256": "2d7a9228366c63ceddd6841595da8866ff623e9a8a0563b4c8ec710418784844"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 275
+          "go-h1": 278
         },
-        "comparable": 275,
+        "comparable": 278,
         "disjoint_kinds": 0,
         "packages_total": 321,
-        "same_version_pairs": 312
+        "same_version_pairs": 319
       },
-      "distinct_version_changes": 8,
+      "distinct_version_changes": 2,
       "downgraded": [],
       "file_changes": [
-        ".github/workflows/build_container.yml",
-        ".github/workflows/main.yml",
-        ".github/workflows/release.yml",
         "go.mod"
       ],
       "in_binary_new": [],
@@ -324,186 +391,63 @@
       "new_advisories": 0,
       "new_severe": 0,
       "new_vulnerabilities": [],
-      "previous_ref": "v1.6.1",
+      "previous_ref": "v1.6.3",
       "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
+      "scorecard": {
+        "from": 9.2,
+        "to": 9.3
+      },
       "still_affected_version_changed": [],
-      "unknown_direction": [
-        {
-          "direction": "unknown",
-          "ecosystem": "github",
-          "from": "c262868c096d909fc278daa87ed9772967331ea3",
-          "level": "unknown",
-          "location": ".github/workflows/main.yml",
-          "package": "Homebrew/actions/setup-homebrew",
-          "to": "63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29"
-        }
-      ],
+      "unknown_direction": [],
       "upgraded": [
         {
           "direction": "upgrade",
-          "ecosystem": "github",
-          "from": "v4.7.0",
-          "level": "minor",
-          "location": ".github/workflows/build_container.yml",
-          "package": "docker/login-action",
-          "to": "v4.8.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "github",
-          "from": "v4.7.0",
-          "level": "minor",
-          "location": ".github/workflows/release.yml",
-          "package": "docker/login-action",
-          "to": "v4.8.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "github",
-          "from": "v4.1.2",
+          "ecosystem": "golang",
+          "from": "v4.1.6",
           "level": "patch",
-          "location": ".github/workflows/release.yml",
-          "package": "sigstore/cosign-installer",
-          "to": "v4.1.3"
+          "location": "go.mod",
+          "package": "github.com/go-jose/go-jose/v4",
+          "to": "v4.1.9"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.58.0",
-          "level": "minor",
+          "from": "v1.11.3",
+          "level": "patch",
           "location": "go.mod",
-          "package": "golang.org/x/crypto",
-          "to": "v0.59.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.42.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "golang.org/x/mod",
-          "to": "v0.43.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.49.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "golang.org/x/sys",
-          "to": "v0.50.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.47.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "golang.org/x/term",
-          "to": "v0.48.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.43.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "golang.org/x/text",
-          "to": "v0.44.0"
+          "package": "github.com/sigstore/sigstore",
+          "to": "v1.11.4"
         }
       ],
       "version_changes": [
         {
-          "direction": "unknown",
-          "ecosystem": "github",
-          "from": "c262868c096d909fc278daa87ed9772967331ea3",
-          "level": "unknown",
-          "location": ".github/workflows/main.yml",
-          "name": "Homebrew/actions/setup-homebrew",
-          "to": "63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29"
-        },
-        {
           "direction": "upgrade",
-          "ecosystem": "github",
-          "from": "v4.7.0",
-          "level": "minor",
-          "location": ".github/workflows/build_container.yml",
-          "name": "docker/login-action",
-          "to": "v4.8.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "github",
-          "from": "v4.7.0",
-          "level": "minor",
-          "location": ".github/workflows/release.yml",
-          "name": "docker/login-action",
-          "to": "v4.8.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "github",
-          "from": "v4.1.2",
+          "ecosystem": "golang",
+          "from": "v4.1.6",
           "level": "patch",
-          "location": ".github/workflows/release.yml",
-          "name": "sigstore/cosign-installer",
-          "to": "v4.1.3"
+          "location": "go.mod",
+          "name": "github.com/go-jose/go-jose/v4",
+          "to": "v4.1.9"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.58.0",
-          "level": "minor",
+          "from": "v1.11.3",
+          "level": "patch",
           "location": "go.mod",
-          "name": "golang.org/x/crypto",
-          "to": "v0.59.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.42.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "golang.org/x/mod",
-          "to": "v0.43.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.49.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "golang.org/x/sys",
-          "to": "v0.50.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.47.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "golang.org/x/term",
-          "to": "v0.48.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.43.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "golang.org/x/text",
-          "to": "v0.44.0"
+          "name": "github.com/sigstore/sigstore",
+          "to": "v1.11.4"
         }
       ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "b8a16476cfba19a2838f237ab4f7be0637bb6175",
+    "commit": "a33fe44769f404932434f452644096ccf70861fc",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -1268,8 +1212,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/go-jose/go-jose/v4",
-        "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.6",
-        "version": "v4.1.6"
+        "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.9",
+        "version": "v4.1.9"
       },
       {
         "ecosystem": "golang",
@@ -2124,8 +2068,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/sigstore/sigstore",
-        "purl": "pkg:golang/github.com/sigstore/sigstore@v1.11.3",
-        "version": "v1.11.3"
+        "purl": "pkg:golang/github.com/sigstore/sigstore@v1.11.4",
+        "version": "v1.11.4"
       },
       {
         "ecosystem": "golang",
@@ -2734,7 +2678,7 @@
       "asset": "rekor-cli-linux-amd64",
       "binary": "rekor-cli-linux-amd64",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-11-11T02:51:11Z",
+      "db_last_modified": "2026-11-24T15:56:00Z",
       "findings": [
         {
           "aliases": [
@@ -2742,15 +2686,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97054",
-            "percentile": 0.42192,
+            "percentile": 0.33768,
             "score": 0.00479
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.27.4",
           "id": "GO-2026-6859",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "symbol",
           "modified": "2026-11-11T02:51:11Z",
           "module": "stdlib",
@@ -2765,15 +2709,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-116591",
-            "percentile": 0.45724,
+            "percentile": 0.38308,
             "score": 0.0053
           },
-          "epss_date": "2026-11-21T12:00:24Z",
+          "epss_date": "2026-11-28T12:00:21Z",
           "fixed_version": "v1.20.2",
           "id": "GO-2026-6865",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.11.20",
+          "kev_snapshot": "2026.11.27",
           "level": "module",
           "modified": "2026-11-05T22:54:32Z",
           "module": "github.com/klauspost/compress",
@@ -2820,10 +2764,10 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-22T05:54:53+00:00",
+      "queried_at": "2026-11-29T05:54:29+00:00",
       "states": {}
     },
-    "ref": "v1.6.3",
+    "ref": "v1.6.5",
     "ref_kind": "release",
     "release_integrity": {
       "asset": "rekor-cli-linux-amd64",
@@ -2859,37 +2803,36 @@
       "signer": null,
       "verdict": "verified"
     },
-    "released_at": "2026-11-20T17:32:23Z",
+    "released_at": "2026-11-22T19:27:17Z",
     "repository": "sigstore/rekor",
-    "sbom_sha256": "2d7a9228366c63ceddd6841595da8866ff623e9a8a0563b4c8ec710418784844",
+    "sbom_sha256": "2655bd01c24c6f211a377443c3e6972f1f0b2141f35f6f8ef443d6879e0959ad",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "43786179934"
+        "run_id": "44991094649"
       },
-      "changed": 9,
+      "changed": 2,
       "contract": "sbomlyze-diff-0.7",
       "drift": {
-        "distinct_version_changes": 8,
+        "distinct_version_changes": 2,
         "downgrades": 0,
-        "file_changes": 4,
+        "file_changes": 1,
         "integrity_drift": 0,
         "license_changes": 0,
         "metadata_drift": 0,
         "owned_file_drift": 0,
         "owned_files_changed": 0,
-        "unknown_direction": 1,
-        "upgrades": 8,
-        "version_drift": 9
+        "unknown_direction": 0,
+        "upgrades": 2,
+        "version_drift": 2
       },
       "findings": [
-        "Scanned sigstore/rekor changed: v1.6.1 \u2192 v1.6.3",
-        "7 version upgrades (6 minor, 1 patch) across 8 occurrences among 321 shared packages",
-        "1 version changes with unknown direction: Homebrew/actions/setup-homebrew c262868c096d909fc278daa87ed9772967331ea3\u219263a2d4d8d4193eab3e62b1b782ff3ab8408f5b29",
-        "4 file entries changed content (not package integrity drift): /.github/workflows/build_container.yml, /.github/workflows/main.yml, /.github/workflows/release.yml, /go.mod",
-        "golang: 280 packages before and after (5 version changes)",
-        "github: 41 packages before and after (4 version changes)"
+        "Scanned sigstore/rekor changed: v1.6.3 \u2192 v1.6.5",
+        "2 version upgrades among 321 shared packages",
+        "1 file entries changed content (not package integrity drift): /go.mod",
+        "Core system packages stable: github (41) unchanged",
+        "golang: 280 packages before and after (2 version changes)"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
@@ -2898,26 +2841,14 @@
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 275
+            "go-h1": 278
           },
-          "comparable": 275,
+          "comparable": 278,
           "disjoint_kinds": 0,
           "packages_total": 321,
-          "same_version_pairs": 312
+          "same_version_pairs": 319
         },
         "file_changes": [
-          {
-            "owners": [],
-            "path": ".github/workflows/build_container.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/main.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/release.yml"
-          },
           {
             "owners": [],
             "path": "go.mod"
@@ -2940,100 +2871,37 @@
         "owned_file_drift": [],
         "removed": [],
         "source_change": {
-          "from": "v1.6.1",
+          "from": "v1.6.3",
           "name": "sigstore/rekor",
-          "to": "v1.6.3"
+          "to": "v1.6.5"
         },
         "version_changes": [
           {
-            "direction": "unknown",
-            "ecosystem": "github",
-            "from": "c262868c096d909fc278daa87ed9772967331ea3",
-            "level": "unknown",
-            "location": ".github/workflows/main.yml",
-            "name": "Homebrew/actions/setup-homebrew",
-            "to": "63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29"
-          },
-          {
             "direction": "upgrade",
-            "ecosystem": "github",
-            "from": "v4.7.0",
-            "level": "minor",
-            "location": ".github/workflows/build_container.yml",
-            "name": "docker/login-action",
-            "to": "v4.8.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "github",
-            "from": "v4.7.0",
-            "level": "minor",
-            "location": ".github/workflows/release.yml",
-            "name": "docker/login-action",
-            "to": "v4.8.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "github",
-            "from": "v4.1.2",
+            "ecosystem": "golang",
+            "from": "v4.1.6",
             "level": "patch",
-            "location": ".github/workflows/release.yml",
-            "name": "sigstore/cosign-installer",
-            "to": "v4.1.3"
+            "location": "go.mod",
+            "name": "github.com/go-jose/go-jose/v4",
+            "to": "v4.1.9"
           },
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.58.0",
-            "level": "minor",
+            "from": "v1.11.3",
+            "level": "patch",
             "location": "go.mod",
-            "name": "golang.org/x/crypto",
-            "to": "v0.59.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.42.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "golang.org/x/mod",
-            "to": "v0.43.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.49.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "golang.org/x/sys",
-            "to": "v0.50.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.47.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "golang.org/x/term",
-            "to": "v0.48.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.43.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "golang.org/x/text",
-            "to": "v0.44.0"
+            "name": "github.com/sigstore/sigstore",
+            "to": "v1.11.4"
           }
         ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "eaba31509ea9727bd747e28294d5f534165a7a95d0f705aacaea524cf056169f",
+      "previous_sbom_sha256": "2d7a9228366c63ceddd6841595da8866ff623e9a8a0563b4c8ec710418784844",
       "removed": 0,
-      "sbom_sha256": "2d7a9228366c63ceddd6841595da8866ff623e9a8a0563b4c8ec710418784844"
+      "sbom_sha256": "2655bd01c24c6f211a377443c3e6972f1f0b2141f35f6f8ef443d6879e0959ad"
     },
-    "scanned_at": "2026-11-22T05:54:47+00:00",
+    "scanned_at": "2026-11-29T05:54:21+00:00",
     "scorecard": {
       "checks": [
         {
@@ -3045,11 +2913,6 @@
           "name": "Binary-Artifacts",
           "reason": "binaries present in source code",
           "score": 7
-        },
-        {
-          "name": "Signed-Releases",
-          "reason": "5 out of the last 5 releases have a total of 5 signed artifacts.",
-          "score": 8
         },
         {
           "name": "Vulnerabilities",
@@ -3117,6 +2980,11 @@
           "score": 10
         },
         {
+          "name": "Signed-Releases",
+          "reason": "4 out of the last 4 releases have a total of 4 signed artifacts and 4 immutable releases.",
+          "score": 10
+        },
+        {
           "name": "Token-Permissions",
           "reason": "GitHub workflow tokens follow principle of least privilege",
           "score": 10
@@ -3127,10 +2995,10 @@
           "score": -1
         }
       ],
-      "date": "2026-11-21",
-      "score": 9.2,
+      "date": "2026-11-28",
+      "score": 9.3,
       "source": "openssf-api",
-      "version": "v5.6.0"
+      "version": "v5.7.0"
     },
     "vulnerabilities": [
       {
@@ -3141,10 +3009,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-116591",
-          "percentile": 0.45724,
+          "percentile": 0.38308,
           "score": 0.0053
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.20.2"
@@ -3153,7 +3021,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -3176,7 +3044,7 @@
         "binary_version": "v0.59.0",
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.58.1-0.20261009181718-2f1f834330b2"
@@ -3185,7 +3053,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "hack/tools/go.mod",
         "locations": [
           "hack/tools/go.mod"
@@ -3209,5 +3077,5 @@
       "findings": []
     }
   },
-  "updated": "2026-11-22"
+  "updated": "2026-11-29"
 }

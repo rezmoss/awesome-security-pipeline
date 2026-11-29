@@ -246,37 +246,123 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 2,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "117209c03510a6197ad0ada8bbce32d402211f32",
+      "date": "2026-11-29",
+      "dependencies": 476,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 6,
+      "fixable": 2,
+      "go_binary_reason": "no published release",
+      "go_binary_state": "no-release",
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": null,
+      "in_binary_resolved": null,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 2,
+      "osv_only": 18,
+      "ref": "main",
+      "release_changed": false,
+      "release_evidence": null,
+      "release_integrity": null,
+      "removed": 27,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 5.8,
+      "scorecard_date": "2026-11-16",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 3,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 2,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 2,
+      "workflow": {
+        "High": 117,
+        "Low": 26,
+        "Medium": 1,
+        "files": 46
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
     "archived": false,
     "category": "Static Application Security Testing (SAST) \u203a Multi-language",
     "changes": {
-      "added": [],
-      "added_detail": [],
+      "added": [
+        "extractor-common@0.1.0",
+        "yeast-python@0.1.0"
+      ],
+      "added_detail": [
+        {
+          "ecosystem": "unknown",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "extractor-common",
+          "version": "0.1.0"
+        },
+        {
+          "ecosystem": "unknown",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "yeast-python",
+          "version": "0.1.0"
+        }
+      ],
       "advisory_state": "ok",
       "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "43786179934",
-        "sbom_sha256": "cb99b6e1c8d6c64bf8ef52fbee92cf9b7f2a2a461d50ebc02fb6e97248fa79cf"
+        "run_id": "44991094649",
+        "sbom_sha256": "15bafe05eebf5182150ba2bbab59ae2cffc565c15bc38b307c02fcc34fd17de4"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 7
+          "go-h1": 5
         },
-        "comparable": 7,
+        "comparable": 5,
         "disjoint_kinds": 0,
-        "packages_total": 584,
-        "same_version_pairs": 583
+        "packages_total": 559,
+        "same_version_pairs": 554
       },
-      "distinct_version_changes": 1,
+      "distinct_version_changes": 3,
       "downgraded": [],
       "file_changes": [
+        ".github/workflows/codeql-analysis.yml",
+        ".github/workflows/csharp-qltest.yml",
+        ".github/workflows/ql-for-ql-build.yml",
+        ".github/workflows/tree-sitter-extractor-test.yml",
         "Cargo.lock",
         "go/extractor/go.mod"
       ],
@@ -296,18 +382,43 @@
       "previous_ref": "main",
       "release_changed": false,
       "removed": [
-        "chalk-derive@0.104.0",
-        "chalk-ir@0.104.0"
+        "rust-extractor-macros@0.1.0",
+        "base64@0.23.1",
+        "bitflags@1.3.2",
+        "bs58@0.5.1",
+        "darling@0.24.1",
+        "darling_core@0.24.1",
+        "darling_macro@0.24.1",
+        "defmt@1.1.1",
+        "defmt-macros@1.1.1",
+        "defmt-parser@1.0.0",
+        "dyn-clone@1.0.20",
+        "hashbrown@0.12.3",
+        "hex@0.4.3",
+        "indexmap@1.9.3",
+        "jiff@0.2.37",
+        "jiff-core@0.1.1",
+        "jiff-static@0.2.37",
+        "jiff-tzdb@0.1.8",
+        "jiff-tzdb-platform@0.1.3",
+        "portable-atomic-util@0.2.7",
+        "ref-cast@1.0.26",
+        "ref-cast-impl@1.0.26",
+        "schemars@0.9.0",
+        "schemars@1.2.2",
+        "serde_with@3.24.0",
+        "serde_with_macros@3.24.0",
+        "tinyvec@1.13.3"
       ],
       "removed_detail": [
         {
-          "ecosystem": "cargo",
+          "ecosystem": "unknown",
           "location": "Cargo.lock",
           "locations": [
             "Cargo.lock"
           ],
-          "name": "chalk-derive",
-          "version": "0.104.0"
+          "name": "rust-extractor-macros",
+          "version": "0.1.0"
         },
         {
           "ecosystem": "cargo",
@@ -315,8 +426,233 @@
           "locations": [
             "Cargo.lock"
           ],
-          "name": "chalk-ir",
-          "version": "0.104.0"
+          "name": "base64",
+          "version": "0.23.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "bitflags",
+          "version": "1.3.2"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "bs58",
+          "version": "0.5.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "darling",
+          "version": "0.24.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "darling_core",
+          "version": "0.24.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "darling_macro",
+          "version": "0.24.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "defmt",
+          "version": "1.1.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "defmt-macros",
+          "version": "1.1.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "defmt-parser",
+          "version": "1.0.0"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "dyn-clone",
+          "version": "1.0.20"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "hashbrown",
+          "version": "0.12.3"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "hex",
+          "version": "0.4.3"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "indexmap",
+          "version": "1.9.3"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "jiff",
+          "version": "0.2.37"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "jiff-core",
+          "version": "0.1.1"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "jiff-static",
+          "version": "0.2.37"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "jiff-tzdb",
+          "version": "0.1.8"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "jiff-tzdb-platform",
+          "version": "0.1.3"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "portable-atomic-util",
+          "version": "0.2.7"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "ref-cast",
+          "version": "1.0.26"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "ref-cast-impl",
+          "version": "1.0.26"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "schemars",
+          "version": "0.9.0"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "schemars",
+          "version": "1.2.2"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "serde_with",
+          "version": "3.24.0"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "serde_with_macros",
+          "version": "3.24.0"
+        },
+        {
+          "ecosystem": "cargo",
+          "location": "Cargo.lock",
+          "locations": [
+            "Cargo.lock"
+          ],
+          "name": "tinyvec",
+          "version": "1.13.3"
         }
       ],
       "resolved_advisories": 0,
@@ -327,29 +663,65 @@
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.42.0",
+          "from": "v0.24.0",
           "level": "minor",
           "location": "go/extractor/go.mod",
-          "package": "golang.org/x/mod",
-          "to": "v0.43.0"
+          "package": "golang.org/x/sync",
+          "to": "v0.25.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.49.0",
+          "level": "minor",
+          "location": "go/extractor/go.mod",
+          "package": "golang.org/x/sys",
+          "to": "v0.50.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.52.0",
+          "level": "minor",
+          "location": "go/extractor/go.mod",
+          "package": "golang.org/x/tools",
+          "to": "v0.53.0"
         }
       ],
       "version_changes": [
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.42.0",
+          "from": "v0.24.0",
           "level": "minor",
           "location": "go/extractor/go.mod",
-          "name": "golang.org/x/mod",
-          "to": "v0.43.0"
+          "name": "golang.org/x/sync",
+          "to": "v0.25.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.49.0",
+          "level": "minor",
+          "location": "go/extractor/go.mod",
+          "name": "golang.org/x/sys",
+          "to": "v0.50.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.52.0",
+          "level": "minor",
+          "location": "go/extractor/go.mod",
+          "name": "golang.org/x/tools",
+          "to": "v0.53.0"
         }
       ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "aafa7deeff16c1e3c4e356eabec46cbca2dc09e3",
+    "commit": "117209c03510a6197ad0ada8bbce32d402211f32",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -577,22 +949,6 @@
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "base64",
-        "purl": "pkg:cargo/base64@0.23.1",
-        "version": "0.23.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "bitflags",
-        "purl": "pkg:cargo/bitflags@1.3.2",
-        "version": "1.3.2"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
         "name": "bitflags",
         "purl": "pkg:cargo/bitflags@2.13.2",
         "version": "2.13.2"
@@ -620,14 +976,6 @@
         "name": "boxcar",
         "purl": "pkg:cargo/boxcar@0.2.14",
         "version": "0.2.14"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "bs58",
-        "purl": "pkg:cargo/bs58@0.5.1",
-        "version": "0.5.1"
       },
       {
         "ecosystem": "cargo",
@@ -1001,14 +1349,6 @@
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "darling",
-        "purl": "pkg:cargo/darling@0.24.1",
-        "version": "0.24.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
         "name": "darling_core",
         "purl": "pkg:cargo/darling_core@0.13.4",
         "version": "0.13.4"
@@ -1020,14 +1360,6 @@
         "name": "darling_core",
         "purl": "pkg:cargo/darling_core@0.20.11",
         "version": "0.20.11"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "darling_core",
-        "purl": "pkg:cargo/darling_core@0.24.1",
-        "version": "0.24.1"
       },
       {
         "ecosystem": "cargo",
@@ -1049,14 +1381,6 @@
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "darling_macro",
-        "purl": "pkg:cargo/darling_macro@0.24.1",
-        "version": "0.24.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
         "name": "dashmap",
         "purl": "pkg:cargo/dashmap@6.2.1",
         "version": "6.2.1"
@@ -1068,30 +1392,6 @@
         "name": "deflate64",
         "purl": "pkg:cargo/deflate64@0.1.12",
         "version": "0.1.12"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "defmt",
-        "purl": "pkg:cargo/defmt@1.1.1",
-        "version": "1.1.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "defmt-macros",
-        "purl": "pkg:cargo/defmt-macros@1.1.1",
-        "version": "1.1.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "defmt-parser",
-        "purl": "pkg:cargo/defmt-parser@1.0.0",
-        "version": "1.0.0"
       },
       {
         "ecosystem": "cargo",
@@ -1140,14 +1440,6 @@
         "name": "dunce",
         "purl": "pkg:cargo/dunce@1.0.5",
         "version": "1.0.5"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "dyn-clone",
-        "purl": "pkg:cargo/dyn-clone@1.0.20",
-        "version": "1.0.20"
       },
       {
         "ecosystem": "cargo",
@@ -1386,14 +1678,6 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "hashbrown",
-        "purl": "pkg:cargo/hashbrown@0.12.3",
-        "version": "0.12.3"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "hashbrown",
         "purl": "pkg:cargo/hashbrown@0.14.5",
         "version": "0.14.5"
       },
@@ -1441,14 +1725,6 @@
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "hex",
-        "purl": "pkg:cargo/hex@0.4.3",
-        "version": "0.4.3"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
         "name": "hmac",
         "purl": "pkg:cargo/hmac@0.13.0",
         "version": "0.13.0"
@@ -1484,14 +1760,6 @@
         "name": "ident_case",
         "purl": "pkg:cargo/ident_case@1.0.1",
         "version": "1.0.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "indexmap",
-        "purl": "pkg:cargo/indexmap@1.9.3",
-        "version": "1.9.3"
       },
       {
         "ecosystem": "cargo",
@@ -1596,46 +1864,6 @@
         "name": "itoa",
         "purl": "pkg:cargo/itoa@1.0.18",
         "version": "1.0.18"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "jiff",
-        "purl": "pkg:cargo/jiff@0.2.37",
-        "version": "0.2.37"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "jiff-core",
-        "purl": "pkg:cargo/jiff-core@0.1.1",
-        "version": "0.1.1"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "jiff-static",
-        "purl": "pkg:cargo/jiff-static@0.2.37",
-        "version": "0.2.37"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "jiff-tzdb",
-        "purl": "pkg:cargo/jiff-tzdb@0.1.8",
-        "version": "0.1.8"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "jiff-tzdb-platform",
-        "purl": "pkg:cargo/jiff-tzdb-platform@0.1.3",
-        "version": "0.1.3"
       },
       {
         "ecosystem": "cargo",
@@ -2028,14 +2256,6 @@
         "name": "portable-atomic",
         "purl": "pkg:cargo/portable-atomic@1.15.0",
         "version": "1.15.0"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "portable-atomic-util",
-        "purl": "pkg:cargo/portable-atomic-util@0.2.7",
-        "version": "0.2.7"
       },
       {
         "ecosystem": "cargo",
@@ -2456,22 +2676,6 @@
       {
         "ecosystem": "cargo",
         "licenses": [],
-        "location": "Cargo.lock",
-        "name": "ref-cast",
-        "purl": "pkg:cargo/ref-cast@1.0.26",
-        "version": "1.0.26"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "ref-cast-impl",
-        "purl": "pkg:cargo/ref-cast-impl@1.0.26",
-        "version": "1.0.26"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
         "location": "python/extractor/tsg-python/Cargo.lock",
         "name": "regex",
         "purl": "pkg:cargo/regex@1.11.1",
@@ -2633,22 +2837,6 @@
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "schemars",
-        "purl": "pkg:cargo/schemars@0.9.0",
-        "version": "0.9.0"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "schemars",
-        "purl": "pkg:cargo/schemars@1.2.2",
-        "version": "1.2.2"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
         "name": "scopeguard",
         "purl": "pkg:cargo/scopeguard@1.2.0",
         "version": "1.2.0"
@@ -2737,25 +2925,9 @@
         "ecosystem": "cargo",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "serde_with",
-        "purl": "pkg:cargo/serde_with@3.24.0",
-        "version": "3.24.0"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
         "name": "serde_with_macros",
         "purl": "pkg:cargo/serde_with_macros@1.5.2",
         "version": "1.5.2"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "serde_with_macros",
-        "purl": "pkg:cargo/serde_with_macros@3.24.0",
-        "version": "3.24.0"
       },
       {
         "ecosystem": "cargo",
@@ -3004,14 +3176,6 @@
         "name": "time-macros",
         "purl": "pkg:cargo/time-macros@0.2.32",
         "version": "0.2.32"
-      },
-      {
-        "ecosystem": "cargo",
-        "licenses": [],
-        "location": "Cargo.lock",
-        "name": "tinyvec",
-        "purl": "pkg:cargo/tinyvec@1.13.3",
-        "version": "1.13.3"
       },
       {
         "ecosystem": "cargo",
@@ -3946,24 +4110,24 @@
         "licenses": [],
         "location": "go/extractor/go.mod",
         "name": "golang.org/x/sync",
-        "purl": "pkg:golang/golang.org/x/sync@v0.24.0",
-        "version": "v0.24.0"
+        "purl": "pkg:golang/golang.org/x/sync@v0.25.0",
+        "version": "v0.25.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go/extractor/go.mod",
         "name": "golang.org/x/sys",
-        "purl": "pkg:golang/golang.org/x/sys@v0.49.0",
-        "version": "v0.49.0"
+        "purl": "pkg:golang/golang.org/x/sys@v0.50.0",
+        "version": "v0.50.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go/extractor/go.mod",
         "name": "golang.org/x/tools",
-        "purl": "pkg:golang/golang.org/x/tools@v0.52.0",
-        "version": "v0.52.0"
+        "purl": "pkg:golang/golang.org/x/tools@v0.53.0",
+        "version": "v0.53.0"
       },
       {
         "ecosystem": "golang",
@@ -4337,7 +4501,7 @@
         "ecosystem": "unknown",
         "licenses": [],
         "location": "Cargo.lock",
-        "name": "rust-extractor-macros",
+        "name": "extractor-common",
         "purl": "",
         "version": "0.1.0"
       },
@@ -4386,6 +4550,14 @@
         "licenses": [],
         "location": "Cargo.lock",
         "name": "yeast-macros",
+        "purl": "",
+        "version": "0.1.0"
+      },
+      {
+        "ecosystem": "unknown",
+        "licenses": [],
+        "location": "Cargo.lock",
+        "name": "yeast-python",
         "purl": "",
         "version": "0.1.0"
       },
@@ -4488,6 +4660,7 @@
       "python/extractor/tsg-python/Cargo.toml",
       "python/extractor/tsg-python/tsp/Cargo.toml",
       "python/extractor/tsg-python/tsp/package.json",
+      "python/extractor/yeast-python/Cargo.toml",
       "python/tools/recorded-call-graph-metrics/requirements.txt",
       "python/tools/recorded-call-graph-metrics/setup.py",
       "ql/buramu/Cargo.toml",
@@ -4499,7 +4672,7 @@
       "rust/ast-generator/Cargo.toml",
       "rust/autobuild/Cargo.toml",
       "rust/extractor/Cargo.toml",
-      "rust/extractor/macros/Cargo.toml",
+      "shared/extractor-common/Cargo.toml",
       "shared/tree-sitter-extractor/Cargo.toml",
       "shared/yeast-macros/Cargo.toml",
       "shared/yeast-schema/Cargo.toml",
@@ -4758,57 +4931,94 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-22T05:54:10+00:00",
+      "queried_at": "2026-11-29T05:53:20+00:00",
       "states": {}
     },
     "ref": "main",
     "ref_kind": "default-branch",
     "released_at": null,
     "repository": "github/codeql",
-    "sbom_sha256": "15bafe05eebf5182150ba2bbab59ae2cffc565c15bc38b307c02fcc34fd17de4",
+    "sbom_sha256": "1ce5c624a8972ffa3d892aa452f8dbff1e28336fccfbcdd022d6148b0324d25f",
     "sbomlyze_diff": {
-      "added": 0,
+      "added": 2,
       "baseline": {
         "attempt": "1",
-        "run_id": "43786179934"
+        "run_id": "44991094649"
       },
-      "changed": 1,
+      "changed": 3,
       "contract": "sbomlyze-diff-0.7",
       "drift": {
-        "distinct_version_changes": 1,
+        "distinct_version_changes": 3,
         "downgrades": 0,
-        "file_changes": 2,
+        "file_changes": 6,
         "integrity_drift": 0,
         "license_changes": 0,
         "metadata_drift": 0,
         "owned_file_drift": 0,
         "owned_files_changed": 0,
         "unknown_direction": 0,
-        "upgrades": 1,
-        "version_drift": 1
+        "upgrades": 3,
+        "version_drift": 3
       },
       "findings": [
-        "Inventory: -2 components (-0.3%)",
-        "1 version upgrades (1 minor) among 584 shared packages",
-        "Integrity drift checked only 7 of 583 same-version packages; the rest carry no comparable digest",
-        "2 file entries changed content (not package integrity drift): /Cargo.lock, /go/extractor/go.mod",
-        "Core system packages stable: github (90), library (39), pypi (21) unchanged"
+        "Inventory: -25 components (-4.3%)",
+        "3 version upgrades (3 minor) among 557 shared packages",
+        "Integrity drift checked only 5 of 554 same-version packages; the rest carry no comparable digest",
+        "6 file entries changed content (not package integrity drift): /.github/workflows/codeql-analysis.yml, /.github/workflows/csharp-qltest.yml, /.github/workflows/ql-for-ql-build.yml, /.github/workflows/tree-sitter-extractor-test.yml, /Cargo.lock + 1 more",
+        "96.3% of removed packages are cargo, concentrated in /Cargo.lock",
+        "Top removal areas: /Cargo.lock (27)",
+        "Core system packages stable: github (90), pypi (21) unchanged"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
-        "added": [],
+        "added": [
+          {
+            "ecosystem": "unknown",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "extractor-common",
+            "version": "0.1.0"
+          },
+          {
+            "ecosystem": "unknown",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "yeast-python",
+            "version": "0.1.0"
+          }
+        ],
         "digest_coverage": {
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 7
+            "go-h1": 5
           },
-          "comparable": 7,
+          "comparable": 5,
           "disjoint_kinds": 0,
-          "packages_total": 584,
-          "same_version_pairs": 583
+          "packages_total": 559,
+          "same_version_pairs": 554
         },
         "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/codeql-analysis.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/csharp-qltest.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/ql-for-ql-build.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/tree-sitter-extractor-test.yml"
+          },
           {
             "owners": [],
             "path": "Cargo.lock"
@@ -4835,13 +5045,13 @@
         "owned_file_drift": [],
         "removed": [
           {
-            "ecosystem": "cargo",
+            "ecosystem": "unknown",
             "location": "Cargo.lock",
             "locations": [
               "Cargo.lock"
             ],
-            "name": "chalk-derive",
-            "version": "0.104.0"
+            "name": "rust-extractor-macros",
+            "version": "0.1.0"
           },
           {
             "ecosystem": "cargo",
@@ -4849,8 +5059,233 @@
             "locations": [
               "Cargo.lock"
             ],
-            "name": "chalk-ir",
-            "version": "0.104.0"
+            "name": "base64",
+            "version": "0.23.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "bitflags",
+            "version": "1.3.2"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "bs58",
+            "version": "0.5.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "darling",
+            "version": "0.24.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "darling_core",
+            "version": "0.24.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "darling_macro",
+            "version": "0.24.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "defmt",
+            "version": "1.1.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "defmt-macros",
+            "version": "1.1.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "defmt-parser",
+            "version": "1.0.0"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "dyn-clone",
+            "version": "1.0.20"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "hashbrown",
+            "version": "0.12.3"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "hex",
+            "version": "0.4.3"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "indexmap",
+            "version": "1.9.3"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "jiff",
+            "version": "0.2.37"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "jiff-core",
+            "version": "0.1.1"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "jiff-static",
+            "version": "0.2.37"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "jiff-tzdb",
+            "version": "0.1.8"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "jiff-tzdb-platform",
+            "version": "0.1.3"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "portable-atomic-util",
+            "version": "0.2.7"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "ref-cast",
+            "version": "1.0.26"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "ref-cast-impl",
+            "version": "1.0.26"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "schemars",
+            "version": "0.9.0"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "schemars",
+            "version": "1.2.2"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "serde_with",
+            "version": "3.24.0"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "serde_with_macros",
+            "version": "3.24.0"
+          },
+          {
+            "ecosystem": "cargo",
+            "location": "Cargo.lock",
+            "locations": [
+              "Cargo.lock"
+            ],
+            "name": "tinyvec",
+            "version": "1.13.3"
           }
         ],
         "source_change": null,
@@ -4858,20 +5293,38 @@
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.42.0",
+            "from": "v0.24.0",
             "level": "minor",
             "location": "go/extractor/go.mod",
-            "name": "golang.org/x/mod",
-            "to": "v0.43.0"
+            "name": "golang.org/x/sync",
+            "to": "v0.25.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.49.0",
+            "level": "minor",
+            "location": "go/extractor/go.mod",
+            "name": "golang.org/x/sys",
+            "to": "v0.50.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.52.0",
+            "level": "minor",
+            "location": "go/extractor/go.mod",
+            "name": "golang.org/x/tools",
+            "to": "v0.53.0"
           }
         ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "cb99b6e1c8d6c64bf8ef52fbee92cf9b7f2a2a461d50ebc02fb6e97248fa79cf",
-      "removed": 2,
-      "sbom_sha256": "15bafe05eebf5182150ba2bbab59ae2cffc565c15bc38b307c02fcc34fd17de4"
+      "previous_sbom_sha256": "15bafe05eebf5182150ba2bbab59ae2cffc565c15bc38b307c02fcc34fd17de4",
+      "removed": 27,
+      "sbom_sha256": "1ce5c624a8972ffa3d892aa452f8dbff1e28336fccfbcdd022d6148b0324d25f"
     },
-    "scanned_at": "2026-11-22T05:53:58+00:00",
+    "scanned_at": "2026-11-29T05:53:10+00:00",
     "scorecard": {
       "checks": [
         {
@@ -4958,10 +5411,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2025-71176",
-          "percentile": 0.04472,
-          "score": 0.00154
+          "percentile": 0.04821,
+          "score": 0.00187
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "9.0.3"
@@ -4969,7 +5422,7 @@
         "id": "GHSA-6w46-j5rx-g56g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "python/extractor/poetry.lock",
         "locations": [
           "python/extractor/poetry.lock"
@@ -4994,10 +5447,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2024-5569",
-          "percentile": 0.14656,
-          "score": 0.00236
+          "percentile": 0.18303,
+          "score": 0.00327
         },
-        "epss_date": "2026-11-21T12:00:24Z",
+        "epss_date": "2026-11-28T12:00:21Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.19.1"
@@ -5005,7 +5458,7 @@
         "id": "GHSA-jfmj-5v4g-7637",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.20",
+        "kev_snapshot": "2026.11.27",
         "location": "python/extractor/poetry.lock",
         "locations": [
           "python/extractor/poetry.lock"
@@ -6111,7 +6564,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/tree-sitter-extractor-test.yml",
-          "line": 34,
+          "line": 35,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6121,7 +6574,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/tree-sitter-extractor-test.yml",
-          "line": 42,
+          "line": 43,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6131,7 +6584,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/tree-sitter-extractor-test.yml",
-          "line": 48,
+          "line": 49,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6470,5 +6923,5 @@
       ]
     }
   },
-  "updated": "2026-11-22"
+  "updated": "2026-11-29"
 }
