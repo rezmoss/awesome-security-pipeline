@@ -306,6 +306,66 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 2,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "244584034808f267eaa77fa7128f6c1ac68e65e0",
+      "date": "2026-12-06",
+      "dependencies": 478,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 5,
+      "fixable": 2,
+      "go_binary_reason": "no published release",
+      "go_binary_state": "no-release",
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": null,
+      "in_binary_resolved": null,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 2,
+      "osv_only": 18,
+      "ref": "main",
+      "release_changed": false,
+      "release_evidence": null,
+      "release_integrity": null,
+      "removed": 2,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 5.8,
+      "scorecard_date": "2026-11-30",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 2,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 2,
+      "workflow": {
+        "High": 110,
+        "Low": 26,
+        "Medium": 1,
+        "files": 45
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 2
     }
   ],
   "latest": {
@@ -313,27 +373,27 @@
     "category": "Static Application Security Testing (SAST) \u203a Multi-language",
     "changes": {
       "added": [
-        "extractor-common@0.1.0",
-        "yeast-python@0.1.0"
+        "actions/cache@v4.3.0",
+        "actions/checkout@v5.1.0"
       ],
       "added_detail": [
         {
-          "ecosystem": "unknown",
-          "location": "Cargo.lock",
+          "ecosystem": "github",
+          "location": ".github/workflows/rust-checks.yml",
           "locations": [
-            "Cargo.lock"
+            ".github/workflows/rust-checks.yml"
           ],
-          "name": "extractor-common",
-          "version": "0.1.0"
+          "name": "actions/cache",
+          "version": "v4.3.0"
         },
         {
-          "ecosystem": "unknown",
-          "location": "Cargo.lock",
+          "ecosystem": "github",
+          "location": ".github/workflows/rust-checks.yml",
           "locations": [
-            "Cargo.lock"
+            ".github/workflows/rust-checks.yml"
           ],
-          "name": "yeast-python",
-          "version": "0.1.0"
+          "name": "actions/checkout",
+          "version": "v5.1.0"
         }
       ],
       "advisory_state": "ok",
@@ -341,30 +401,29 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "44991094649",
-        "sbom_sha256": "15bafe05eebf5182150ba2bbab59ae2cffc565c15bc38b307c02fcc34fd17de4"
+        "run_id": "46230827192",
+        "sbom_sha256": "1ce5c624a8972ffa3d892aa452f8dbff1e28336fccfbcdd022d6148b0324d25f"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 5
+          "go-h1": 8
         },
-        "comparable": 5,
+        "comparable": 8,
         "disjoint_kinds": 0,
         "packages_total": 559,
-        "same_version_pairs": 554
+        "same_version_pairs": 557
       },
-      "distinct_version_changes": 3,
+      "distinct_version_changes": 0,
       "downgraded": [],
       "file_changes": [
-        ".github/workflows/codeql-analysis.yml",
-        ".github/workflows/csharp-qltest.yml",
-        ".github/workflows/ql-for-ql-build.yml",
-        ".github/workflows/tree-sitter-extractor-test.yml",
-        "Cargo.lock",
-        "go/extractor/go.mod"
+        ".github/workflows/cpp-bmn.yml",
+        ".github/workflows/ql-for-ql-tests.yml",
+        ".github/workflows/rust.yml",
+        ".github/workflows/update-rust-analyzer.lock.yml",
+        "Cargo.lock"
       ],
       "in_binary_state": "unavailable",
       "integrity_changes": [],
@@ -382,346 +441,40 @@
       "previous_ref": "main",
       "release_changed": false,
       "removed": [
-        "rust-extractor-macros@0.1.0",
-        "base64@0.23.1",
-        "bitflags@1.3.2",
-        "bs58@0.5.1",
-        "darling@0.24.1",
-        "darling_core@0.24.1",
-        "darling_macro@0.24.1",
-        "defmt@1.1.1",
-        "defmt-macros@1.1.1",
-        "defmt-parser@1.0.0",
-        "dyn-clone@1.0.20",
-        "hashbrown@0.12.3",
-        "hex@0.4.3",
-        "indexmap@1.9.3",
-        "jiff@0.2.37",
-        "jiff-core@0.1.1",
-        "jiff-static@0.2.37",
-        "jiff-tzdb@0.1.8",
-        "jiff-tzdb-platform@0.1.3",
-        "portable-atomic-util@0.2.7",
-        "ref-cast@1.0.26",
-        "ref-cast-impl@1.0.26",
-        "schemars@0.9.0",
-        "schemars@1.2.2",
-        "serde_with@3.24.0",
-        "serde_with_macros@3.24.0",
-        "tinyvec@1.13.3"
+        "actions/checkout@v5",
+        "actions/checkout@v5"
       ],
       "removed_detail": [
         {
-          "ecosystem": "unknown",
-          "location": "Cargo.lock",
+          "ecosystem": "github",
+          "location": ".github/workflows/yeast-test.yml",
           "locations": [
-            "Cargo.lock"
+            ".github/workflows/yeast-test.yml"
           ],
-          "name": "rust-extractor-macros",
-          "version": "0.1.0"
+          "name": "actions/checkout",
+          "version": "v5"
         },
         {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
+          "ecosystem": "github",
+          "location": ".github/workflows/tree-sitter-extractor-test.yml",
           "locations": [
-            "Cargo.lock"
+            ".github/workflows/tree-sitter-extractor-test.yml"
           ],
-          "name": "base64",
-          "version": "0.23.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "bitflags",
-          "version": "1.3.2"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "bs58",
-          "version": "0.5.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "darling",
-          "version": "0.24.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "darling_core",
-          "version": "0.24.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "darling_macro",
-          "version": "0.24.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "defmt",
-          "version": "1.1.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "defmt-macros",
-          "version": "1.1.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "defmt-parser",
-          "version": "1.0.0"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "dyn-clone",
-          "version": "1.0.20"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "hashbrown",
-          "version": "0.12.3"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "hex",
-          "version": "0.4.3"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "indexmap",
-          "version": "1.9.3"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "jiff",
-          "version": "0.2.37"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "jiff-core",
-          "version": "0.1.1"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "jiff-static",
-          "version": "0.2.37"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "jiff-tzdb",
-          "version": "0.1.8"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "jiff-tzdb-platform",
-          "version": "0.1.3"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "portable-atomic-util",
-          "version": "0.2.7"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "ref-cast",
-          "version": "1.0.26"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "ref-cast-impl",
-          "version": "1.0.26"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "schemars",
-          "version": "0.9.0"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "schemars",
-          "version": "1.2.2"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "serde_with",
-          "version": "3.24.0"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "serde_with_macros",
-          "version": "3.24.0"
-        },
-        {
-          "ecosystem": "cargo",
-          "location": "Cargo.lock",
-          "locations": [
-            "Cargo.lock"
-          ],
-          "name": "tinyvec",
-          "version": "1.13.3"
+          "name": "actions/checkout",
+          "version": "v5"
         }
       ],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.24.0",
-          "level": "minor",
-          "location": "go/extractor/go.mod",
-          "package": "golang.org/x/sync",
-          "to": "v0.25.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.49.0",
-          "level": "minor",
-          "location": "go/extractor/go.mod",
-          "package": "golang.org/x/sys",
-          "to": "v0.50.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.52.0",
-          "level": "minor",
-          "location": "go/extractor/go.mod",
-          "package": "golang.org/x/tools",
-          "to": "v0.53.0"
-        }
-      ],
-      "version_changes": [
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.24.0",
-          "level": "minor",
-          "location": "go/extractor/go.mod",
-          "name": "golang.org/x/sync",
-          "to": "v0.25.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.49.0",
-          "level": "minor",
-          "location": "go/extractor/go.mod",
-          "name": "golang.org/x/sys",
-          "to": "v0.50.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.52.0",
-          "level": "minor",
-          "location": "go/extractor/go.mod",
-          "name": "golang.org/x/tools",
-          "to": "v0.53.0"
-        }
-      ],
+      "upgraded": [],
+      "version_changes": [],
       "version_set_changes": [],
       "workflow_new": 0,
-      "workflow_resolved": 0
+      "workflow_resolved": 2
     },
-    "commit": "117209c03510a6197ad0ada8bbce32d402211f32",
+    "commit": "244584034808f267eaa77fa7128f6c1ac68e65e0",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -3876,6 +3629,14 @@
       {
         "ecosystem": "github",
         "licenses": [],
+        "location": ".github/workflows/rust-checks.yml",
+        "name": "actions/cache",
+        "purl": "pkg:github/actions/cache@v4.3.0",
+        "version": "v4.3.0"
+      },
+      {
+        "ecosystem": "github",
+        "licenses": [],
         "location": ".github/actions/cache-query-compilation/action.yml",
         "name": "actions/cache/restore",
         "purl": "pkg:github/actions/cache@v3#restore",
@@ -3904,6 +3665,14 @@
         "name": "actions/checkout",
         "purl": "pkg:github/actions/checkout@v5",
         "version": "v5"
+      },
+      {
+        "ecosystem": "github",
+        "licenses": [],
+        "location": ".github/workflows/rust-checks.yml",
+        "name": "actions/checkout",
+        "purl": "pkg:github/actions/checkout@v5.1.0",
+        "version": "v5.1.0"
       },
       {
         "ecosystem": "github",
@@ -4623,13 +4392,12 @@
       ".github/workflows/ql-for-ql-tests.yml",
       ".github/workflows/query-list.yml",
       ".github/workflows/rust-analysis.yml",
+      ".github/workflows/rust-checks.yml",
       ".github/workflows/rust.yml",
       ".github/workflows/swift.yml",
       ".github/workflows/sync-files.yml",
-      ".github/workflows/tree-sitter-extractor-test.yml",
       ".github/workflows/update-rust-analyzer.lock.yml",
       ".github/workflows/validate-change-notes.yml",
-      ".github/workflows/yeast-test.yml",
       ".github/workflows/zipmerge-test.yml",
       "Cargo.lock",
       "Cargo.toml",
@@ -4931,113 +4699,113 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-29T05:53:20+00:00",
+      "queried_at": "2026-12-06T05:54:04+00:00",
       "states": {}
     },
     "ref": "main",
     "ref_kind": "default-branch",
     "released_at": null,
     "repository": "github/codeql",
-    "sbom_sha256": "1ce5c624a8972ffa3d892aa452f8dbff1e28336fccfbcdd022d6148b0324d25f",
+    "sbom_sha256": "13739737e733359eff698d4d86bbbd4759c7a6a5f053cf28842e9f66de769556",
     "sbomlyze_diff": {
       "added": 2,
       "baseline": {
         "attempt": "1",
-        "run_id": "44991094649"
+        "run_id": "46230827192"
       },
-      "changed": 3,
+      "changed": 0,
       "contract": "sbomlyze-diff-0.7",
       "drift": {
-        "distinct_version_changes": 3,
+        "distinct_version_changes": 0,
         "downgrades": 0,
-        "file_changes": 6,
+        "file_changes": 5,
         "integrity_drift": 0,
         "license_changes": 0,
         "metadata_drift": 0,
         "owned_file_drift": 0,
         "owned_files_changed": 0,
         "unknown_direction": 0,
-        "upgrades": 3,
-        "version_drift": 3
+        "upgrades": 0,
+        "version_drift": 0
       },
       "findings": [
-        "Inventory: -25 components (-4.3%)",
-        "3 version upgrades (3 minor) among 557 shared packages",
-        "Integrity drift checked only 5 of 554 same-version packages; the rest carry no comparable digest",
-        "6 file entries changed content (not package integrity drift): /.github/workflows/codeql-analysis.yml, /.github/workflows/csharp-qltest.yml, /.github/workflows/ql-for-ql-build.yml, /.github/workflows/tree-sitter-extractor-test.yml, /Cargo.lock + 1 more",
-        "96.3% of removed packages are cargo, concentrated in /Cargo.lock",
-        "Top removal areas: /Cargo.lock (27)",
-        "Core system packages stable: github (90), pypi (21) unchanged"
+        "Inventory: -1 files (-2.1%)",
+        "0 version changes among 557 shared packages \u2014 no actual upgrades",
+        "Integrity drift checked only 8 of 557 same-version packages; the rest carry no comparable digest",
+        "5 file entries changed content (not package integrity drift): /.github/workflows/cpp-bmn.yml, /.github/workflows/ql-for-ql-tests.yml, /.github/workflows/rust.yml, /.github/workflows/update-rust-analyzer.lock.yml, /Cargo.lock",
+        "Core system packages stable: cargo (394), library (40), pypi (21) unchanged",
+        "github: 90 packages before and after (0 version changes, 4 added/removed/moved)"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
         "added": [
           {
-            "ecosystem": "unknown",
-            "location": "Cargo.lock",
+            "ecosystem": "github",
+            "location": ".github/workflows/rust-checks.yml",
             "locations": [
-              "Cargo.lock"
+              ".github/workflows/rust-checks.yml"
             ],
-            "name": "extractor-common",
-            "version": "0.1.0"
+            "name": "actions/cache",
+            "version": "v4.3.0"
           },
           {
-            "ecosystem": "unknown",
-            "location": "Cargo.lock",
+            "ecosystem": "github",
+            "location": ".github/workflows/rust-checks.yml",
             "locations": [
-              "Cargo.lock"
+              ".github/workflows/rust-checks.yml"
             ],
-            "name": "yeast-python",
-            "version": "0.1.0"
+            "name": "actions/checkout",
+            "version": "v5.1.0"
           }
         ],
         "digest_coverage": {
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 5
+            "go-h1": 8
           },
-          "comparable": 5,
+          "comparable": 8,
           "disjoint_kinds": 0,
           "packages_total": 559,
-          "same_version_pairs": 554
+          "same_version_pairs": 557
         },
         "file_changes": [
           {
             "owners": [],
-            "path": ".github/workflows/codeql-analysis.yml"
+            "path": ".github/workflows/cpp-bmn.yml"
           },
           {
             "owners": [],
-            "path": ".github/workflows/csharp-qltest.yml"
+            "path": ".github/workflows/ql-for-ql-tests.yml"
           },
           {
             "owners": [],
-            "path": ".github/workflows/ql-for-ql-build.yml"
+            "path": ".github/workflows/rust.yml"
           },
           {
             "owners": [],
-            "path": ".github/workflows/tree-sitter-extractor-test.yml"
+            "path": ".github/workflows/update-rust-analyzer.lock.yml"
           },
           {
             "owners": [],
             "path": "Cargo.lock"
-          },
-          {
-            "owners": [],
-            "path": "go/extractor/go.mod"
           }
         ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
-          "files_compared": 48,
+          "files_compared": 46,
           "files_unverified": 0,
           "owned_files_after": 0,
-          "unowned_files_after": 48
+          "unowned_files_after": 47
         },
-        "files_added": [],
-        "files_removed": [],
+        "files_added": [
+          ".github/workflows/rust-checks.yml"
+        ],
+        "files_removed": [
+          ".github/workflows/tree-sitter-extractor-test.yml",
+          ".github/workflows/yeast-test.yml"
+        ],
         "integrity_changes": [],
         "license_changes": [],
         "metadata_changes": [],
@@ -5045,286 +4813,33 @@
         "owned_file_drift": [],
         "removed": [
           {
-            "ecosystem": "unknown",
-            "location": "Cargo.lock",
+            "ecosystem": "github",
+            "location": ".github/workflows/yeast-test.yml",
             "locations": [
-              "Cargo.lock"
+              ".github/workflows/yeast-test.yml"
             ],
-            "name": "rust-extractor-macros",
-            "version": "0.1.0"
+            "name": "actions/checkout",
+            "version": "v5"
           },
           {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
+            "ecosystem": "github",
+            "location": ".github/workflows/tree-sitter-extractor-test.yml",
             "locations": [
-              "Cargo.lock"
+              ".github/workflows/tree-sitter-extractor-test.yml"
             ],
-            "name": "base64",
-            "version": "0.23.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "bitflags",
-            "version": "1.3.2"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "bs58",
-            "version": "0.5.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "darling",
-            "version": "0.24.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "darling_core",
-            "version": "0.24.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "darling_macro",
-            "version": "0.24.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "defmt",
-            "version": "1.1.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "defmt-macros",
-            "version": "1.1.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "defmt-parser",
-            "version": "1.0.0"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "dyn-clone",
-            "version": "1.0.20"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "hashbrown",
-            "version": "0.12.3"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "hex",
-            "version": "0.4.3"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "indexmap",
-            "version": "1.9.3"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "jiff",
-            "version": "0.2.37"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "jiff-core",
-            "version": "0.1.1"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "jiff-static",
-            "version": "0.2.37"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "jiff-tzdb",
-            "version": "0.1.8"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "jiff-tzdb-platform",
-            "version": "0.1.3"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "portable-atomic-util",
-            "version": "0.2.7"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "ref-cast",
-            "version": "1.0.26"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "ref-cast-impl",
-            "version": "1.0.26"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "schemars",
-            "version": "0.9.0"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "schemars",
-            "version": "1.2.2"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "serde_with",
-            "version": "3.24.0"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "serde_with_macros",
-            "version": "3.24.0"
-          },
-          {
-            "ecosystem": "cargo",
-            "location": "Cargo.lock",
-            "locations": [
-              "Cargo.lock"
-            ],
-            "name": "tinyvec",
-            "version": "1.13.3"
+            "name": "actions/checkout",
+            "version": "v5"
           }
         ],
         "source_change": null,
-        "version_changes": [
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.24.0",
-            "level": "minor",
-            "location": "go/extractor/go.mod",
-            "name": "golang.org/x/sync",
-            "to": "v0.25.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.49.0",
-            "level": "minor",
-            "location": "go/extractor/go.mod",
-            "name": "golang.org/x/sys",
-            "to": "v0.50.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.52.0",
-            "level": "minor",
-            "location": "go/extractor/go.mod",
-            "name": "golang.org/x/tools",
-            "to": "v0.53.0"
-          }
-        ],
+        "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "15bafe05eebf5182150ba2bbab59ae2cffc565c15bc38b307c02fcc34fd17de4",
-      "removed": 27,
-      "sbom_sha256": "1ce5c624a8972ffa3d892aa452f8dbff1e28336fccfbcdd022d6148b0324d25f"
+      "previous_sbom_sha256": "1ce5c624a8972ffa3d892aa452f8dbff1e28336fccfbcdd022d6148b0324d25f",
+      "removed": 2,
+      "sbom_sha256": "13739737e733359eff698d4d86bbbd4759c7a6a5f053cf28842e9f66de769556"
     },
-    "scanned_at": "2026-11-29T05:53:10+00:00",
+    "scanned_at": "2026-12-06T05:53:49+00:00",
     "scorecard": {
       "checks": [
         {
@@ -5398,10 +4913,10 @@
           "score": -1
         }
       ],
-      "date": "2026-11-16",
+      "date": "2026-11-30",
       "score": 5.8,
       "source": "openssf-api",
-      "version": "v5.6.0"
+      "version": "v5.7.0"
     },
     "vulnerabilities": [
       {
@@ -5411,10 +4926,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2025-71176",
-          "percentile": 0.04821,
-          "score": 0.00187
+          "percentile": 0.04658,
+          "score": 0.00154
         },
-        "epss_date": "2026-11-28T12:00:21Z",
+        "epss_date": "2026-12-05T12:00:22Z",
         "fix_state": "fixed",
         "fixed_in": [
           "9.0.3"
@@ -5422,7 +4937,7 @@
         "id": "GHSA-6w46-j5rx-g56g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
+        "kev_snapshot": "2026.12.04",
         "location": "python/extractor/poetry.lock",
         "locations": [
           "python/extractor/poetry.lock"
@@ -5447,10 +4962,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2024-5569",
-          "percentile": 0.18303,
-          "score": 0.00327
+          "percentile": 0.15529,
+          "score": 0.00236
         },
-        "epss_date": "2026-11-28T12:00:21Z",
+        "epss_date": "2026-12-05T12:00:22Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.19.1"
@@ -5458,7 +4973,7 @@
         "id": "GHSA-jfmj-5v4g-7637",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
+        "kev_snapshot": "2026.12.04",
         "location": "python/extractor/poetry.lock",
         "locations": [
           "python/extractor/poetry.lock"
@@ -5478,7 +4993,7 @@
       }
     ],
     "workflow_audit": {
-      "files": 46,
+      "files": 45,
       "findings": [
         {
           "confidence": "High",
@@ -5614,17 +5129,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/cpp-bmn.yml",
-          "line": 33,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/cpp-bmn.yml",
-          "line": 46,
+          "line": 30,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6364,7 +5869,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/ql-for-ql-tests.yml",
-          "line": 67,
+          "line": 65,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6374,7 +5879,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/ql-for-ql-tests.yml",
-          "line": 73,
+          "line": 71,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6384,7 +5889,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/ql-for-ql-tests.yml",
-          "line": 80,
+          "line": 78,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6464,27 +5969,7 @@
           "confidence": "High",
           "description": "unpinned action reference",
           "file": ".github/workflows/rust.yml",
-          "line": 38,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/rust.yml",
-          "line": 61,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/rust.yml",
-          "line": 77,
+          "line": 35,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6563,48 +6048,8 @@
         {
           "confidence": "High",
           "description": "unpinned action reference",
-          "file": ".github/workflows/tree-sitter-extractor-test.yml",
-          "line": 35,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/tree-sitter-extractor-test.yml",
-          "line": 43,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/tree-sitter-extractor-test.yml",
-          "line": 49,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
           "file": ".github/workflows/validate-change-notes.yml",
           "line": 25,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/yeast-test.yml",
-          "line": 30,
           "note": "this step",
           "rule": "unpinned-uses",
           "severity": "High",
@@ -6834,7 +6279,7 @@
           "confidence": "High",
           "description": "use GitHub's dedicated self-repository syntax",
           "file": ".github/workflows/ql-for-ql-tests.yml",
-          "line": 49,
+          "line": 47,
           "note": "this step",
           "rule": "self-repository",
           "severity": "Low",
@@ -6844,7 +6289,7 @@
           "confidence": "High",
           "description": "use GitHub's dedicated self-repository syntax",
           "file": ".github/workflows/ql-for-ql-tests.yml",
-          "line": 79,
+          "line": 77,
           "note": "this step",
           "rule": "self-repository",
           "severity": "Low",
@@ -6864,7 +6309,7 @@
           "confidence": "High",
           "description": "use GitHub's dedicated self-repository syntax",
           "file": ".github/workflows/rust.yml",
-          "line": 79,
+          "line": 37,
           "note": "this step",
           "rule": "self-repository",
           "severity": "Low",
@@ -6923,5 +6368,5 @@
       ]
     }
   },
-  "updated": "2026-11-29"
+  "updated": "2026-12-06"
 }

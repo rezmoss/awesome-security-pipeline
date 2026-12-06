@@ -306,6 +306,66 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "f7b3bb511efef6bf174361ecd3d36bbfac3410ce",
+      "date": "2026-12-06",
+      "dependencies": 3,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 1,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "26.12.0.136340",
+      "release_changed": true,
+      "release_evidence": null,
+      "release_integrity": "no-assets",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 4.9,
+      "scorecard_date": "2026-11-30",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 1,
+        "Low": 0,
+        "Medium": 0,
+        "files": 1
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -315,12 +375,12 @@
       "added": [],
       "added_detail": [],
       "advisory_state": "ok",
-      "any": false,
+      "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "44991094649",
-        "sbom_sha256": "98b3e7e3a3963847fab35841d2b2e3f53135a6a412c55caa7aeeea9550f6f0c3"
+        "run_id": "46230827192",
+        "sbom_sha256": "2ef301a19b1e008f39378311233502ba087f1cdc0ece996789f6a2de2fd1c907"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -332,9 +392,11 @@
         "packages_total": 3,
         "same_version_pairs": 3
       },
-      "distinct_version_changes": null,
+      "distinct_version_changes": 0,
       "downgraded": [],
-      "file_changes": [],
+      "file_changes": [
+        ".github/workflows/build.yml"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
       "license_changes": [],
@@ -345,7 +407,7 @@
       "new_severe": 0,
       "new_vulnerabilities": [],
       "previous_ref": "26.11.0.134175",
-      "release_changed": false,
+      "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
@@ -358,7 +420,7 @@
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "711081b538c275fed91ca9747272d854118e2457",
+    "commit": "f7b3bb511efef6bf174361ecd3d36bbfac3410ce",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -488,10 +550,10 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-29T05:56:01+00:00",
+      "queried_at": "2026-12-06T05:57:20+00:00",
       "states": {}
     },
-    "ref": "26.11.0.134175",
+    "ref": "26.12.0.136340",
     "ref_kind": "release",
     "release_integrity": {
       "assets": 0,
@@ -502,21 +564,36 @@
       "signatures_published": false,
       "verdict": "no-assets"
     },
-    "released_at": "2026-11-04T15:13:10Z",
+    "released_at": "2026-12-03T12:10:48Z",
     "repository": "SonarSource/sonarqube",
-    "sbom_sha256": "2ef301a19b1e008f39378311233502ba087f1cdc0ece996789f6a2de2fd1c907",
+    "sbom_sha256": "533ae49eaa6fb6399d95c734607d653d57b947d81ef0b95b9cb28f2bc1adf93c",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "44991094649"
+        "run_id": "46230827192"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {},
+      "drift": {
+        "distinct_version_changes": 0,
+        "downgrades": 0,
+        "file_changes": 1,
+        "integrity_drift": 0,
+        "license_changes": 0,
+        "metadata_drift": 0,
+        "owned_file_drift": 0,
+        "owned_files_changed": 0,
+        "unknown_direction": 0,
+        "upgrades": 0,
+        "version_drift": 0
+      },
       "findings": [
-        "0 version changes among 3 shared packages \u2014 no actual upgrades"
+        "Scanned SonarSource/sonarqube changed: 26.11.0.134175 \u2192 26.12.0.136340",
+        "0 version changes among 3 shared packages \u2014 no actual upgrades",
+        "1 file entries changed content (not package integrity drift): /.github/workflows/build.yml"
       ],
+      "html": "sbomlyze-diff.html",
       "occurrences": {
         "added": [],
         "digest_coverage": {
@@ -528,7 +605,12 @@
           "packages_total": 3,
           "same_version_pairs": 3
         },
-        "file_changes": [],
+        "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/build.yml"
+          }
+        ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -545,15 +627,19 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": null,
+        "source_change": {
+          "from": "26.11.0.134175",
+          "name": "SonarSource/sonarqube",
+          "to": "26.12.0.136340"
+        },
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "98b3e7e3a3963847fab35841d2b2e3f53135a6a412c55caa7aeeea9550f6f0c3",
+      "previous_sbom_sha256": "2ef301a19b1e008f39378311233502ba087f1cdc0ece996789f6a2de2fd1c907",
       "removed": 0,
-      "sbom_sha256": "2ef301a19b1e008f39378311233502ba087f1cdc0ece996789f6a2de2fd1c907"
+      "sbom_sha256": "533ae49eaa6fb6399d95c734607d653d57b947d81ef0b95b9cb28f2bc1adf93c"
     },
-    "scanned_at": "2026-11-29T05:55:58+00:00",
+    "scanned_at": "2026-12-06T05:57:16+00:00",
     "scorecard": {
       "checks": [
         {
@@ -627,7 +713,7 @@
           "score": -1
         }
       ],
-      "date": "2026-11-23",
+      "date": "2026-11-30",
       "score": 4.9,
       "source": "openssf-api",
       "version": "v5.7.0"
@@ -640,7 +726,7 @@
           "confidence": "High",
           "description": "unpinned image references",
           "file": ".github/workflows/build.yml",
-          "line": 25,
+          "line": 51,
           "note": "container image uses the floating 'latest' tag",
           "rule": "unpinned-images",
           "severity": "High",
@@ -649,5 +735,5 @@
       ]
     }
   },
-  "updated": "2026-11-29"
+  "updated": "2026-12-06"
 }

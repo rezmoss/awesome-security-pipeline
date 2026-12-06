@@ -344,6 +344,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "acf34ecbf184fdb9e68be176d9e2e4435bb44f1e",
+      "date": "2026-12-06",
+      "dependencies": 101,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 2,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.27.4",
+      "in_binary": {
+        "dependencies": 0,
+        "records": 0,
+        "stdlib": 0,
+        "total": 0
+      },
+      "in_binary_new": 0,
+      "in_binary_resolved": 30,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "v0.17.0",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": null,
+        "signature": null
+      },
+      "release_integrity": "checksums-only",
+      "removed": 0,
+      "resolved_advisories": 9,
+      "resolved_vulnerabilities": 9,
+      "scorecard": 6.1,
+      "scorecard_date": "2026-12-06",
+      "scorecard_note": null,
+      "scorecard_source": "scorecard-cli",
+      "unknown_direction": 0,
+      "upgraded": 5,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 1,
+        "Low": 0,
+        "Medium": 8,
+        "files": 4
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -357,38 +427,75 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "44991094649",
-        "sbom_sha256": "dbcbd60f2a615fe958ec7ccdd4cba4c7f6392f90e95a9bc2188e5968769cba09"
+        "run_id": "46230827192",
+        "sbom_sha256": "f6b948e97e3d8a24fee4188027846608997496e60d7c65d6b103e519023ef4a0"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 86
+          "go-h1": 81
         },
-        "comparable": 86,
+        "comparable": 81,
         "disjoint_kinds": 0,
         "packages_total": 108,
-        "same_version_pairs": 108
+        "same_version_pairs": 103
       },
-      "distinct_version_changes": null,
+      "distinct_version_changes": 5,
       "downgraded": [],
-      "file_changes": [],
+      "file_changes": [
+        ".github/workflows/build.yml",
+        "go.mod"
+      ],
       "in_binary_new": [],
-      "in_binary_resolved": [],
+      "in_binary_resolved": [
+        "GO-2026-4970",
+        "GO-2026-5026",
+        "GO-2026-5037",
+        "GO-2026-5038",
+        "GO-2026-5039",
+        "GO-2026-5856",
+        "GO-2026-5942",
+        "GO-2026-5972",
+        "GO-2026-6088",
+        "GO-2026-6089",
+        "GO-2026-6090",
+        "GO-2026-6091",
+        "GO-2026-6218",
+        "GO-2026-6599",
+        "GO-2026-6600",
+        "GO-2026-6603",
+        "GO-2026-6605",
+        "GO-2026-6607",
+        "GO-2026-6608",
+        "GO-2026-6609",
+        "GO-2026-6610",
+        "GO-2026-6611",
+        "GO-2026-6612",
+        "GO-2026-6613",
+        "GO-2026-6617",
+        "GO-2026-6629",
+        "GO-2026-6809",
+        "GO-2026-6859",
+        "GO-2026-6860",
+        "GO-2026-6866"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
-      "kev_method": "snapshot difference",
-      "kev_new": [],
-      "kev_new_match": [],
       "license_changes": [],
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 1,
-      "new_severe": 1,
-      "new_vulnerabilities": [
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": [],
+      "previous_ref": "v0.16.0",
+      "release_changed": true,
+      "removed": [],
+      "removed_detail": [],
+      "resolved_advisories": 9,
+      "resolved_vulnerabilities": [
         {
           "aliases": [
             "CVE-2026-39821"
@@ -413,12 +520,6 @@
           "locations": [
             "go.mod"
           ],
-          "new": {
-            "advisory": "updated since last scan",
-            "modified": "2026-11-23T21:12:28.671130412Z",
-            "published": "2026-05-22T02:46:43Z",
-            "reason": "unchanged version"
-          },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
@@ -431,23 +532,409 @@
           "summary": "The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an error. This behavior can lead to privilege escalation in programs using the idna pac",
           "url": "https://go.dev/cl/767220",
           "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-78659"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-78659",
+            "percentile": 0.55716,
+            "score": 0.00851
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.60.0"
+          ],
+          "id": "GO-2026-6603",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-25T10:42:40.640138137Z",
+          "osv_published": "2026-10-08T22:31:09Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "High",
+          "summary": "When \"Trailer\" headers are sent by a client, the HTTP server internally uses the header values to populate the Request.Trailer map passed to the server handler. Because Request.Trailer is a map, each entry incurs memory overhead. For HTTP/2 servers, a malicious client can exploit this by sending a \"",
+          "url": "https://go.dev/cl/847185",
+          "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-78660"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-78660",
+            "percentile": 0.37745,
+            "score": 0.00523
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.60.0"
+          ],
+          "id": "GO-2026-6610",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-26T10:57:27.006307313Z",
+          "osv_published": "2026-10-08T22:31:09Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "High",
+          "summary": "Historically, we have been rather lax about malformed framing-related headers in our HTTP/2 implementation, as they cannot interfere with HTTP/2 framing. However, this makes it possible for our HTTP/2 implementation to forward responses containing such headers to an HTTP/1 client when acting as a re",
+          "url": "https://go.dev/cl/835145",
+          "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-78669"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-78669",
+            "percentile": 0.5414,
+            "score": 0.00817
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.60.0"
+          ],
+          "id": "GO-2026-6611",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-25T10:42:40.818562830Z",
+          "osv_published": "2026-10-08T22:31:09Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "High",
+          "summary": "A malicious HTTP/2 peer can cause excessive CPU consumption in the client or server by opening a large number of streams and then sending many small SETTINGS frames containing SETTINGS_INITIAL_WINDOW_SIZE values.",
+          "url": "https://go.dev/cl/847186",
+          "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-78663"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-78663",
+            "percentile": 0.63027,
+            "score": 0.01032
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.60.0"
+          ],
+          "id": "GO-2026-6612",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-23T21:12:28.295006823Z",
+          "osv_published": "2026-10-08T22:31:09Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "Critical",
+          "summary": "The HTTP/2 server can refund connection-level flow control twice for the same data: Once when a client resets a stream (refunding data for any sent-but-unread portion of the stream), and again when a request handler reads the buffered data. A malicious client can exploit this to bypass the configure",
+          "url": "https://go.dev/cl/847187",
+          "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97032"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-97032",
+            "percentile": 0.50227,
+            "score": 0.00729
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.60.0"
+          ],
+          "id": "GO-2026-6617",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-23T21:12:28.960393562Z",
+          "osv_published": "2026-10-08T22:31:09Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "High",
+          "summary": "HTTP/2 servers could end up crashing due to inadvertently modifying its HPACK encoder concurrently. This happens because the server modifies the HPACK encoder from two goroutines without synchronization: one uses the encoder to encode a HEADERS frame as part of a response sent to a client and the ot",
+          "url": "https://go.dev/cl/847188",
+          "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-56851"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-56851",
+            "percentile": 0.43354,
+            "score": 0.00609
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.41.0"
+          ],
+          "id": "GO-2026-6629",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-11-23T21:12:29.495073874Z",
+          "osv_published": "2026-10-07T14:09:43Z",
+          "package": "golang.org/x/text",
+          "purl": "pkg:golang/golang.org/x/text@v0.39.0",
+          "severity": "High",
+          "summary": "The Nickname profile can panic with an out-of-bounds slice error when transforming crafted input into a short destination buffer.",
+          "url": "https://go.dev/cl/793360",
+          "version": "v0.39.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-78661"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-78661",
+            "percentile": 0.33963,
+            "score": 0.00481
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.62.0"
+          ],
+          "id": "GO-2026-6860",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-10-27T21:30:04.890809062Z",
+          "osv_published": "2026-10-27T21:16:18Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "High",
+          "summary": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") cau",
+          "url": "https://go.dev/cl/849365",
+          "version": "v0.56.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97045"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-97045",
+            "percentile": 0.19722,
+            "score": 0.00338
+          },
+          "epss_date": "2026-11-28T12:00:21Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.62.0"
+          ],
+          "id": "GO-2026-6866",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.11.27",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-10-27T21:45:08.978077289Z",
+          "osv_published": "2026-10-27T21:16:18Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.56.0",
+          "severity": "Medium",
+          "summary": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> f",
+          "url": "https://go.dev/cl/855121",
+          "version": "v0.56.0"
         }
       ],
-      "previous_ref": "v0.16.0",
-      "release_changed": false,
-      "removed": [],
-      "removed_detail": [],
-      "resolved_advisories": 0,
-      "resolved_vulnerabilities": [],
+      "scorecard": {
+        "from": 5.4,
+        "to": 6.1
+      },
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [],
-      "version_changes": [],
+      "upgraded": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.56.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/net",
+          "to": "v0.62.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.21.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/sync",
+          "to": "v0.24.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.46.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/sys",
+          "to": "v0.49.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.44.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/term",
+          "to": "v0.47.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.39.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/text",
+          "to": "v0.43.0"
+        }
+      ],
+      "version_changes": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.56.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/net",
+          "to": "v0.62.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.21.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/sync",
+          "to": "v0.24.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.46.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/sys",
+          "to": "v0.49.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.44.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/term",
+          "to": "v0.47.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.39.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/text",
+          "to": "v0.43.0"
+        }
+      ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "5c6c22d51b926020e7414e1f1e051851d1a2feff",
+    "commit": "acf34ecbf184fdb9e68be176d9e2e4435bb44f1e",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -1108,8 +1595,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "version": "v0.56.0"
+        "purl": "pkg:golang/golang.org/x/net@v0.62.0",
+        "version": "v0.62.0"
       },
       {
         "ecosystem": "golang",
@@ -1124,32 +1611,32 @@
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/sync",
-        "purl": "pkg:golang/golang.org/x/sync@v0.21.0",
-        "version": "v0.21.0"
+        "purl": "pkg:golang/golang.org/x/sync@v0.24.0",
+        "version": "v0.24.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/sys",
-        "purl": "pkg:golang/golang.org/x/sys@v0.46.0",
-        "version": "v0.46.0"
+        "purl": "pkg:golang/golang.org/x/sys@v0.49.0",
+        "version": "v0.49.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/term",
-        "purl": "pkg:golang/golang.org/x/term@v0.44.0",
-        "version": "v0.44.0"
+        "purl": "pkg:golang/golang.org/x/term@v0.47.0",
+        "version": "v0.47.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/text",
-        "purl": "pkg:golang/golang.org/x/text@v0.39.0",
-        "version": "v0.39.0"
+        "purl": "pkg:golang/golang.org/x/text@v0.43.0",
+        "version": "v0.43.0"
       },
       {
         "ecosystem": "golang",
@@ -1299,805 +1786,12 @@
     "description": "Check Kubernetes against CIS benchmarks",
     "errors": [],
     "go_binary": {
-      "asset": "kube-bench_0.16.0_linux_amd64.tar.gz",
+      "asset": "kube-bench_0.17.0_linux_amd64.tar.gz",
       "binary": "kube-bench",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-11-24T15:56:00Z",
-      "findings": [
-        {
-          "aliases": [
-            "CVE-2026-39822"
-          ],
-          "epss": {
-            "cve": "CVE-2026-39822",
-            "percentile": 0.04585,
-            "score": 0.00182
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.5",
-          "id": "GO-2026-4970",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-07-07T21:34:47Z",
-          "module": "stdlib",
-          "published": "2026-07-07T21:34:47Z",
-          "summary": "Root escape via symlink plus trailing slash in os",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-39821"
-          ],
-          "epss": {
-            "cve": "CVE-2026-39821",
-            "percentile": 0.79467,
-            "score": 0.01834
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-5026",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-11-23T20:03:04Z",
-          "module": "stdlib",
-          "published": "2026-05-22T02:46:43Z",
-          "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-27145"
-          ],
-          "epss": {
-            "cve": "CVE-2026-27145",
-            "percentile": 0.37777,
-            "score": 0.00523
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.4",
-          "id": "GO-2026-5037",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-06-02T21:39:47Z",
-          "module": "stdlib",
-          "published": "2026-06-02T21:39:47Z",
-          "summary": "Inefficient candidate hostname parsing in crypto/x509",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-42504"
-          ],
-          "epss": {
-            "cve": "CVE-2026-42504",
-            "percentile": 0.38981,
-            "score": 0.0054
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.4",
-          "id": "GO-2026-5038",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-06-02T21:39:47Z",
-          "module": "stdlib",
-          "published": "2026-06-02T21:39:47Z",
-          "summary": "Quadratic complexity in WordDecoder.DecodeHeader in mime",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-42507"
-          ],
-          "epss": {
-            "cve": "CVE-2026-42507",
-            "percentile": 0.27053,
-            "score": 0.00412
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.4",
-          "id": "GO-2026-5039",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-06-02T21:39:47Z",
-          "module": "stdlib",
-          "published": "2026-06-02T21:39:47Z",
-          "summary": "Arbitrary inputs are included in errors without any escaping in net/textproto",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-42505"
-          ],
-          "epss": {
-            "cve": "CVE-2026-42505",
-            "percentile": 0.27136,
-            "score": 0.00413
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.5",
-          "id": "GO-2026-5856",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-07-07T21:34:47Z",
-          "module": "stdlib",
-          "published": "2026-07-07T21:34:47Z",
-          "summary": "Invoking Encrypted Client Hello privacy leak in crypto/tls",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-46600"
-          ],
-          "epss": {
-            "cve": "CVE-2026-46600",
-            "percentile": 0.44666,
-            "score": 0.0063
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-5942",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-14T15:30:22Z",
-          "module": "stdlib",
-          "published": "2026-07-14T17:29:16Z",
-          "summary": "Parsing an invalid SVCB or HTTPS RR can panic in golang.org/x/net/dns/dnsmessage",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-33818"
-          ],
-          "epss": {
-            "cve": "CVE-2026-33818",
-            "percentile": 0.40908,
-            "score": 0.00568
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-5972",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-13T21:43:54Z",
-          "module": "stdlib",
-          "published": "2026-08-13T21:43:54Z",
-          "summary": "Enforce maximum recursion depth in encoding/asn1",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56859"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56859",
-            "percentile": 0.40908,
-            "score": 0.00568
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-6088",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-13T21:43:54Z",
-          "module": "stdlib",
-          "published": "2026-08-13T21:43:54Z",
-          "summary": "Add recursion depth guard during decode in encoding/xml",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56853"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56853",
-            "percentile": 0.40908,
-            "score": 0.00568
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-6089",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-13T21:43:54Z",
-          "module": "stdlib",
-          "published": "2026-08-13T21:43:54Z",
-          "summary": "Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56862"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56862",
-            "percentile": 0.40908,
-            "score": 0.00568
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-6090",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-13T21:43:54Z",
-          "module": "stdlib",
-          "published": "2026-08-13T21:43:54Z",
-          "summary": "Limit handshake messages we are willing to accept post-handshake in crypto/tls",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56858"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56858",
-            "percentile": 0.16306,
-            "score": 0.0031
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-6091",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-13T21:43:54Z",
-          "module": "stdlib",
-          "published": "2026-08-13T21:43:54Z",
-          "summary": "Fix Javascript regexp context tracking in html/template",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56860"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56860",
-            "percentile": 0.39732,
-            "score": 0.0055
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.6",
-          "id": "GO-2026-6218",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-08-13T21:43:54Z",
-          "module": "stdlib",
-          "published": "2026-08-13T21:43:54Z",
-          "summary": "Avoid quadratic complexity in resolvePath in net/url",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-94448"
-          ],
-          "epss": {
-            "cve": "CVE-2026-94448",
-            "percentile": 0.19718,
-            "score": 0.00338
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6599",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Reset context tracking on consecutive template expressions in html/template",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97030"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97030",
-            "percentile": 0.19721,
-            "score": 0.00338
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6600",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Recognize yield as regexp preceder keyword in html/template",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78659"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78659",
-            "percentile": 0.55716,
-            "score": 0.00851
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6603",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56866"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56866",
-            "percentile": 0.45764,
-            "score": 0.00648
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6605",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/1 client connection desynchronization after CONNECT rejection in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97031"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97031",
-            "percentile": 0.49548,
-            "score": 0.00716
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6607",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Reject malformed ECH outer extension references in crypto/tls",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-94440"
-          ],
-          "epss": {
-            "cve": "CVE-2026-94440",
-            "percentile": 0.49032,
-            "score": 0.00706
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6608",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Memory limit bypass when parsing MIME headers in net/textproto, mime/multipart",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78667"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78667",
-            "percentile": 0.46683,
-            "score": 0.00663
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6609",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Lack of limit on size of parsed Range headers in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78660"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78660",
-            "percentile": 0.37745,
-            "score": 0.00523
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6610",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78669"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78669",
-            "percentile": 0.5414,
-            "score": 0.00817
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6611",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Excessive CPU consumption from repeated initial window changes in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78663"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78663",
-            "percentile": 0.63027,
-            "score": 0.01032
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6612",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Double flow control refund on HTTP/2 server streams in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-94439"
-          ],
-          "epss": {
-            "cve": "CVE-2026-94439",
-            "percentile": 0.45764,
-            "score": 0.00648
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6613",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/1 server connection desynchronization after 2xx CONNECT response in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97032"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97032",
-            "percentile": 0.50227,
-            "score": 0.00729
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.9",
-          "id": "GO-2026-6617",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "stdlib",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/2 server crash due to HPACK encoder race in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-111943"
-          ],
-          "epss": {
-            "cve": "CVE-2026-111943",
-            "percentile": 0.35935,
-            "score": 0.00501
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.10",
-          "id": "GO-2026-6809",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-21T00:27:29Z",
-          "module": "stdlib",
-          "published": "2026-10-21T00:27:29Z",
-          "summary": "Distrust compromised intermediate certificates in crypto/x509",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97054"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97054",
-            "percentile": 0.33768,
-            "score": 0.00479
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v1.26.11",
-          "id": "GO-2026-6859",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-11-11T02:51:11Z",
-          "module": "stdlib",
-          "published": "2026-11-11T02:51:11Z",
-          "summary": "HTTP/1 server crash due to MaxBytesReader header race in net/http",
-          "version": "v1.26.3"
-        },
-        {
-          "aliases": [
-            "CVE-2026-39821"
-          ],
-          "epss": {
-            "cve": "CVE-2026-39821",
-            "percentile": 0.79467,
-            "score": 0.01834
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.57.0",
-          "id": "GO-2026-5026",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-11-23T20:03:04Z",
-          "module": "golang.org/x/net",
-          "published": "2026-05-22T02:46:43Z",
-          "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78659"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78659",
-            "percentile": 0.55716,
-            "score": 0.00851
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.60.0",
-          "id": "GO-2026-6603",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78660"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78660",
-            "percentile": 0.37745,
-            "score": 0.00523
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.60.0",
-          "id": "GO-2026-6610",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78669"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78669",
-            "percentile": 0.5414,
-            "score": 0.00817
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.60.0",
-          "id": "GO-2026-6611",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Excessive CPU consumption from repeated initial window changes in net/http",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78663"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78663",
-            "percentile": 0.63027,
-            "score": 0.01032
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.60.0",
-          "id": "GO-2026-6612",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "Double flow control refund on HTTP/2 server streams in net/http",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97032"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97032",
-            "percentile": 0.50227,
-            "score": 0.00729
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.60.0",
-          "id": "GO-2026-6617",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-08T22:31:09Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-08T22:31:09Z",
-          "summary": "HTTP/2 server crash due to HPACK encoder race in net/http",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78661"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78661",
-            "percentile": 0.33963,
-            "score": 0.00481
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.62.0",
-          "id": "GO-2026-6860",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-27T21:16:18Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-27T21:16:18Z",
-          "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97045"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97045",
-            "percentile": 0.19722,
-            "score": 0.00338
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.62.0",
-          "id": "GO-2026-6866",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-27T21:16:18Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-27T21:16:18Z",
-          "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net",
-          "version": "v0.56.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-56851"
-          ],
-          "epss": {
-            "cve": "CVE-2026-56851",
-            "percentile": 0.43354,
-            "score": 0.00609
-          },
-          "epss_date": "2026-11-28T12:00:21Z",
-          "fixed_version": "v0.41.0",
-          "id": "GO-2026-6629",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.11.27",
-          "level": "symbol",
-          "modified": "2026-10-07T14:09:43Z",
-          "module": "golang.org/x/text",
-          "published": "2026-10-07T14:09:43Z",
-          "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text",
-          "version": "v0.39.0"
-        }
-      ],
-      "go_version": "go1.26.3",
+      "db_last_modified": "2026-12-04T21:12:45Z",
+      "findings": [],
+      "go_version": "go1.27.4",
       "main_module": "github.com/aquasecurity/kube-bench"
     },
     "go_binary_status": {
@@ -2117,24 +1811,22 @@
     ],
     "name": "kube-bench",
     "osv": {
-      "advisories": 9,
+      "advisories": 0,
       "available": true,
-      "confirmed": 9,
-      "coverage": {
-        "confirmed": 9
-      },
+      "confirmed": 0,
+      "coverage": {},
       "osv_only": [],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-29T05:53:07+00:00",
+      "queried_at": "2026-12-06T05:52:16+00:00",
       "states": {}
     },
-    "ref": "v0.16.0",
+    "ref": "v0.17.0",
     "ref_kind": "release",
     "release_integrity": {
-      "asset": "kube-bench_0.16.0_linux_amd64.tar.gz",
+      "asset": "kube-bench_0.17.0_linux_amd64.tar.gz",
       "assets": 21,
       "build_provenance": null,
       "checksums_published": true,
@@ -2148,36 +1840,61 @@
       "signer": null,
       "verdict": "checksums-only"
     },
-    "released_at": "2026-08-05T12:16:28Z",
+    "released_at": "2026-11-30T13:22:51Z",
     "repository": "aquasecurity/kube-bench",
-    "sbom_sha256": "f6b948e97e3d8a24fee4188027846608997496e60d7c65d6b103e519023ef4a0",
+    "sbom_sha256": "41d4a0fcbdd565220af7fb5498034b1a59cccfdcdc58172d8841791e2a7f5533",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "44991094649"
+        "run_id": "46230827192"
       },
-      "changed": 0,
+      "changed": 5,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {},
+      "drift": {
+        "distinct_version_changes": 5,
+        "downgrades": 0,
+        "file_changes": 2,
+        "integrity_drift": 0,
+        "license_changes": 0,
+        "metadata_drift": 0,
+        "owned_file_drift": 0,
+        "owned_files_changed": 0,
+        "unknown_direction": 0,
+        "upgrades": 5,
+        "version_drift": 5
+      },
       "findings": [
-        "0 version changes among 108 shared packages \u2014 no actual upgrades",
-        "Core system packages stable: golang (86), github (22) unchanged"
+        "Scanned aquasecurity/kube-bench changed: v0.16.0 \u2192 v0.17.0",
+        "5 version upgrades (5 minor) among 108 shared packages",
+        "2 file entries changed content (not package integrity drift): /.github/workflows/build.yml, /go.mod",
+        "Core system packages stable: github (22) unchanged",
+        "golang: 86 packages before and after (5 version changes)"
       ],
+      "html": "sbomlyze-diff.html",
       "occurrences": {
         "added": [],
         "digest_coverage": {
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 86
+            "go-h1": 81
           },
-          "comparable": 86,
+          "comparable": 81,
           "disjoint_kinds": 0,
           "packages_total": 108,
-          "same_version_pairs": 108
+          "same_version_pairs": 103
         },
-        "file_changes": [],
+        "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/build.yml"
+          },
+          {
+            "owners": [],
+            "path": "go.mod"
+          }
+        ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -2194,15 +1911,65 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": null,
-        "version_changes": [],
+        "source_change": {
+          "from": "v0.16.0",
+          "name": "aquasecurity/kube-bench",
+          "to": "v0.17.0"
+        },
+        "version_changes": [
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.56.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/net",
+            "to": "v0.62.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.21.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/sync",
+            "to": "v0.24.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.46.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/sys",
+            "to": "v0.49.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.44.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/term",
+            "to": "v0.47.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.39.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/text",
+            "to": "v0.43.0"
+          }
+        ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "dbcbd60f2a615fe958ec7ccdd4cba4c7f6392f90e95a9bc2188e5968769cba09",
+      "previous_sbom_sha256": "f6b948e97e3d8a24fee4188027846608997496e60d7c65d6b103e519023ef4a0",
       "removed": 0,
-      "sbom_sha256": "f6b948e97e3d8a24fee4188027846608997496e60d7c65d6b103e519023ef4a0"
+      "sbom_sha256": "41d4a0fcbdd565220af7fb5498034b1a59cccfdcdc58172d8841791e2a7f5533"
     },
-    "scanned_at": "2026-11-29T05:53:02+00:00",
+    "scanned_at": "2026-12-06T05:52:10+00:00",
     "scorecard": {
       "checks": [
         {
@@ -2236,19 +2003,14 @@
           "score": 0
         },
         {
-          "name": "Vulnerabilities",
-          "reason": "9 existing vulnerabilities detected",
-          "score": 1
-        },
-        {
           "name": "Branch-Protection",
           "reason": "branch protection is not maximal on development and all release branches",
           "score": 5
         },
         {
           "name": "Maintained",
-          "reason": "4 commit(s) and 3 issue activity found in the last 90 days -- score normalized to 5",
-          "score": 5
+          "reason": "7 commit(s) and 1 issue activity found in the last 90 days -- score normalized to 6",
+          "score": 6
         },
         {
           "name": "Pinned-Dependencies",
@@ -2294,348 +2056,19 @@
           "name": "Packaging",
           "reason": "packaging workflow detected",
           "score": 10
+        },
+        {
+          "name": "Vulnerabilities",
+          "reason": "0 existing vulnerabilities detected",
+          "score": 10
         }
       ],
-      "date": "2026-11-29",
-      "score": 5.4,
+      "date": "2026-12-06",
+      "score": 6.1,
       "source": "scorecard-cli",
       "version": "v5.7.0"
     },
-    "vulnerabilities": [
-      {
-        "aliases": [
-          "CVE-2026-78663"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-78663",
-          "percentile": 0.63027,
-          "score": 0.01032
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.60.0"
-        ],
-        "id": "GO-2026-6612",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-23T21:12:28.295006823Z",
-        "osv_published": "2026-10-08T22:31:09Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "Critical",
-        "summary": "The HTTP/2 server can refund connection-level flow control twice for the same data: Once when a client resets a stream (refunding data for any sent-but-unread portion of the stream), and again when a request handler reads the buffered data. A malicious client can exploit this to bypass the configure",
-        "url": "https://go.dev/cl/847187",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-39821"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-39821",
-          "percentile": 0.79467,
-          "score": 0.01834
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.57.0"
-        ],
-        "id": "GO-2026-5026",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-23T21:12:28.671130412Z",
-        "osv_published": "2026-05-22T02:46:43Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "High",
-        "summary": "The ToASCII and ToUnicode functions incorrectly accept Punycode-encoded labels that decode to an ASCII-only label. For example, ToUnicode(\"xn--example-.com\") incorrectly returns the name \"example.com\" rather than an error. This behavior can lead to privilege escalation in programs using the idna pac",
-        "url": "https://go.dev/cl/767220",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-78659"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-78659",
-          "percentile": 0.55716,
-          "score": 0.00851
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.60.0"
-        ],
-        "id": "GO-2026-6603",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-25T10:42:40.640138137Z",
-        "osv_published": "2026-10-08T22:31:09Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "High",
-        "summary": "When \"Trailer\" headers are sent by a client, the HTTP server internally uses the header values to populate the Request.Trailer map passed to the server handler. Because Request.Trailer is a map, each entry incurs memory overhead. For HTTP/2 servers, a malicious client can exploit this by sending a \"",
-        "url": "https://go.dev/cl/847185",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-78660"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-78660",
-          "percentile": 0.37745,
-          "score": 0.00523
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.60.0"
-        ],
-        "id": "GO-2026-6610",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-26T10:57:27.006307313Z",
-        "osv_published": "2026-10-08T22:31:09Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "High",
-        "summary": "Historically, we have been rather lax about malformed framing-related headers in our HTTP/2 implementation, as they cannot interfere with HTTP/2 framing. However, this makes it possible for our HTTP/2 implementation to forward responses containing such headers to an HTTP/1 client when acting as a re",
-        "url": "https://go.dev/cl/835145",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-78669"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-78669",
-          "percentile": 0.5414,
-          "score": 0.00817
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.60.0"
-        ],
-        "id": "GO-2026-6611",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-25T10:42:40.818562830Z",
-        "osv_published": "2026-10-08T22:31:09Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "High",
-        "summary": "A malicious HTTP/2 peer can cause excessive CPU consumption in the client or server by opening a large number of streams and then sending many small SETTINGS frames containing SETTINGS_INITIAL_WINDOW_SIZE values.",
-        "url": "https://go.dev/cl/847186",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-97032"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-97032",
-          "percentile": 0.50227,
-          "score": 0.00729
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.60.0"
-        ],
-        "id": "GO-2026-6617",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-23T21:12:28.960393562Z",
-        "osv_published": "2026-10-08T22:31:09Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "High",
-        "summary": "HTTP/2 servers could end up crashing due to inadvertently modifying its HPACK encoder concurrently. This happens because the server modifies the HPACK encoder from two goroutines without synchronization: one uses the encoder to encode a HEADERS frame as part of a response sent to a client and the ot",
-        "url": "https://go.dev/cl/847188",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-78661"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-78661",
-          "percentile": 0.33963,
-          "score": 0.00481
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.62.0"
-        ],
-        "id": "GO-2026-6860",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-10-27T21:30:04.890809062Z",
-        "osv_published": "2026-10-27T21:16:18Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "High",
-        "summary": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") cau",
-        "url": "https://go.dev/cl/849365",
-        "version": "v0.56.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-56851"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-56851",
-          "percentile": 0.43354,
-          "score": 0.00609
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.41.0"
-        ],
-        "id": "GO-2026-6629",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-11-23T21:12:29.495073874Z",
-        "osv_published": "2026-10-07T14:09:43Z",
-        "package": "golang.org/x/text",
-        "purl": "pkg:golang/golang.org/x/text@v0.39.0",
-        "severity": "High",
-        "summary": "The Nickname profile can panic with an out-of-bounds slice error when transforming crafted input into a short destination buffer.",
-        "url": "https://go.dev/cl/793360",
-        "version": "v0.39.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-97045"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-97045",
-          "percentile": 0.19722,
-          "score": 0.00338
-        },
-        "epss_date": "2026-11-28T12:00:21Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.62.0"
-        ],
-        "id": "GO-2026-6866",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.11.27",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-10-27T21:45:08.978077289Z",
-        "osv_published": "2026-10-27T21:16:18Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.56.0",
-        "severity": "Medium",
-        "summary": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> f",
-        "url": "https://go.dev/cl/855121",
-        "version": "v0.56.0"
-      }
-    ],
+    "vulnerabilities": [],
     "workflow_audit": {
       "files": 4,
       "findings": [
@@ -2732,5 +2165,5 @@
       ]
     }
   },
-  "updated": "2026-11-29"
+  "updated": "2026-12-06"
 }

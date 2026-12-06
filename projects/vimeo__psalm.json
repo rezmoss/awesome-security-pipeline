@@ -306,6 +306,66 @@
       },
       "workflow_new": 1,
       "workflow_resolved": 0
+    },
+    {
+      "added": 1,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "dc03155d25413970650102924c97d8b9016082fb",
+      "date": "2026-12-06",
+      "dependencies": 68,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 4,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "7.29.0",
+      "release_changed": true,
+      "release_evidence": null,
+      "release_integrity": "no-linux-binary",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 6.4,
+      "scorecard_date": "2026-11-30",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 45,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 4,
+        "Low": 0,
+        "Medium": 3,
+        "files": 16
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -313,27 +373,17 @@
     "category": "Static Application Security Testing (SAST) \u203a Language-specific \u203a PHP",
     "changes": {
       "added": [
-        "actions/checkout@v6",
-        "shivammathur/setup-php@v2"
+        "marc-mabe/php-enum@v4.7.2"
       ],
       "added_detail": [
         {
-          "ecosystem": "github",
-          "location": ".github/workflows/refresh-test-times.yml",
+          "ecosystem": "composer",
+          "location": "vendor-bin/box/composer.lock",
           "locations": [
-            ".github/workflows/refresh-test-times.yml"
+            "vendor-bin/box/composer.lock"
           ],
-          "name": "actions/checkout",
-          "version": "v6"
-        },
-        {
-          "ecosystem": "github",
-          "location": ".github/workflows/refresh-test-times.yml",
-          "locations": [
-            ".github/workflows/refresh-test-times.yml"
-          ],
-          "name": "shivammathur/setup-php",
-          "version": "v2"
+          "name": "marc-mabe/php-enum",
+          "version": "v4.7.2"
         }
       ],
       "advisory_state": "ok",
@@ -341,8 +391,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "44991094649",
-        "sbom_sha256": "8317c44404e54fc7a8058f0aebcbbfe2b51849cc3488971d437c682ca8e820f4"
+        "run_id": "46230827192",
+        "sbom_sha256": "b7ccfc40b979919c67b90f80f4830c84b05a861922c4b648d39d0b4ca0e7b6b0"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -351,17 +401,16 @@
         "by_kind": {},
         "comparable": 0,
         "disjoint_kinds": 0,
-        "packages_total": 101,
-        "same_version_pairs": 99
+        "packages_total": 102,
+        "same_version_pairs": 56
       },
-      "distinct_version_changes": 0,
+      "distinct_version_changes": 45,
       "downgraded": [],
       "file_changes": [
+        ".github/workflows/build-docker.yml",
+        ".github/workflows/build-phar.yml",
         ".github/workflows/ci.yml",
-        ".github/workflows/macos-scan.yml",
-        ".github/workflows/perf.yml",
-        ".github/workflows/shepherd.yml",
-        ".github/workflows/windows-ci.yml"
+        "vendor-bin/box/composer.lock"
       ],
       "integrity_changes": [],
       "integrity_drift": 0,
@@ -372,21 +421,837 @@
       "new_advisories": 0,
       "new_severe": 0,
       "new_vulnerabilities": [],
-      "previous_ref": "7.15.0",
+      "previous_ref": "7.24.0",
       "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
+      "scorecard": {
+        "from": 6.9,
+        "to": 6.4
+      },
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [],
-      "version_changes": [],
+      "upgraded": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.1.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/amp",
+          "to": "v3.1.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.1.1",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/byte-stream",
+          "to": "v2.1.4"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.4.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/dns",
+          "to": "v2.4.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.3.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/parallel",
+          "to": "v2.4.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.2.2",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/pipeline",
+          "to": "v1.2.7"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.0.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/process",
+          "to": "v2.1.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.0.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/serialization",
+          "to": "v1.1.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.3.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/socket",
+          "to": "v2.4.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.3.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "amphp/sync",
+          "to": "v2.3.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "3.3.2",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "composer/pcre",
+          "to": "3.4.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "3.4.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "composer/semver",
+          "to": "3.6.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "3.0.5",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "composer/xdebug-handler",
+          "to": "3.1.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.1.4",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "doctrine/deprecations",
+          "to": "1.2.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "4.6.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "humbug/box",
+          "to": "4.7.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "0.18.17",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "humbug/php-scoper",
+          "to": "0.18.20"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2024.3",
+          "level": "major",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "jetbrains/phpstorm-stubs",
+          "to": "v2026.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "5.3.0",
+          "level": "major",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "justinrainbow/json-schema",
+          "to": "6.16.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "7.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "league/uri",
+          "to": "7.10.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "7.5.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "league/uri-interfaces",
+          "to": "7.10.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v5.4.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "nikic/php-parser",
+          "to": "v5.10.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "2.2.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "phpdocumentor/reflection-common",
+          "to": "2.2.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "5.6.1",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "phpdocumentor/reflection-docblock",
+          "to": "5.6.7"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.10.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "phpdocumentor/type-resolver",
+          "to": "1.12.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "2.1.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "phpstan/phpdoc-parser",
+          "to": "2.6.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.0.7",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "revolt/event-loop",
+          "to": "v1.1.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "5.1.1",
+          "level": "major",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "sebastian/diff",
+          "to": "6.0.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.11.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "seld/jsonlint",
+          "to": "1.12.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.2.1",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "seld/phar-utils",
+          "to": "1.2.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/console",
+          "to": "v7.4.24"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/deprecation-contracts",
+          "to": "v3.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/event-dispatcher-contracts",
+          "to": "v3.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/filesystem",
+          "to": "v7.4.25"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.2",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/finder",
+          "to": "v7.4.25"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/polyfill-ctype",
+          "to": "v1.37.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/polyfill-iconv",
+          "to": "v1.43.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/polyfill-intl-grapheme",
+          "to": "v1.43.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/polyfill-intl-normalizer",
+          "to": "v1.43.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/polyfill-mbstring",
+          "to": "v1.43.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/polyfill-php84",
+          "to": "v1.43.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/process",
+          "to": "v7.4.24"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/service-contracts",
+          "to": "v3.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/string",
+          "to": "v7.4.25"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "symfony/var-dumper",
+          "to": "v7.4.24"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.0.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "thecodingmachine/safe",
+          "to": "v3.5.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.11.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "package": "webmozart/assert",
+          "to": "1.12.1"
+        }
+      ],
+      "version_changes": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.1.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/amp",
+          "to": "v3.1.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.1.1",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/byte-stream",
+          "to": "v2.1.4"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.4.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/dns",
+          "to": "v2.4.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.3.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/parallel",
+          "to": "v2.4.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.2.2",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/pipeline",
+          "to": "v1.2.7"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.0.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/process",
+          "to": "v2.1.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.0.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/serialization",
+          "to": "v1.1.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.3.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/socket",
+          "to": "v2.4.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2.3.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "amphp/sync",
+          "to": "v2.3.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "3.3.2",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "composer/pcre",
+          "to": "3.4.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "3.4.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "composer/semver",
+          "to": "3.6.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "3.0.5",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "composer/xdebug-handler",
+          "to": "3.1.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.1.4",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "doctrine/deprecations",
+          "to": "1.2.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "4.6.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "humbug/box",
+          "to": "4.7.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "0.18.17",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "humbug/php-scoper",
+          "to": "0.18.20"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v2024.3",
+          "level": "major",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "jetbrains/phpstorm-stubs",
+          "to": "v2026.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "5.3.0",
+          "level": "major",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "justinrainbow/json-schema",
+          "to": "6.16.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "7.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "league/uri",
+          "to": "7.10.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "7.5.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "league/uri-interfaces",
+          "to": "7.10.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v5.4.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "nikic/php-parser",
+          "to": "v5.10.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "2.2.0",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "phpdocumentor/reflection-common",
+          "to": "2.2.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "5.6.1",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "phpdocumentor/reflection-docblock",
+          "to": "5.6.7"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.10.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "phpdocumentor/type-resolver",
+          "to": "1.12.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "2.1.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "phpstan/phpdoc-parser",
+          "to": "2.6.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.0.7",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "revolt/event-loop",
+          "to": "v1.1.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "5.1.1",
+          "level": "major",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "sebastian/diff",
+          "to": "6.0.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.11.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "seld/jsonlint",
+          "to": "1.12.2"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.2.1",
+          "level": "patch",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "seld/phar-utils",
+          "to": "1.2.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/console",
+          "to": "v7.4.24"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/deprecation-contracts",
+          "to": "v3.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/event-dispatcher-contracts",
+          "to": "v3.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/filesystem",
+          "to": "v7.4.25"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.2",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/finder",
+          "to": "v7.4.25"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/polyfill-ctype",
+          "to": "v1.37.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/polyfill-iconv",
+          "to": "v1.43.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/polyfill-intl-grapheme",
+          "to": "v1.43.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/polyfill-intl-normalizer",
+          "to": "v1.43.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/polyfill-mbstring",
+          "to": "v1.43.3"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v1.31.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/polyfill-php84",
+          "to": "v1.43.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/process",
+          "to": "v7.4.24"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.5.1",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/service-contracts",
+          "to": "v3.8.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/string",
+          "to": "v7.4.25"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v7.2.3",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "symfony/var-dumper",
+          "to": "v7.4.24"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "v3.0.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "thecodingmachine/safe",
+          "to": "v3.5.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "composer",
+          "from": "1.11.0",
+          "level": "minor",
+          "location": "vendor-bin/box/composer.lock",
+          "name": "webmozart/assert",
+          "to": "1.12.1"
+        }
+      ],
       "version_set_changes": [],
-      "workflow_new": 1,
+      "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "a04057e888a9dbe29d4f9213b78385d56dc4f37a",
+    "commit": "dc03155d25413970650102924c97d8b9016082fb",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -433,8 +1298,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/amp",
-        "purl": "pkg:composer/amphp/amp@v3.1.0",
-        "version": "v3.1.0"
+        "purl": "pkg:composer/amphp/amp@v3.1.3",
+        "version": "v3.1.3"
       },
       {
         "ecosystem": "composer",
@@ -443,8 +1308,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/byte-stream",
-        "purl": "pkg:composer/amphp/byte-stream@v2.1.1",
-        "version": "v2.1.1"
+        "purl": "pkg:composer/amphp/byte-stream@v2.1.4",
+        "version": "v2.1.4"
       },
       {
         "ecosystem": "composer",
@@ -463,8 +1328,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/dns",
-        "purl": "pkg:composer/amphp/dns@v2.4.0",
-        "version": "v2.4.0"
+        "purl": "pkg:composer/amphp/dns@v2.4.2",
+        "version": "v2.4.2"
       },
       {
         "ecosystem": "composer",
@@ -473,8 +1338,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/parallel",
-        "purl": "pkg:composer/amphp/parallel@v2.3.1",
-        "version": "v2.3.1"
+        "purl": "pkg:composer/amphp/parallel@v2.4.0",
+        "version": "v2.4.0"
       },
       {
         "ecosystem": "composer",
@@ -493,8 +1358,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/pipeline",
-        "purl": "pkg:composer/amphp/pipeline@v1.2.2",
-        "version": "v1.2.2"
+        "purl": "pkg:composer/amphp/pipeline@v1.2.7",
+        "version": "v1.2.7"
       },
       {
         "ecosystem": "composer",
@@ -503,8 +1368,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/process",
-        "purl": "pkg:composer/amphp/process@v2.0.3",
-        "version": "v2.0.3"
+        "purl": "pkg:composer/amphp/process@v2.1.2",
+        "version": "v2.1.2"
       },
       {
         "ecosystem": "composer",
@@ -513,8 +1378,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/serialization",
-        "purl": "pkg:composer/amphp/serialization@v1.0.0",
-        "version": "v1.0.0"
+        "purl": "pkg:composer/amphp/serialization@v1.1.0",
+        "version": "v1.1.0"
       },
       {
         "ecosystem": "composer",
@@ -523,8 +1388,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/socket",
-        "purl": "pkg:composer/amphp/socket@v2.3.1",
-        "version": "v2.3.1"
+        "purl": "pkg:composer/amphp/socket@v2.4.2",
+        "version": "v2.4.2"
       },
       {
         "ecosystem": "composer",
@@ -533,8 +1398,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "amphp/sync",
-        "purl": "pkg:composer/amphp/sync@v2.3.0",
-        "version": "v2.3.0"
+        "purl": "pkg:composer/amphp/sync@v2.3.1",
+        "version": "v2.3.1"
       },
       {
         "ecosystem": "composer",
@@ -543,8 +1408,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "composer/pcre",
-        "purl": "pkg:composer/composer/pcre@3.3.2",
-        "version": "3.3.2"
+        "purl": "pkg:composer/composer/pcre@3.4.0",
+        "version": "3.4.0"
       },
       {
         "ecosystem": "composer",
@@ -553,8 +1418,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "composer/semver",
-        "purl": "pkg:composer/composer/semver@3.4.3",
-        "version": "3.4.3"
+        "purl": "pkg:composer/composer/semver@3.6.0",
+        "version": "3.6.0"
       },
       {
         "ecosystem": "composer",
@@ -563,8 +1428,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "composer/xdebug-handler",
-        "purl": "pkg:composer/composer/xdebug-handler@3.0.5",
-        "version": "3.0.5"
+        "purl": "pkg:composer/composer/xdebug-handler@3.1.0",
+        "version": "3.1.0"
       },
       {
         "ecosystem": "composer",
@@ -583,8 +1448,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "doctrine/deprecations",
-        "purl": "pkg:composer/doctrine/deprecations@1.1.4",
-        "version": "1.1.4"
+        "purl": "pkg:composer/doctrine/deprecations@1.2.0",
+        "version": "1.2.0"
       },
       {
         "ecosystem": "composer",
@@ -613,8 +1478,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "humbug/box",
-        "purl": "pkg:composer/humbug/box@4.6.3",
-        "version": "4.6.3"
+        "purl": "pkg:composer/humbug/box@4.7.1",
+        "version": "4.7.1"
       },
       {
         "ecosystem": "composer",
@@ -623,8 +1488,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "humbug/php-scoper",
-        "purl": "pkg:composer/humbug/php-scoper@0.18.17",
-        "version": "0.18.17"
+        "purl": "pkg:composer/humbug/php-scoper@0.18.20",
+        "version": "0.18.20"
       },
       {
         "ecosystem": "composer",
@@ -633,8 +1498,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "jetbrains/phpstorm-stubs",
-        "purl": "pkg:composer/jetbrains/phpstorm-stubs@v2024.3",
-        "version": "v2024.3"
+        "purl": "pkg:composer/jetbrains/phpstorm-stubs@v2026.3",
+        "version": "v2026.3"
       },
       {
         "ecosystem": "composer",
@@ -643,8 +1508,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "justinrainbow/json-schema",
-        "purl": "pkg:composer/justinrainbow/json-schema@5.3.0",
-        "version": "5.3.0"
+        "purl": "pkg:composer/justinrainbow/json-schema@6.16.0",
+        "version": "6.16.0"
       },
       {
         "ecosystem": "composer",
@@ -663,8 +1528,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "league/uri",
-        "purl": "pkg:composer/league/uri@7.5.1",
-        "version": "7.5.1"
+        "purl": "pkg:composer/league/uri@7.10.1",
+        "version": "7.10.1"
       },
       {
         "ecosystem": "composer",
@@ -673,8 +1538,18 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "league/uri-interfaces",
-        "purl": "pkg:composer/league/uri-interfaces@7.5.0",
-        "version": "7.5.0"
+        "purl": "pkg:composer/league/uri-interfaces@7.10.1",
+        "version": "7.10.1"
+      },
+      {
+        "ecosystem": "composer",
+        "licenses": [
+          "BSD-3-Clause"
+        ],
+        "location": "vendor-bin/box/composer.lock",
+        "name": "marc-mabe/php-enum",
+        "purl": "pkg:composer/marc-mabe/php-enum@v4.7.2",
+        "version": "v4.7.2"
       },
       {
         "ecosystem": "composer",
@@ -693,8 +1568,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "nikic/php-parser",
-        "purl": "pkg:composer/nikic/php-parser@v5.4.0",
-        "version": "v5.4.0"
+        "purl": "pkg:composer/nikic/php-parser@v5.10.0",
+        "version": "v5.10.0"
       },
       {
         "ecosystem": "composer",
@@ -703,8 +1578,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "phpdocumentor/reflection-common",
-        "purl": "pkg:composer/phpdocumentor/reflection-common@2.2.0",
-        "version": "2.2.0"
+        "purl": "pkg:composer/phpdocumentor/reflection-common@2.2.1",
+        "version": "2.2.1"
       },
       {
         "ecosystem": "composer",
@@ -713,8 +1588,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "phpdocumentor/reflection-docblock",
-        "purl": "pkg:composer/phpdocumentor/reflection-docblock@5.6.1",
-        "version": "5.6.1"
+        "purl": "pkg:composer/phpdocumentor/reflection-docblock@5.6.7",
+        "version": "5.6.7"
       },
       {
         "ecosystem": "composer",
@@ -723,8 +1598,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "phpdocumentor/type-resolver",
-        "purl": "pkg:composer/phpdocumentor/type-resolver@1.10.0",
-        "version": "1.10.0"
+        "purl": "pkg:composer/phpdocumentor/type-resolver@1.12.0",
+        "version": "1.12.0"
       },
       {
         "ecosystem": "composer",
@@ -733,8 +1608,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "phpstan/phpdoc-parser",
-        "purl": "pkg:composer/phpstan/phpdoc-parser@2.1.0",
-        "version": "2.1.0"
+        "purl": "pkg:composer/phpstan/phpdoc-parser@2.6.0",
+        "version": "2.6.0"
       },
       {
         "ecosystem": "composer",
@@ -793,8 +1668,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "revolt/event-loop",
-        "purl": "pkg:composer/revolt/event-loop@v1.0.7",
-        "version": "v1.0.7"
+        "purl": "pkg:composer/revolt/event-loop@v1.1.0",
+        "version": "v1.1.0"
       },
       {
         "ecosystem": "composer",
@@ -803,8 +1678,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "sebastian/diff",
-        "purl": "pkg:composer/sebastian/diff@5.1.1",
-        "version": "5.1.1"
+        "purl": "pkg:composer/sebastian/diff@6.0.2",
+        "version": "6.0.2"
       },
       {
         "ecosystem": "composer",
@@ -813,8 +1688,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "seld/jsonlint",
-        "purl": "pkg:composer/seld/jsonlint@1.11.0",
-        "version": "1.11.0"
+        "purl": "pkg:composer/seld/jsonlint@1.12.2",
+        "version": "1.12.2"
       },
       {
         "ecosystem": "composer",
@@ -823,8 +1698,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "seld/phar-utils",
-        "purl": "pkg:composer/seld/phar-utils@1.2.1",
-        "version": "1.2.1"
+        "purl": "pkg:composer/seld/phar-utils@1.2.3",
+        "version": "1.2.3"
       },
       {
         "ecosystem": "composer",
@@ -833,8 +1708,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/console",
-        "purl": "pkg:composer/symfony/console@v7.2.1",
-        "version": "v7.2.1"
+        "purl": "pkg:composer/symfony/console@v7.4.24",
+        "version": "v7.4.24"
       },
       {
         "ecosystem": "composer",
@@ -843,8 +1718,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/deprecation-contracts",
-        "purl": "pkg:composer/symfony/deprecation-contracts@v3.5.1",
-        "version": "v3.5.1"
+        "purl": "pkg:composer/symfony/deprecation-contracts@v3.8.1",
+        "version": "v3.8.1"
       },
       {
         "ecosystem": "composer",
@@ -853,8 +1728,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/event-dispatcher-contracts",
-        "purl": "pkg:composer/symfony/event-dispatcher-contracts@v3.5.1",
-        "version": "v3.5.1"
+        "purl": "pkg:composer/symfony/event-dispatcher-contracts@v3.8.1",
+        "version": "v3.8.1"
       },
       {
         "ecosystem": "composer",
@@ -863,8 +1738,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/filesystem",
-        "purl": "pkg:composer/symfony/filesystem@v7.2.0",
-        "version": "v7.2.0"
+        "purl": "pkg:composer/symfony/filesystem@v7.4.25",
+        "version": "v7.4.25"
       },
       {
         "ecosystem": "composer",
@@ -873,8 +1748,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/finder",
-        "purl": "pkg:composer/symfony/finder@v7.2.2",
-        "version": "v7.2.2"
+        "purl": "pkg:composer/symfony/finder@v7.4.25",
+        "version": "v7.4.25"
       },
       {
         "ecosystem": "composer",
@@ -883,8 +1758,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/polyfill-ctype",
-        "purl": "pkg:composer/symfony/polyfill-ctype@v1.31.0",
-        "version": "v1.31.0"
+        "purl": "pkg:composer/symfony/polyfill-ctype@v1.37.0",
+        "version": "v1.37.0"
       },
       {
         "ecosystem": "composer",
@@ -893,8 +1768,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/polyfill-iconv",
-        "purl": "pkg:composer/symfony/polyfill-iconv@v1.31.0",
-        "version": "v1.31.0"
+        "purl": "pkg:composer/symfony/polyfill-iconv@v1.43.0",
+        "version": "v1.43.0"
       },
       {
         "ecosystem": "composer",
@@ -903,8 +1778,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/polyfill-intl-grapheme",
-        "purl": "pkg:composer/symfony/polyfill-intl-grapheme@v1.31.0",
-        "version": "v1.31.0"
+        "purl": "pkg:composer/symfony/polyfill-intl-grapheme@v1.43.3",
+        "version": "v1.43.3"
       },
       {
         "ecosystem": "composer",
@@ -913,8 +1788,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/polyfill-intl-normalizer",
-        "purl": "pkg:composer/symfony/polyfill-intl-normalizer@v1.31.0",
-        "version": "v1.31.0"
+        "purl": "pkg:composer/symfony/polyfill-intl-normalizer@v1.43.0",
+        "version": "v1.43.0"
       },
       {
         "ecosystem": "composer",
@@ -923,8 +1798,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/polyfill-mbstring",
-        "purl": "pkg:composer/symfony/polyfill-mbstring@v1.31.0",
-        "version": "v1.31.0"
+        "purl": "pkg:composer/symfony/polyfill-mbstring@v1.43.3",
+        "version": "v1.43.3"
       },
       {
         "ecosystem": "composer",
@@ -933,8 +1808,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/polyfill-php84",
-        "purl": "pkg:composer/symfony/polyfill-php84@v1.31.0",
-        "version": "v1.31.0"
+        "purl": "pkg:composer/symfony/polyfill-php84@v1.43.0",
+        "version": "v1.43.0"
       },
       {
         "ecosystem": "composer",
@@ -943,8 +1818,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/process",
-        "purl": "pkg:composer/symfony/process@v7.2.0",
-        "version": "v7.2.0"
+        "purl": "pkg:composer/symfony/process@v7.4.24",
+        "version": "v7.4.24"
       },
       {
         "ecosystem": "composer",
@@ -953,8 +1828,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/service-contracts",
-        "purl": "pkg:composer/symfony/service-contracts@v3.5.1",
-        "version": "v3.5.1"
+        "purl": "pkg:composer/symfony/service-contracts@v3.8.1",
+        "version": "v3.8.1"
       },
       {
         "ecosystem": "composer",
@@ -963,8 +1838,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/string",
-        "purl": "pkg:composer/symfony/string@v7.2.0",
-        "version": "v7.2.0"
+        "purl": "pkg:composer/symfony/string@v7.4.25",
+        "version": "v7.4.25"
       },
       {
         "ecosystem": "composer",
@@ -973,8 +1848,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "symfony/var-dumper",
-        "purl": "pkg:composer/symfony/var-dumper@v7.2.3",
-        "version": "v7.2.3"
+        "purl": "pkg:composer/symfony/var-dumper@v7.4.24",
+        "version": "v7.4.24"
       },
       {
         "ecosystem": "composer",
@@ -983,8 +1858,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "thecodingmachine/safe",
-        "purl": "pkg:composer/thecodingmachine/safe@v3.0.0",
-        "version": "v3.0.0"
+        "purl": "pkg:composer/thecodingmachine/safe@v3.5.0",
+        "version": "v3.5.0"
       },
       {
         "ecosystem": "composer",
@@ -993,8 +1868,8 @@
         ],
         "location": "vendor-bin/box/composer.lock",
         "name": "webmozart/assert",
-        "purl": "pkg:composer/webmozart/assert@1.11.0",
-        "version": "1.11.0"
+        "purl": "pkg:composer/webmozart/assert@1.12.1",
+        "version": "1.12.1"
       },
       {
         "ecosystem": "github",
@@ -1119,10 +1994,10 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-11-29T05:54:29+00:00",
+      "queried_at": "2026-12-06T05:54:23+00:00",
       "states": {}
     },
-    "ref": "7.24.0",
+    "ref": "7.29.0",
     "ref_kind": "release",
     "release_integrity": {
       "assets": 2,
@@ -1133,58 +2008,50 @@
       "signatures_published": true,
       "verdict": "no-linux-binary"
     },
-    "released_at": "2026-11-29T01:26:50Z",
+    "released_at": "2026-12-06T00:46:27Z",
     "repository": "vimeo/psalm",
-    "sbom_sha256": "b7ccfc40b979919c67b90f80f4830c84b05a861922c4b648d39d0b4ca0e7b6b0",
+    "sbom_sha256": "6f77608b39366259924cdea99c4ab298f6d8bf6a80a0bd3571e2c8c01dbeb622",
     "sbomlyze_diff": {
-      "added": 2,
+      "added": 1,
       "baseline": {
         "attempt": "1",
-        "run_id": "44991094649"
+        "run_id": "46230827192"
       },
-      "changed": 0,
+      "changed": 45,
       "contract": "sbomlyze-diff-0.7",
       "drift": {
-        "distinct_version_changes": 0,
+        "distinct_version_changes": 45,
         "downgrades": 0,
-        "file_changes": 5,
+        "file_changes": 4,
         "integrity_drift": 0,
         "license_changes": 0,
         "metadata_drift": 0,
         "owned_file_drift": 0,
         "owned_files_changed": 0,
         "unknown_direction": 0,
-        "upgrades": 0,
-        "version_drift": 0
+        "upgrades": 45,
+        "version_drift": 45
       },
       "findings": [
-        "Scanned vimeo/psalm changed: 7.15.0 \u2192 7.24.0",
-        "Inventory: +2 components (2.0%), +1 files (6.7%)",
-        "0 version changes among 99 shared packages \u2014 no actual upgrades",
-        "Integrity drift checked only 0 of 99 same-version packages; the rest carry no comparable digest",
-        "5 file entries changed content (not package integrity drift): /.github/workflows/ci.yml, /.github/workflows/macos-scan.yml, /.github/workflows/perf.yml, /.github/workflows/shepherd.yml, /.github/workflows/windows-ci.yml",
-        "Core system packages stable: composer (57) unchanged"
+        "Scanned vimeo/psalm changed: 7.24.0 \u2192 7.29.0",
+        "Inventory: +1 components (1.0%)",
+        "45 version upgrades (3 major, 33 minor, 9 patch) among 101 shared packages",
+        "Integrity drift checked only 0 of 56 same-version packages; the rest carry no comparable digest",
+        "4 file entries changed content (not package integrity drift): /.github/workflows/build-docker.yml, /.github/workflows/build-phar.yml, /.github/workflows/ci.yml, /vendor-bin/box/composer.lock",
+        "Core system packages stable: github (44) unchanged",
+        "License shift: permissive +1"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
         "added": [
           {
-            "ecosystem": "github",
-            "location": ".github/workflows/refresh-test-times.yml",
+            "ecosystem": "composer",
+            "location": "vendor-bin/box/composer.lock",
             "locations": [
-              ".github/workflows/refresh-test-times.yml"
+              "vendor-bin/box/composer.lock"
             ],
-            "name": "actions/checkout",
-            "version": "v6"
-          },
-          {
-            "ecosystem": "github",
-            "location": ".github/workflows/refresh-test-times.yml",
-            "locations": [
-              ".github/workflows/refresh-test-times.yml"
-            ],
-            "name": "shivammathur/setup-php",
-            "version": "v2"
+            "name": "marc-mabe/php-enum",
+            "version": "v4.7.2"
           }
         ],
         "digest_coverage": {
@@ -1193,42 +2060,36 @@
           "by_kind": {},
           "comparable": 0,
           "disjoint_kinds": 0,
-          "packages_total": 101,
-          "same_version_pairs": 99
+          "packages_total": 102,
+          "same_version_pairs": 56
         },
         "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/build-docker.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/build-phar.yml"
+          },
           {
             "owners": [],
             "path": ".github/workflows/ci.yml"
           },
           {
             "owners": [],
-            "path": ".github/workflows/macos-scan.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/perf.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/shepherd.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/windows-ci.yml"
+            "path": "vendor-bin/box/composer.lock"
           }
         ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
-          "files_compared": 15,
+          "files_compared": 16,
           "files_unverified": 0,
           "owned_files_after": 0,
           "unowned_files_after": 16
         },
-        "files_added": [
-          ".github/workflows/refresh-test-times.yml"
-        ],
+        "files_added": [],
         "files_removed": [],
         "integrity_changes": [],
         "license_changes": [],
@@ -1237,18 +2098,424 @@
         "owned_file_drift": [],
         "removed": [],
         "source_change": {
-          "from": "7.15.0",
+          "from": "7.24.0",
           "name": "vimeo/psalm",
-          "to": "7.24.0"
+          "to": "7.29.0"
         },
-        "version_changes": [],
+        "version_changes": [
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v3.1.0",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/amp",
+            "to": "v3.1.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2.1.1",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/byte-stream",
+            "to": "v2.1.4"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2.4.0",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/dns",
+            "to": "v2.4.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2.3.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/parallel",
+            "to": "v2.4.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.2.2",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/pipeline",
+            "to": "v1.2.7"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2.0.3",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/process",
+            "to": "v2.1.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.0.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/serialization",
+            "to": "v1.1.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2.3.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/socket",
+            "to": "v2.4.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2.3.0",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "amphp/sync",
+            "to": "v2.3.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "3.3.2",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "composer/pcre",
+            "to": "3.4.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "3.4.3",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "composer/semver",
+            "to": "3.6.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "3.0.5",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "composer/xdebug-handler",
+            "to": "3.1.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "1.1.4",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "doctrine/deprecations",
+            "to": "1.2.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "4.6.3",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "humbug/box",
+            "to": "4.7.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "0.18.17",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "humbug/php-scoper",
+            "to": "0.18.20"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v2024.3",
+            "level": "major",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "jetbrains/phpstorm-stubs",
+            "to": "v2026.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "5.3.0",
+            "level": "major",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "justinrainbow/json-schema",
+            "to": "6.16.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "7.5.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "league/uri",
+            "to": "7.10.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "7.5.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "league/uri-interfaces",
+            "to": "7.10.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v5.4.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "nikic/php-parser",
+            "to": "v5.10.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "2.2.0",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "phpdocumentor/reflection-common",
+            "to": "2.2.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "5.6.1",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "phpdocumentor/reflection-docblock",
+            "to": "5.6.7"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "1.10.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "phpdocumentor/type-resolver",
+            "to": "1.12.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "2.1.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "phpstan/phpdoc-parser",
+            "to": "2.6.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.0.7",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "revolt/event-loop",
+            "to": "v1.1.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "5.1.1",
+            "level": "major",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "sebastian/diff",
+            "to": "6.0.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "1.11.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "seld/jsonlint",
+            "to": "1.12.2"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "1.2.1",
+            "level": "patch",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "seld/phar-utils",
+            "to": "1.2.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v7.2.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/console",
+            "to": "v7.4.24"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v3.5.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/deprecation-contracts",
+            "to": "v3.8.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v3.5.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/event-dispatcher-contracts",
+            "to": "v3.8.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v7.2.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/filesystem",
+            "to": "v7.4.25"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v7.2.2",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/finder",
+            "to": "v7.4.25"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.31.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/polyfill-ctype",
+            "to": "v1.37.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.31.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/polyfill-iconv",
+            "to": "v1.43.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.31.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/polyfill-intl-grapheme",
+            "to": "v1.43.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.31.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/polyfill-intl-normalizer",
+            "to": "v1.43.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.31.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/polyfill-mbstring",
+            "to": "v1.43.3"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v1.31.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/polyfill-php84",
+            "to": "v1.43.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v7.2.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/process",
+            "to": "v7.4.24"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v3.5.1",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/service-contracts",
+            "to": "v3.8.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v7.2.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/string",
+            "to": "v7.4.25"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v7.2.3",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "symfony/var-dumper",
+            "to": "v7.4.24"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "v3.0.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "thecodingmachine/safe",
+            "to": "v3.5.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "composer",
+            "from": "1.11.0",
+            "level": "minor",
+            "location": "vendor-bin/box/composer.lock",
+            "name": "webmozart/assert",
+            "to": "1.12.1"
+          }
+        ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "8317c44404e54fc7a8058f0aebcbbfe2b51849cc3488971d437c682ca8e820f4",
+      "previous_sbom_sha256": "b7ccfc40b979919c67b90f80f4830c84b05a861922c4b648d39d0b4ca0e7b6b0",
       "removed": 0,
-      "sbom_sha256": "b7ccfc40b979919c67b90f80f4830c84b05a861922c4b648d39d0b4ca0e7b6b0"
+      "sbom_sha256": "6f77608b39366259924cdea99c4ab298f6d8bf6a80a0bd3571e2c8c01dbeb622"
     },
-    "scanned_at": "2026-11-29T05:54:25+00:00",
+    "scanned_at": "2026-12-06T05:54:19+00:00",
     "scorecard": {
       "checks": [
         {
@@ -1267,6 +2534,11 @@
           "score": 0
         },
         {
+          "name": "Code-Review",
+          "reason": "Found 14/18 approved changesets -- score normalized to 7",
+          "score": 7
+        },
+        {
           "name": "Signed-Releases",
           "reason": "5 out of the last 5 releases have a total of 5 signed artifacts.",
           "score": 8
@@ -1277,18 +2549,13 @@
           "score": 10
         },
         {
-          "name": "Code-Review",
-          "reason": "all changesets reviewed",
-          "score": 10
-        },
-        {
           "name": "License",
           "reason": "license file detected",
           "score": 10
         },
         {
           "name": "Maintained",
-          "reason": "30 commit(s) and 0 issue activity found in the last 90 days -- score normalized to 10",
+          "reason": "30 commit(s) and 25 issue activity found in the last 90 days -- score normalized to 10",
           "score": 10
         },
         {
@@ -1322,10 +2589,10 @@
           "score": -1
         }
       ],
-      "date": "2026-11-09",
-      "score": 6.9,
+      "date": "2026-11-30",
+      "score": 6.4,
       "source": "openssf-api",
-      "version": "v5.6.0"
+      "version": "v5.7.0"
     },
     "vulnerabilities": [],
     "workflow_audit": {
@@ -1414,5 +2681,5 @@
       ]
     }
   },
-  "updated": "2026-11-29"
+  "updated": "2026-12-06"
 }
