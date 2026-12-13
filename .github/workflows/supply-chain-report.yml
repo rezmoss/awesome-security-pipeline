@@ -611,10 +611,13 @@ jobs:
             --enrichment-dir site-input/enrichment --targets site-input/targets.json
 
       - name: Build static site
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           python3 scripts/build_site.py \
             --output site \
+            --file-commits \
             --repository "$GITHUB_REPOSITORY" \
             --supply-chain-data site-input/supply-chain-data \
             --supply-chain-artifacts site-input/supply-chain-artifacts
