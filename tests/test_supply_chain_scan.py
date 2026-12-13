@@ -1139,6 +1139,26 @@ class FileChangeLinksTest(unittest.TestCase):
         self.assertIn(f"https://github.com/o/r/compare/aaa...bbb#diff-{digest}", links)
         self.assertIn(f"https://github.com/o/r/blob/aaa/{path}", links)
         self.assertIn(f"https://github.com/o/r/blob/bbb/{path}", links)
+        one = build_site.file_change_links("o/r", ("aaa", "bbb"), path, ["c1"])
+        self.assertIn(f'href="https://github.com/o/r/commit/c1#diff-{digest}">diff</a>', one)
+        self.assertNotIn("/compare/", one)
+        several = build_site.file_change_links("o/r", ("aaa", "bbb"), path, [f"c{index}000000" for index in range(7)])
+        self.assertIn("diff in 7 commits:", several)
+        self.assertEqual(several.count("/commit/"), build_site.MAX_FILE_COMMITS)
+        self.assertIn(f'href="https://github.com/o/r/commits/bbb/{path}">all</a>', several)
+
+    def test_file_commits_start_after_the_previous_commit(self):
+        calls = []
+
+        def api(url):
+            calls.append(url)
+            if url.endswith("/commits/aaa"):
+                return {"commit": {"committer": {"date": "2026-12-04T15:50:22Z"}}}
+            return [{"sha": "c2"}, {"sha": "c1"}, {"sha": "aaa"}]
+
+        with unittest.mock.patch.object(build_site, "github_api", api):
+            self.assertEqual(build_site.file_commits("o/r", ("aaa", "bbb"), "/go.mod"), ["c2", "c1"])
+        self.assertIn("sha=bbb&path=go.mod&since=2026-12-04T15%3A50%3A22Z", calls[1])
 
     def test_only_listed_file_rows_of_the_sbomlyze_page_change(self):
         page = ("<table><tr><td>/go.mod</td></tr></table><summary>📄 File Changes (1, not package drift)</summary>"

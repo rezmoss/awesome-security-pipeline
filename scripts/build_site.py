@@ -9,14 +9,18 @@ manual correction. Also writes CSV exports, Atom feeds, and shields.io badge end
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import shutil
 import sys
+import urllib.error
 import urllib.parse
+import urllib.request
 from typing import Any
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -111,6 +115,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--supply-chain-data", type=pathlib.Path)
     parser.add_argument("--supply-chain-artifacts", type=pathlib.Path, help="scan shard output for the latest week")
     parser.add_argument("--tools", type=pathlib.Path, default=ROOT / "tools")
+    parser.add_argument("--file-commits", action="store_true",
+                        help="look up on GitHub which commits changed each changed manifest or workflow file (uses GH_TOKEN)")
     parser.add_argument("--tag-patterns", type=pathlib.Path, default=ROOT / "benchmarks/supply-chain/release-tags.json")
     parser.add_argument("--corrections", type=pathlib.Path, default=ROOT / "benchmarks/supply-chain/corrections.json")
     return parser.parse_args()
@@ -136,18 +142,64 @@ def file_change_commits(stored: dict[str, Any]) -> tuple[str, str] | None:
     return before, after
 
 
-def file_change_links(repository: str, commits: tuple[str, str], path: str) -> str:
-    """GitHub links for one changed file: its diff within the two-commit comparison, and the file at each commit."""
+def file_anchor(path: str) -> str:
+    """GitHub's anchor for a file in a commit or comparison diff: diff- and the SHA-256 of its path."""
+    return "diff-" + hashlib.sha256(path.lstrip("/").encode("utf-8")).hexdigest()
+
+
+MAX_FILE_COMMITS = 5
+
+
+def file_change_links(repository: str, commits: tuple[str, str], path: str, shas: list[str] | None = None) -> str:
+    """Links for one changed file: its diff, and the file at each scanned commit. The diff is the page of the commit that
+    changed the file, opened at it; several commits get one link each. Without that list it falls back to the
+    two-commit comparison, which GitHub does not open at the file once more than about 300 files changed."""
     before, after = commits
     base = f"https://github.com/{repository}"
     quoted = urllib.parse.quote(path.lstrip("/"))
-    digest = hashlib.sha256(path.lstrip("/").encode("utf-8")).hexdigest()
-    return (f'<a href="{esc(base)}/compare/{esc(before)}...{esc(after)}#diff-{digest}">diff</a> · '
-            f'<a href="{esc(base)}/blob/{esc(before)}/{quoted}">before</a> · '
+    anchor_id = file_anchor(path)
+    if shas and len(shas) == 1:
+        diff = f'<a href="{esc(base)}/commit/{esc(shas[0])}#{anchor_id}">diff</a>'
+    elif shas:
+        shown = shas[:MAX_FILE_COMMITS]
+        diff = (f"diff in {len(shas)} commits: " + ", ".join(
+            f'<a href="{esc(base)}/commit/{esc(sha)}#{anchor_id}">{esc(sha[:7])}</a>' for sha in shown)
+            + (f', <a href="{esc(base)}/commits/{esc(after)}/{quoted}">all</a>' if len(shas) > len(shown) else ""))
+    else:
+        diff = f'<a href="{esc(base)}/compare/{esc(before)}...{esc(after)}#{anchor_id}">diff</a>'
+    return (f'{diff} · <a href="{esc(base)}/blob/{esc(before)}/{quoted}">before</a> · '
             f'<a href="{esc(base)}/blob/{esc(after)}/{quoted}">after</a>')
 
 
-def link_sbomlyze_file_changes(page: str, repository: str, commits: tuple[str, str], paths: list[str]) -> str:
+def github_api(url: str) -> Any:
+    headers = {"User-Agent": "awesome-security-pipeline-supply-chain-report", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        try:
+            return github_api_request(url, dict(headers, Authorization=f"Bearer {token}"))
+        except urllib.error.HTTPError as error:
+            # An organization's IP allow list refuses tokens from outside it; public data is still readable anonymously.
+            if error.code != 403:
+                raise
+    return github_api_request(url, headers)
+
+
+def github_api_request(url: str, headers: dict[str, str]) -> Any:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:  # noqa: S310
+        return json.load(response)
+
+
+def file_commits(repository: str, commits: tuple[str, str], path: str) -> list[str]:
+    """Commits after `before` up to `after` that changed `path`, newest first. GitHub filters by path but not by
+    ancestry, so the range starts at the previous commit's committer date and excludes that commit itself."""
+    api = f"https://api.github.com/repos/{repository}"
+    since = github_api(f"{api}/commits/{commits[0]}")["commit"]["committer"]["date"]
+    query = urllib.parse.urlencode({"sha": commits[1], "path": path.lstrip("/"), "since": since, "per_page": 100})
+    return [item["sha"] for item in github_api(f"{api}/commits?{query}") if item["sha"] != commits[0]]
+
+
+def link_sbomlyze_file_changes(page: str, repository: str, commits: tuple[str, str], paths: list[str],
+                               shas: dict[str, list[str]] | None = None) -> str:
     """Add GitHub links to each row of the File Changes table in sbomlyze's HTML diff; other content is unchanged."""
     start = page.find("File Changes (")
     end = page.find("</table>", start)
@@ -160,7 +212,7 @@ def link_sbomlyze_file_changes(page: str, repository: str, commits: tuple[str, s
         if path not in known:
             return match.group(0)
         return (f'{match.group(0)[:-5]} <span style="font-size:.85em;white-space:nowrap">'
-                f'({file_change_links(repository, commits, path)})</span></td>')
+                f'({file_change_links(repository, commits, path, (shas or {}).get(path))})</span></td>')
 
     return page[:start] + re.sub(r"<td>([^<]+)</td>", row, page[start:end]) + page[end:]
 
@@ -447,6 +499,7 @@ class ReportSite:
         self.previous_rows = ({row["repository"]: row for row in self.runs[-2].get("projects") or []}
                               if len(self.runs) > 1 else {})
         self.triage = self.latest_triage()
+        self.file_shas: dict[str, dict[str, list[str]]] = {}
         self.catalog_tools = {
             str((tool.get("listing") or {}).get("repository") or "").lower(): tool
             for tool in catalog.load_tools(args.tools).values()
@@ -1156,7 +1209,8 @@ class ReportSite:
         parts.append(f'<div class="cards">{"".join(cards)}</div>')
         if change and not change.get("baseline"):
             parts.append(self.method_change_notice(self.latest and self.latest["date"], "../../../"))
-        parts.append(self.project_changes(change, repository, None if retired else file_change_commits(stored)))
+        parts.append(self.project_changes(change, repository, None if retired else file_change_commits(stored),
+                                          {} if retired else self.file_shas.get(repository)))
         parts.append(self.project_vulnerabilities(project))
         parts.append(sections.osv_section(project.get("osv"), project.get("osv_api")))
         binary_only = {(item["id"], item["package"]): item for item in exports.binary_matches(project)}
@@ -1209,7 +1263,8 @@ class ReportSite:
         self.project_feed(repository, stored)
 
     @staticmethod
-    def project_changes(change: dict[str, Any], repository: str = "", commits: tuple[str, str] | None = None) -> str:
+    def project_changes(change: dict[str, Any], repository: str = "", commits: tuple[str, str] | None = None,
+                        file_shas: dict[str, list[str]] | None = None) -> str:
         if not change or change.get("baseline"):
             return '<h2 id="changes">Changes since last week</h2><p>First scan; changes appear from next week.</p>'
         if change.get("scan_failed"):
@@ -1294,14 +1349,15 @@ class ReportSite:
                 f"<li><code>{esc(item['package'])}</code>{versions_text(item)}: {esc(', '.join(item['from']) or 'none')} → {esc(', '.join(item['to']) or 'none')}</li>"
                 for item in change["license_changes"]) + "</ul>")
         if change.get("file_changes"):
-            listed = ("<ul>" + "".join(f"<li><code>{esc(path)}</code> <span class=\"small\">({file_change_links(repository, commits, path)})</span></li>"
+            listed = ("<ul>" + "".join(f"<li><code>{esc(path)}</code> <span class=\"small\">({file_change_links(repository, commits, path, (file_shas or {}).get(path.lstrip('/')))})</span></li>"
                                        for path in change["file_changes"]) + "</ul>"
                       if commits else "<p>" + ", ".join(f"<code>{esc(path)}</code>" for path in change["file_changes"]) + "</p>")
             parts.append(f"<h3>Manifest and workflow files changed ({len(change['file_changes'])})</h3>"
                          '<p class="small">The content of these files differs from last week. This is expected with a new release and is not '
                          "a package integrity problem; workflow edits can still matter for security."
-                         + (f" <em>diff</em> opens GitHub's comparison of <code>{esc(commits[0][:12])}</code> and <code>{esc(commits[1][:12])}</code> "
-                            "at that file." if commits else "") + "</p>" + listed)
+                         + (f" <em>diff</em> opens the commit on GitHub that changed the file between <code>{esc(commits[0][:12])}</code> "
+                            f"and <code>{esc(commits[1][:12])}</code>, one link per commit when there were several." if commits else "")
+                         + "</p>" + listed)
         if change.get("integrity_drift"):
             details = change.get("integrity_changes") or []
             parts.append(f'<p class="warn">sbomlyze found {change["integrity_drift"]} package(s) whose hash changed without a version change'
@@ -1972,6 +2028,31 @@ class ReportSite:
                                                        "Manual overrides, re-runs, and corrections to the weekly supply-chain report."))
 
     # ----- assets -------------------------------------------------------------------------
+    def lookup_file_commits(self) -> None:
+        """Find the commits that changed each of this week's changed manifest and workflow files, so each file links to
+        its own change. A file whose lookup fails keeps the link to the two-commit comparison."""
+        jobs = []
+        for repository, stored in self.projects.items():
+            commits = file_change_commits(stored)
+            for path in ((stored["latest"].get("changes") or {}).get("file_changes") or []) if commits else []:
+                jobs.append((repository, commits, path.lstrip("/")))
+        failed = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            futures = [pool.submit(file_commits, *job) for job in jobs]
+            for (repository, _, path), future in zip(jobs, futures):
+                try:
+                    shas = future.result()
+                except (OSError, ValueError, KeyError, TypeError) as error:
+                    failed.append(f"{repository}:{path} ({error})")
+                    continue
+                if shas:
+                    self.file_shas.setdefault(repository, {})[path] = shas
+                else:
+                    failed.append(f"{repository}:{path} (no commit found)")
+        print(f"File commits: {len(jobs) - len(failed)} of {len(jobs)} changed files linked to their commits")
+        for item in failed:
+            print(f"  kept the comparison link for {item}", file=sys.stderr)
+
     def assets(self) -> None:
         self.write("style.css", STYLE.strip() + "\n" + EXTRA_STYLE.strip() + "\n" + exports.TABLE_STYLE.strip() + "\n"
                    + sections.PIPELINE_STYLE.strip() + "\n")
@@ -2001,10 +2082,13 @@ class ReportSite:
                 paths = ((stored["latest"].get("changes") or {}).get("file_changes")) or []
                 page = target / "sbomlyze-diff.html"
                 if commits and paths and page.is_file():
-                    page.write_text(link_sbomlyze_file_changes(page.read_text(encoding="utf-8"), repository, commits, paths),
+                    page.write_text(link_sbomlyze_file_changes(page.read_text(encoding="utf-8"), repository, commits, paths,
+                                                              self.file_shas.get(repository)),
                                     encoding="utf-8")
 
     def build(self) -> None:
+        if self.args.file_commits:
+            self.lookup_file_commits()
         self.assets()
         self.overview()
         for repository, stored in self.projects.items():
