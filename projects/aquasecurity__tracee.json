@@ -414,6 +414,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "b40e7f3f89ade93b7f480b9007ab8aafeb978472",
+      "date": "2026-12-13",
+      "dependencies": 194,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 81,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.24.9",
+      "in_binary": {
+        "dependencies": 20,
+        "records": 71,
+        "stdlib": 45,
+        "total": 57
+      },
+      "in_binary_new": 6,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 2,
+      "new_severe": 0,
+      "new_vulnerabilities": 4,
+      "osv_confirmed": 87,
+      "osv_only": 0,
+      "ref": "v0.24.1",
+      "release_changed": false,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": null,
+        "signature": null
+      },
+      "release_integrity": "checksums-only",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 6.6,
+      "scorecard_date": "2026-12-13",
+      "scorecard_note": null,
+      "scorecard_source": "scorecard-cli",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 10,
+        "High": 36,
+        "Low": 3,
+        "Medium": 33,
+        "Negligible": 0,
+        "Unknown": 5
+      },
+      "vulnerable_packages": 15,
+      "workflow": {
+        "High": 14,
+        "Low": 6,
+        "Medium": 20,
+        "files": 16
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -427,8 +497,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "46230827192",
-        "sbom_sha256": "98a5e2f98dfa7786a276b212cca29bc69ea33434f5615d65304c41f1278926b3"
+        "run_id": "47614935534",
+        "sbom_sha256": "97c6523d927ba1a4b9f0d79990b9ed1a70ad12a6ca4089dfe13a6c1686603151"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -445,7 +515,14 @@
       "distinct_version_changes": null,
       "downgraded": [],
       "file_changes": [],
-      "in_binary_new": [],
+      "in_binary_new": [
+        "GO-2026-7037",
+        "GO-2026-7039",
+        "GO-2026-7049",
+        "GO-2026-7051",
+        "GO-2026-7052",
+        "GO-2026-7067"
+      ],
       "in_binary_resolved": [],
       "integrity_changes": [],
       "integrity_drift": 0,
@@ -456,49 +533,184 @@
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 1,
+      "new_advisories": 2,
       "new_severe": 0,
       "new_vulnerabilities": [
         {
           "aliases": [
-            "CVE-2026-92542"
+            "CVE-2026-97044"
           ],
+          "binary_version": "v0.42.0",
           "ecosystem": "golang",
           "epss": {
-            "cve": "CVE-2026-92542",
-            "percentile": 0.00039,
-            "score": 0.00068
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
           },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-6m9p-4h64-m6vh",
-          "in_binary": "vulnerable code not in binary",
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.64.0"
+          ],
+          "id": "GO-2026-7051",
+          "in_binary": "different version in binary",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "go.mod",
+          "kev_snapshot": "2026.12.11",
+          "location": "api/go.mod",
           "locations": [
-            "go.mod"
+            "api/go.mod",
+            "cmd/traceectl/go.mod"
           ],
           "new": {
             "advisory": "published since last scan",
-            "modified": "2026-12-03T01:30:03.251997912Z",
-            "published": "2026-12-03T01:24:21Z",
+            "modified": "2026-12-10T22:00:15.016958313Z",
+            "published": "2026-12-08T23:02:11Z",
             "reason": "unchanged version"
           },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-12-03T01:30:03.251997912Z",
-          "osv_published": "2026-12-03T01:24:21Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.1.1%2Bincompatible",
-          "severity": "Medium",
-          "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
-          "url": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh",
-          "version": "v28.1.1+incompatible"
+          "osv_modified": "2026-12-10T22:00:15.016958313Z",
+          "osv_published": "2026-12-08T23:02:11Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.38.0",
+          "severity": "Unknown",
+          "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "url": "https://go.dev/cl/851666",
+          "version": "v0.38.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97044"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.64.0"
+          ],
+          "id": "GO-2026-7051",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "new": {
+            "advisory": "published since last scan",
+            "modified": "2026-12-10T22:00:15.016958313Z",
+            "published": "2026-12-08T23:02:11Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-10T22:00:15.016958313Z",
+          "osv_published": "2026-12-08T23:02:11Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.42.0",
+          "severity": "Unknown",
+          "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "url": "https://go.dev/cl/851666",
+          "version": "v0.42.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97047"
+          ],
+          "binary_version": "v0.42.0",
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.64.0"
+          ],
+          "id": "GO-2026-7052",
+          "in_binary": "different version in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "location": "api/go.mod",
+          "locations": [
+            "api/go.mod",
+            "cmd/traceectl/go.mod"
+          ],
+          "new": {
+            "advisory": "published since last scan",
+            "modified": "2026-12-10T22:00:10.303806871Z",
+            "published": "2026-12-08T23:02:11Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-10T22:00:10.303806871Z",
+          "osv_published": "2026-12-08T23:02:11Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.38.0",
+          "severity": "Unknown",
+          "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "url": "https://go.dev/cl/862201",
+          "version": "v0.38.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97047"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.64.0"
+          ],
+          "id": "GO-2026-7052",
+          "in_binary": "package in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "new": {
+            "advisory": "published since last scan",
+            "modified": "2026-12-10T22:00:10.303806871Z",
+            "published": "2026-12-08T23:02:11Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-10T22:00:10.303806871Z",
+          "osv_published": "2026-12-08T23:02:11Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.42.0",
+          "severity": "Unknown",
+          "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "url": "https://go.dev/cl/862201",
+          "version": "v0.42.0"
         }
       ],
       "previous_ref": "v0.24.1",
@@ -507,6 +719,10 @@
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
+      "scorecard": {
+        "from": 7.0,
+        "to": 6.6
+      },
       "still_affected_version_changed": [],
       "unknown_direction": [],
       "upgraded": [],
@@ -533,15 +749,18 @@
         },
         "cisa": {
           "failed_checks": [
-            "Software Producer",
+            "Component Producer",
             "Dependency Relationship",
-            "License Information",
-            "Component Hash",
-            "SBOM Author"
+            "Component License",
+            "Component Hash Value",
+            "Component Hash Algorithm",
+            "SBOM Author",
+            "SBOM Author Signature",
+            "SBOM Generation Context"
           ],
-          "passed": 5,
-          "score": 50,
-          "total": 10
+          "passed": 9,
+          "score": 52,
+          "total": 17
         },
         "ntia": {
           "failed_checks": [
@@ -2114,7 +2333,7 @@
       "asset": "tracee-x86_64.v0.24.1.tar.gz",
       "binary": "tracee",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-12-04T21:12:45Z",
+      "db_last_modified": "2026-12-11T21:51:05Z",
       "findings": [
         {
           "aliases": [
@@ -2123,15 +2342,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-61729",
-            "percentile": 0.4373,
+            "percentile": 0.43812,
             "score": 0.0049
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.24.11",
           "id": "GO-2025-4155",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2025-12-03T17:43:24Z",
           "module": "stdlib",
@@ -2145,15 +2364,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-61727",
-            "percentile": 0.24906,
+            "percentile": 0.24756,
             "score": 0.00304
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.24.11",
           "id": "GO-2025-4175",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2025-12-02T20:55:55Z",
           "module": "stdlib",
@@ -2167,15 +2386,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-68121",
-            "percentile": 0.60992,
-            "score": 0.00902
+            "percentile": 0.55643,
+            "score": 0.0072
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.24.13",
           "id": "GO-2026-4337",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-02-05T17:23:09Z",
           "module": "stdlib",
@@ -2190,15 +2409,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-61730",
-            "percentile": 0.27381,
-            "score": 0.00324
+            "percentile": 0.20659,
+            "score": 0.00272
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.24.12",
           "id": "GO-2026-4340",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-01-28T19:08:09Z",
           "module": "stdlib",
@@ -2213,15 +2432,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-61726",
-            "percentile": 0.83835,
-            "score": 0.02292
+            "percentile": 0.61312,
+            "score": 0.00898
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.24.12",
           "id": "GO-2026-4341",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-01-28T19:08:18Z",
           "module": "stdlib",
@@ -2235,15 +2454,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-25679",
-            "percentile": 0.58431,
+            "percentile": 0.58776,
             "score": 0.00815
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.8",
           "id": "GO-2026-4601",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-03-06T21:03:42Z",
           "module": "stdlib",
@@ -2257,15 +2476,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27142",
-            "percentile": 0.32717,
+            "percentile": 0.32673,
             "score": 0.00368
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.8",
           "id": "GO-2026-4603",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-03-06T21:03:42Z",
           "module": "stdlib",
@@ -2279,15 +2498,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32289",
-            "percentile": 0.28283,
+            "percentile": 0.28166,
             "score": 0.00331
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.9",
           "id": "GO-2026-4865",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -2301,15 +2520,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32288",
-            "percentile": 0.28281,
+            "percentile": 0.28164,
             "score": 0.00331
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.9",
           "id": "GO-2026-4869",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -2323,15 +2542,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32283",
-            "percentile": 0.5273,
+            "percentile": 0.53,
             "score": 0.00654
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.9",
           "id": "GO-2026-4870",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -2345,15 +2564,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33814",
-            "percentile": 0.83353,
-            "score": 0.02227
+            "percentile": 0.60573,
+            "score": 0.00873
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4918",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -2367,15 +2586,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32281",
-            "percentile": 0.34026,
+            "percentile": 0.33963,
             "score": 0.00379
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.9",
           "id": "GO-2026-4946",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -2389,15 +2608,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32280",
-            "percentile": 0.5286,
+            "percentile": 0.53134,
             "score": 0.00657
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.9",
           "id": "GO-2026-4947",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -2411,15 +2630,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39836",
-            "percentile": 0.52319,
+            "percentile": 0.52568,
             "score": 0.00644
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4971",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -2433,15 +2652,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39826",
-            "percentile": 0.33812,
+            "percentile": 0.33757,
             "score": 0.00378
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4980",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -2455,15 +2674,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33811",
-            "percentile": 0.60658,
+            "percentile": 0.61055,
             "score": 0.0089
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4981",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -2477,15 +2696,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39823",
-            "percentile": 0.26899,
+            "percentile": 0.26774,
             "score": 0.0032
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4982",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -2499,15 +2718,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39821",
-            "percentile": 0.80096,
-            "score": 0.0187
+            "percentile": 0.58395,
+            "score": 0.00802
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-5026",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-11-23T20:03:04Z",
           "module": "stdlib",
@@ -2521,15 +2740,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27145",
-            "percentile": 0.45885,
+            "percentile": 0.46017,
             "score": 0.00523
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.11",
           "id": "GO-2026-5037",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-02T21:39:47Z",
           "module": "stdlib",
@@ -2543,15 +2762,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42504",
-            "percentile": 0.46911,
+            "percentile": 0.47057,
             "score": 0.0054
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.11",
           "id": "GO-2026-5038",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-02T21:39:47Z",
           "module": "stdlib",
@@ -2565,15 +2784,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42507",
-            "percentile": 0.32985,
+            "percentile": 0.32932,
             "score": 0.0037
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.11",
           "id": "GO-2026-5039",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-02T21:39:47Z",
           "module": "stdlib",
@@ -2587,15 +2806,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42505",
-            "percentile": 0.3436,
+            "percentile": 0.34301,
             "score": 0.00382
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.12",
           "id": "GO-2026-5856",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-07-07T21:34:47Z",
           "module": "stdlib",
@@ -2609,15 +2828,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33818",
-            "percentile": 0.48506,
+            "percentile": 0.48675,
             "score": 0.00568
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-5972",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -2631,15 +2850,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56853",
-            "percentile": 0.48506,
+            "percentile": 0.48675,
             "score": 0.00568
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-6089",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -2653,15 +2872,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56862",
-            "percentile": 0.48506,
+            "percentile": 0.48675,
             "score": 0.00568
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-6090",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -2675,15 +2894,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56858",
-            "percentile": 0.25598,
+            "percentile": 0.2546,
             "score": 0.0031
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-6091",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -2697,15 +2916,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56860",
-            "percentile": 0.47488,
+            "percentile": 0.47652,
             "score": 0.0055
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-6218",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -2719,15 +2938,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-94448",
-            "percentile": 0.22968,
+            "percentile": 0.22795,
             "score": 0.00289
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6599",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2741,15 +2960,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97030",
-            "percentile": 0.22968,
+            "percentile": 0.22795,
             "score": 0.00289
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6600",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2763,15 +2982,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78659",
-            "percentile": 0.59521,
-            "score": 0.00851
+            "percentile": 0.5123,
+            "score": 0.00616
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6603",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2785,15 +3004,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56866",
-            "percentile": 0.50353,
-            "score": 0.00604
+            "percentile": 0.42648,
+            "score": 0.00473
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6605",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2807,15 +3026,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97031",
-            "percentile": 0.5514,
-            "score": 0.00716
+            "percentile": 0.45719,
+            "score": 0.00519
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6607",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2829,15 +3048,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-94440",
-            "percentile": 0.54762,
-            "score": 0.00706
+            "percentile": 0.4525,
+            "score": 0.00511
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6608",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2851,15 +3070,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78660",
-            "percentile": 0.45854,
-            "score": 0.00523
+            "percentile": 0.3729,
+            "score": 0.0041
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6610",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2873,15 +3092,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78669",
-            "percentile": 0.58478,
-            "score": 0.00817
+            "percentile": 0.49931,
+            "score": 0.00592
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6611",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2895,15 +3114,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78663",
-            "percentile": 0.58782,
-            "score": 0.00827
+            "percentile": 0.50339,
+            "score": 0.00599
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6612",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2917,15 +3136,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-94439",
-            "percentile": 0.50992,
-            "score": 0.00616
+            "percentile": 0.43378,
+            "score": 0.00483
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6613",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2939,15 +3158,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97032",
-            "percentile": 0.52644,
-            "score": 0.00651
+            "percentile": 0.42508,
+            "score": 0.00472
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6617",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -2961,15 +3180,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-111943",
-            "percentile": 0.44527,
+            "percentile": 0.44626,
             "score": 0.00501
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.10",
           "id": "GO-2026-6809",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-21T00:27:29Z",
           "module": "stdlib",
@@ -2983,15 +3202,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97054",
-            "percentile": 0.42979,
+            "percentile": 0.43055,
             "score": 0.00479
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.11",
           "id": "GO-2026-6859",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-11-11T02:51:11Z",
           "module": "stdlib",
@@ -3001,20 +3220,130 @@
         },
         {
           "aliases": [
+            "CVE-2026-97048"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97048",
+            "percentile": 0.34903,
+            "score": 0.00387
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.26.12",
+          "id": "GO-2026-7037",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
+          "version": "v1.24.9"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97049"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97049",
+            "percentile": 0.34903,
+            "score": 0.00387
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.26.12",
+          "id": "GO-2026-7039",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
+          "version": "v1.24.9"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97053"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97053",
+            "percentile": 0.33717,
+            "score": 0.00377
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.26.12",
+          "id": "GO-2026-7049",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
+          "version": "v1.24.9"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97044"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.26.12",
+          "id": "GO-2026-7051",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU consumption in IDNA processing in net/http",
+          "version": "v1.24.9"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97047"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.26.12",
+          "id": "GO-2026-7052",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+          "version": "v1.24.9"
+        },
+        {
+          "aliases": [
             "CVE-2026-46680",
             "GHSA-fqw6-gf59-qr4w"
           ],
           "epss": {
             "cve": "CVE-2026-46680",
-            "percentile": 0.13466,
+            "percentile": 0.13305,
             "score": 0.00221
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.7.32",
           "id": "GO-2026-5378",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-25T18:43:19Z",
           "module": "github.com/containerd/containerd",
@@ -3029,15 +3358,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-47262",
-            "percentile": 0.19588,
+            "percentile": 0.19401,
             "score": 0.00265
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.7.33",
           "id": "GO-2026-5475",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-25T22:34:31Z",
           "module": "github.com/containerd/containerd",
@@ -3052,15 +3381,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-53488",
-            "percentile": 0.07426,
+            "percentile": 0.07274,
             "score": 0.00176
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.7.33",
           "id": "GO-2026-5758",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-25T22:34:41Z",
           "module": "github.com/containerd/containerd",
@@ -3075,15 +3404,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-53495",
-            "percentile": 0.05507,
+            "percentile": 0.05387,
             "score": 0.00162
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.7.35",
           "id": "GO-2026-6444",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-09-16T16:56:22Z",
           "module": "github.com/containerd/containerd",
@@ -3098,15 +3427,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-53493",
-            "percentile": 0.31361,
+            "percentile": 0.31278,
             "score": 0.00356
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.7.36",
           "id": "GO-2026-6597",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-01T20:23:38Z",
           "module": "github.com/containerd/containerd",
@@ -3121,15 +3450,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-95838",
-            "percentile": 0.1373,
+            "percentile": 0.13558,
             "score": 0.00223
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.7.35",
           "id": "GO-2026-6796",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-19T21:08:35Z",
           "module": "github.com/containerd/containerd",
@@ -3144,15 +3473,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-46680",
-            "percentile": 0.13466,
+            "percentile": 0.13305,
             "score": 0.00221
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5378",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-25T18:43:19Z",
           "module": "github.com/containerd/containerd/api",
@@ -3167,15 +3496,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-47262",
-            "percentile": 0.19588,
+            "percentile": 0.19401,
             "score": 0.00265
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5475",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-25T22:34:31Z",
           "module": "github.com/containerd/containerd/api",
@@ -3190,15 +3519,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-53488",
-            "percentile": 0.07426,
+            "percentile": 0.07274,
             "score": 0.00176
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5758",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-06-25T22:34:41Z",
           "module": "github.com/containerd/containerd/api",
@@ -3213,15 +3542,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-53495",
-            "percentile": 0.05507,
+            "percentile": 0.05387,
             "score": 0.00162
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-6444",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-09-16T16:56:22Z",
           "module": "github.com/containerd/containerd/api",
@@ -3236,15 +3565,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-53493",
-            "percentile": 0.31361,
+            "percentile": 0.31278,
             "score": 0.00356
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-6597",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-01T20:23:38Z",
           "module": "github.com/containerd/containerd/api",
@@ -3259,21 +3588,44 @@
           ],
           "epss": {
             "cve": "CVE-2026-95838",
-            "percentile": 0.1373,
+            "percentile": 0.13558,
             "score": 0.00223
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-6796",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-19T21:08:35Z",
           "module": "github.com/containerd/containerd/api",
           "published": "2026-10-19T21:08:35Z",
           "summary": "containerd: Unpack DoS via repeated opaque whiteouts in github.com/containerd/containerd",
           "version": "v1.8.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-92542",
+            "GHSA-6m9p-4h64-m6vh"
+          ],
+          "epss": {
+            "cve": "CVE-2026-92542",
+            "percentile": 0.00039,
+            "score": 0.00068
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "",
+          "id": "GO-2026-7067",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-09T23:04:42Z",
+          "module": "github.com/docker/docker",
+          "published": "2026-12-09T23:04:42Z",
+          "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker",
+          "version": "v28.1.1+incompatible"
         },
         {
           "aliases": [
@@ -3282,15 +3634,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-116591",
-            "percentile": 0.46348,
+            "percentile": 0.46484,
             "score": 0.0053
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.20.2",
           "id": "GO-2026-6865",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-11-05T22:54:32Z",
           "module": "github.com/klauspost/compress",
@@ -3304,15 +3656,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33814",
-            "percentile": 0.83353,
-            "score": 0.02227
+            "percentile": 0.60573,
+            "score": 0.00873
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.53.0",
           "id": "GO-2026-4918",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-05-07T19:21:40Z",
           "module": "golang.org/x/net",
@@ -3326,15 +3678,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39821",
-            "percentile": 0.80096,
-            "score": 0.0187
+            "percentile": 0.58395,
+            "score": 0.00802
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.57.0",
           "id": "GO-2026-5026",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-11-23T20:03:04Z",
           "module": "golang.org/x/net",
@@ -3348,15 +3700,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78659",
-            "percentile": 0.59521,
-            "score": 0.00851
+            "percentile": 0.5123,
+            "score": 0.00616
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6603",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -3370,15 +3722,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78660",
-            "percentile": 0.45854,
-            "score": 0.00523
+            "percentile": 0.3729,
+            "score": 0.0041
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6610",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -3392,15 +3744,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78669",
-            "percentile": 0.58478,
-            "score": 0.00817
+            "percentile": 0.49931,
+            "score": 0.00592
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6611",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -3414,15 +3766,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78663",
-            "percentile": 0.58782,
-            "score": 0.00827
+            "percentile": 0.50339,
+            "score": 0.00599
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6612",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -3436,15 +3788,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97032",
-            "percentile": 0.52644,
-            "score": 0.00651
+            "percentile": 0.42508,
+            "score": 0.00472
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.60.0",
           "id": "GO-2026-6617",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-08T22:31:09Z",
           "module": "golang.org/x/net",
@@ -3454,20 +3806,42 @@
         },
         {
           "aliases": [
+            "CVE-2026-97044"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v0.64.0",
+          "id": "GO-2026-7051",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "golang.org/x/net",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU consumption in IDNA processing in net/http",
+          "version": "v0.42.0"
+        },
+        {
+          "aliases": [
             "CVE-2026-33186",
             "GHSA-p77j-4mvh-x3m3"
           ],
           "epss": {
             "cve": "CVE-2026-33186",
-            "percentile": 0.81286,
-            "score": 0.01982
+            "percentile": 0.60499,
+            "score": 0.00871
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.79.3",
           "id": "GO-2026-4762",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-03-27T18:39:44Z",
           "module": "google.golang.org/grpc",
@@ -3480,12 +3854,12 @@
             "GHSA-hrxh-6v49-42gf"
           ],
           "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.82.1",
           "id": "GO-2026-6061",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-07-27T15:30:50Z",
           "module": "google.golang.org/grpc",
@@ -3500,15 +3874,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-84304",
-            "percentile": 0.50629,
+            "percentile": 0.50858,
             "score": 0.00609
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.83.1",
           "id": "GO-2026-6348",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-09-15T18:39:25Z",
           "module": "google.golang.org/grpc",
@@ -3523,15 +3897,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-84445",
-            "percentile": 0.52154,
+            "percentile": 0.52407,
             "score": 0.00641
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.82.2",
           "id": "GO-2026-6443",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-10-06T21:18:54Z",
           "module": "google.golang.org/grpc",
@@ -3545,15 +3919,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27139",
-            "percentile": 0.12718,
+            "percentile": 0.12562,
             "score": 0.00216
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.8",
           "id": "GO-2026-4602",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-11-23T20:03:16Z",
           "module": "stdlib",
@@ -3567,15 +3941,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-32282",
-            "percentile": 0.27476,
+            "percentile": 0.27354,
             "score": 0.00324
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.9",
           "id": "GO-2026-4864",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-04-07T22:53:49Z",
           "module": "stdlib",
@@ -3589,15 +3963,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39822",
-            "percentile": 0.13843,
+            "percentile": 0.13676,
             "score": 0.00224
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.12",
           "id": "GO-2026-4970",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-07-07T21:34:47Z",
           "module": "stdlib",
@@ -3611,15 +3985,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39825",
-            "percentile": 0.36042,
+            "percentile": 0.35989,
             "score": 0.00397
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4976",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -3633,15 +4007,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78667",
-            "percentile": 0.53129,
-            "score": 0.00663
+            "percentile": 0.43169,
+            "score": 0.0048
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.26.9",
           "id": "GO-2026-6609",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-10-08T22:31:09Z",
           "module": "stdlib",
@@ -3656,15 +4030,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-61801",
-            "percentile": 0.11044,
+            "percentile": 0.10856,
             "score": 0.00205
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.4.1",
           "id": "GO-2026-6686",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-10-19T21:08:21Z",
           "module": "github.com/moby/sys/user",
@@ -3679,15 +4053,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-128086",
-            "percentile": 0.41738,
+            "percentile": 0.4178,
             "score": 0.00462
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.47.0",
           "id": "GO-2026-6975",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-11-23T20:04:43Z",
           "module": "go.opentelemetry.io/otel",
@@ -3697,19 +4071,41 @@
         },
         {
           "aliases": [
+            "CVE-2026-97047"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v0.64.0",
+          "id": "GO-2026-7052",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "package",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "golang.org/x/net",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+          "version": "v0.42.0"
+        },
+        {
+          "aliases": [
             "CVE-2026-56852"
           ],
           "epss": {
             "cve": "CVE-2026-56852",
-            "percentile": 0.42668,
+            "percentile": 0.42746,
             "score": 0.00475
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.39.0",
           "id": "GO-2026-5970",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-08-10T22:42:36Z",
           "module": "golang.org/x/text",
@@ -3724,15 +4120,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-61728",
-            "percentile": 0.55932,
-            "score": 0.00738
+            "percentile": 0.47856,
+            "score": 0.00554
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.24.12",
           "id": "GO-2026-4342",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-01-28T19:08:28Z",
           "module": "stdlib",
@@ -3746,15 +4142,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42499",
-            "percentile": 0.58329,
+            "percentile": 0.58676,
             "score": 0.00812
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4977",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -3768,15 +4164,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39820",
-            "percentile": 0.57876,
+            "percentile": 0.58222,
             "score": 0.00798
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.10",
           "id": "GO-2026-4986",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-07T19:21:40Z",
           "module": "stdlib",
@@ -3790,15 +4186,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56859",
-            "percentile": 0.48506,
+            "percentile": 0.48674,
             "score": 0.00568
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.25.13",
           "id": "GO-2026-6088",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-13T21:43:54Z",
           "module": "stdlib",
@@ -3813,15 +4209,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33997",
-            "percentile": 0.40873,
+            "percentile": 0.40901,
             "score": 0.0045
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-4883",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-23T20:03:11Z",
           "module": "github.com/docker/docker",
@@ -3836,15 +4232,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-34040",
-            "percentile": 0.9562,
-            "score": 0.096
+            "percentile": 0.96147,
+            "score": 0.11031
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-4887",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-23T20:03:11Z",
           "module": "github.com/docker/docker",
@@ -3859,15 +4255,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42306",
-            "percentile": 0.03293,
-            "score": 0.00137
+            "percentile": 0.02883,
+            "score": 0.00132
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5617",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-07-27T20:14:16Z",
           "module": "github.com/docker/docker",
@@ -3882,15 +4278,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-41568",
-            "percentile": 0.03974,
-            "score": 0.00146
+            "percentile": 0.03493,
+            "score": 0.0014
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5668",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-11T23:21:33Z",
           "module": "github.com/docker/docker",
@@ -3905,15 +4301,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-41567",
-            "percentile": 0.26656,
+            "percentile": 0.26529,
             "score": 0.00318
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5746",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-07-23T17:09:44Z",
           "module": "github.com/docker/docker",
@@ -3926,12 +4322,12 @@
             "GHSA-259r-337f-4rfw"
           ],
           "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.18.7",
           "id": "GO-2026-5841",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-07-27T16:16:22Z",
           "module": "github.com/klauspost/compress",
@@ -3945,15 +4341,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-47913",
-            "percentile": 0.53311,
+            "percentile": 0.53593,
             "score": 0.00668
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.43.0",
           "id": "GO-2025-4116",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2025-12-16T16:23:22Z",
           "module": "golang.org/x/crypto",
@@ -3968,15 +4364,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-58181",
-            "percentile": 0.4998,
+            "percentile": 0.50185,
             "score": 0.00597
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.45.0",
           "id": "GO-2025-4134",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2025-11-20T16:52:31Z",
           "module": "golang.org/x/crypto",
@@ -3991,15 +4387,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-47914",
-            "percentile": 0.47278,
+            "percentile": 0.47441,
             "score": 0.00546
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.45.0",
           "id": "GO-2025-4135",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2025-11-20T16:52:31Z",
           "module": "golang.org/x/crypto",
@@ -4014,15 +4410,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39833",
-            "percentile": 0.42236,
+            "percentile": 0.42307,
             "score": 0.00469
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5005",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-11T21:06:47Z",
           "module": "golang.org/x/crypto",
@@ -4037,15 +4433,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39832",
-            "percentile": 0.53949,
+            "percentile": 0.54255,
             "score": 0.00683
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5006",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-11T21:06:47Z",
           "module": "golang.org/x/crypto",
@@ -4059,15 +4455,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-46597",
-            "percentile": 0.42502,
+            "percentile": 0.42578,
             "score": 0.00473
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5013",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4081,15 +4477,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39828",
-            "percentile": 0.32784,
+            "percentile": 0.3274,
             "score": 0.00369
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5014",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4103,15 +4499,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39835",
-            "percentile": 0.4468,
+            "percentile": 0.44782,
             "score": 0.00504
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5015",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4125,15 +4521,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39827",
-            "percentile": 0.21837,
+            "percentile": 0.21667,
             "score": 0.00279
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5016",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4147,15 +4543,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39830",
-            "percentile": 0.52916,
+            "percentile": 0.53194,
             "score": 0.00658
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5017",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4169,15 +4565,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39829",
-            "percentile": 0.42096,
+            "percentile": 0.42159,
             "score": 0.00467
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5018",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4191,15 +4587,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39831",
-            "percentile": 0.42938,
-            "score": 0.00478
+            "percentile": 0.41694,
+            "score": 0.00461
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5019",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4213,15 +4609,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-39834",
-            "percentile": 0.48929,
+            "percentile": 0.49116,
             "score": 0.00575
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5020",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4236,15 +4632,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42508",
-            "percentile": 0.93979,
-            "score": 0.06531
+            "percentile": 0.95128,
+            "score": 0.08139
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5021",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-14T16:22:54Z",
           "module": "golang.org/x/crypto",
@@ -4258,15 +4654,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-46598",
-            "percentile": 0.37548,
+            "percentile": 0.37536,
             "score": 0.00412
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.52.0",
           "id": "GO-2026-5033",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:08:34Z",
           "module": "golang.org/x/crypto",
@@ -4277,12 +4673,12 @@
         {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.58.1-0.20261009181718-2f1f834330b2",
           "id": "GO-2026-5932",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-02T22:01:43Z",
           "module": "golang.org/x/crypto",
@@ -4296,15 +4692,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56854",
-            "percentile": 0.40513,
+            "percentile": 0.4053,
             "score": 0.00446
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-6303",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-28T14:47:45Z",
           "module": "golang.org/x/crypto",
@@ -4318,15 +4714,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78662",
-            "percentile": 0.37818,
+            "percentile": 0.37808,
             "score": 0.00415
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.56.0",
           "id": "GO-2026-6354",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-09-02T19:12:04Z",
           "module": "golang.org/x/crypto",
@@ -4340,15 +4736,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56855",
-            "percentile": 0.43832,
+            "percentile": 0.43917,
             "score": 0.00491
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.56.0",
           "id": "GO-2026-6355",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-09-02T19:12:04Z",
           "module": "golang.org/x/crypto",
@@ -4362,15 +4758,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-47911",
-            "percentile": 0.48128,
+            "percentile": 0.48294,
             "score": 0.00561
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.45.0",
           "id": "GO-2026-4440",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-02-05T17:23:14Z",
           "module": "golang.org/x/net",
@@ -4384,15 +4780,15 @@
           ],
           "epss": {
             "cve": "CVE-2025-58190",
-            "percentile": 0.4926,
+            "percentile": 0.49455,
             "score": 0.00582
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.45.0",
           "id": "GO-2026-4441",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-02-05T17:23:17Z",
           "module": "golang.org/x/net",
@@ -4406,15 +4802,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42506",
-            "percentile": 0.2031,
+            "percentile": 0.20124,
             "score": 0.00269
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-5025",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:46:43Z",
           "module": "golang.org/x/net",
@@ -4428,15 +4824,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42502",
-            "percentile": 0.18172,
+            "percentile": 0.18004,
             "score": 0.00255
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-5027",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:46:43Z",
           "module": "golang.org/x/net",
@@ -4450,15 +4846,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-25680",
-            "percentile": 0.33329,
+            "percentile": 0.33271,
             "score": 0.00373
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-5028",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:46:43Z",
           "module": "golang.org/x/net",
@@ -4472,15 +4868,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-25681",
-            "percentile": 0.18855,
+            "percentile": 0.1868,
             "score": 0.0026
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-5029",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:46:43Z",
           "module": "golang.org/x/net",
@@ -4494,15 +4890,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-27136",
-            "percentile": 0.18173,
-            "score": 0.00255
+            "percentile": 0.1868,
+            "score": 0.0026
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.55.0",
           "id": "GO-2026-5030",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-05-22T02:46:43Z",
           "module": "golang.org/x/net",
@@ -4516,15 +4912,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-46600",
-            "percentile": 0.48063,
+            "percentile": 0.48228,
             "score": 0.0056
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.56.0",
           "id": "GO-2026-5942",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-14T15:30:22Z",
           "module": "golang.org/x/net",
@@ -4538,15 +4934,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-78661",
-            "percentile": 0.43115,
+            "percentile": 0.43196,
             "score": 0.00481
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.62.0",
           "id": "GO-2026-6860",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-10-27T21:16:18Z",
           "module": "golang.org/x/net",
@@ -4560,15 +4956,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97045",
-            "percentile": 0.2714,
-            "score": 0.00322
+            "percentile": 0.2546,
+            "score": 0.0031
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.62.0",
           "id": "GO-2026-6866",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-10-27T21:16:18Z",
           "module": "golang.org/x/net",
@@ -4582,15 +4978,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-56851",
-            "percentile": 0.41998,
+            "percentile": 0.42058,
             "score": 0.00466
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v0.41.0",
           "id": "GO-2026-6629",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-10-07T14:09:43Z",
           "module": "golang.org/x/text",
@@ -4605,15 +5001,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-84303",
-            "percentile": 0.25784,
+            "percentile": 0.25642,
             "score": 0.00311
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.83.1",
           "id": "GO-2026-6441",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-09-15T18:39:25Z",
           "module": "google.golang.org/grpc",
@@ -4669,18 +5065,18 @@
     ],
     "name": "tracee",
     "osv": {
-      "advisories": 113,
+      "advisories": 119,
       "available": true,
-      "confirmed": 83,
+      "confirmed": 87,
       "coverage": {
-        "confirmed": 83
+        "confirmed": 87
       },
       "osv_only": [],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-06T05:52:42+00:00",
+      "queried_at": "2026-12-13T05:53:02+00:00",
       "states": {}
     },
     "ref": "v0.24.1",
@@ -4702,19 +5098,19 @@
     },
     "released_at": "2025-11-19T00:31:18Z",
     "repository": "aquasecurity/tracee",
-    "sbom_sha256": "97c6523d927ba1a4b9f0d79990b9ed1a70ad12a6ca4089dfe13a6c1686603151",
+    "sbom_sha256": "3809f11c6688c5b88849c405cd88c916214545b48b14bc1479ed018c40a2478b",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "46230827192"
+        "run_id": "47614935534"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
       "drift": {},
       "findings": [
-        "0 version changes among 256 shared packages \u2014 no actual upgrades",
-        "Core system packages stable: golang (220), github (35) unchanged"
+        "No version changes among 256 shared packages",
+        "Unchanged package types: golang (220), github (35)"
       ],
       "occurrences": {
         "added": [],
@@ -4750,11 +5146,11 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "98a5e2f98dfa7786a276b212cca29bc69ea33434f5615d65304c41f1278926b3",
+      "previous_sbom_sha256": "97c6523d927ba1a4b9f0d79990b9ed1a70ad12a6ca4089dfe13a6c1686603151",
       "removed": 0,
-      "sbom_sha256": "97c6523d927ba1a4b9f0d79990b9ed1a70ad12a6ca4089dfe13a6c1686603151"
+      "sbom_sha256": "3809f11c6688c5b88849c405cd88c916214545b48b14bc1479ed018c40a2478b"
     },
-    "scanned_at": "2026-12-06T05:52:37+00:00",
+    "scanned_at": "2026-12-13T05:52:57+00:00",
     "scorecard": {
       "checks": [
         {
@@ -4774,13 +5170,18 @@
         },
         {
           "name": "Vulnerabilities",
-          "reason": "18 existing vulnerabilities detected",
+          "reason": "20 existing vulnerabilities detected",
           "score": 0
         },
         {
           "name": "Security-Policy",
           "reason": "security policy file detected",
           "score": 4
+        },
+        {
+          "name": "Maintained",
+          "reason": "5 commit(s) and 2 issue activity found in the last 90 days -- score normalized to 5",
+          "score": 5
         },
         {
           "name": "Branch-Protection",
@@ -4833,11 +5234,6 @@
           "score": 10
         },
         {
-          "name": "Maintained",
-          "reason": "13 commit(s) and 2 issue activity found in the last 90 days -- score normalized to 10",
-          "score": 10
-        },
-        {
           "name": "Packaging",
           "reason": "packaging workflow detected",
           "score": 10
@@ -4848,8 +5244,8 @@
           "score": 10
         }
       ],
-      "date": "2026-12-06",
-      "score": 7.0,
+      "date": "2026-12-13",
+      "score": 6.6,
       "source": "scorecard-cli",
       "version": "v5.7.0"
     },
@@ -4861,10 +5257,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42508",
-          "percentile": 0.93979,
-          "score": 0.06531
+          "percentile": 0.95128,
+          "score": 0.08139
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -4873,7 +5269,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -4882,7 +5278,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-25T10:42:40.361396296Z",
+        "osv_modified": "2026-12-10T09:42:37.845186997Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -4898,10 +5294,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39831",
-          "percentile": 0.42938,
-          "score": 0.00478
+          "percentile": 0.41694,
+          "score": 0.00461
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -4910,7 +5306,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -4919,7 +5315,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-25T10:42:40.932414350Z",
+        "osv_modified": "2026-12-10T09:42:38.190612613Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -4935,10 +5331,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39832",
-          "percentile": 0.53949,
+          "percentile": 0.54255,
           "score": 0.00683
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -4947,7 +5343,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -4972,10 +5368,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39833",
-          "percentile": 0.42236,
+          "percentile": 0.42307,
           "score": 0.00469
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -4984,7 +5380,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5009,10 +5405,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39834",
-          "percentile": 0.48929,
+          "percentile": 0.49116,
           "score": 0.00575
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -5021,7 +5417,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5030,7 +5426,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-25T10:42:40.307385407Z",
+        "osv_modified": "2026-12-10T09:42:37.915607867Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -5046,10 +5442,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39830",
-          "percentile": 0.52916,
+          "percentile": 0.53194,
           "score": 0.00658
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -5058,7 +5454,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5067,7 +5463,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-25T10:42:40.905998506Z",
+        "osv_modified": "2026-12-10T09:42:38.176947429Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -5083,10 +5479,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-46595",
-          "percentile": 0.47839,
-          "score": 0.00556
+          "percentile": 0.48654,
+          "score": 0.00567
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -5095,7 +5491,7 @@
         "in_binary": "vulnerable code not in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5121,10 +5517,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78663",
-          "percentile": 0.58782,
-          "score": 0.00827
+          "percentile": 0.50339,
+          "score": 0.00599
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -5133,7 +5529,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -5159,10 +5555,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78663",
-          "percentile": 0.58782,
-          "score": 0.00827
+          "percentile": 0.50339,
+          "score": 0.00599
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -5171,7 +5567,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5196,10 +5592,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-33186",
-          "percentile": 0.81286,
-          "score": 0.01982
+          "percentile": 0.60499,
+          "score": 0.00871
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.79.3"
@@ -5208,7 +5604,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -5235,10 +5631,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-46680",
-          "percentile": 0.13466,
+          "percentile": 0.13305,
           "score": 0.00221
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.7.32"
@@ -5247,7 +5643,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5272,10 +5668,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-53488",
-          "percentile": 0.07426,
+          "percentile": 0.07274,
           "score": 0.00176
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.7.33"
@@ -5284,7 +5680,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5309,17 +5705,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42306",
-          "percentile": 0.03293,
-          "score": 0.00137
+          "percentile": 0.02883,
+          "score": 0.00132
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-rg2x-37c3-w2rh",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5344,17 +5740,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-41567",
-          "percentile": 0.26656,
+          "percentile": 0.26529,
           "score": 0.00318
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-x86f-5xw2-fm2r",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5380,17 +5776,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-34040",
-          "percentile": 0.9562,
-          "score": 0.096
+          "percentile": 0.96147,
+          "score": 0.11031
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "unknown",
         "fixed_in": [],
         "id": "GO-2026-4887",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5415,10 +5811,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-63209",
-          "percentile": 0.51125,
+          "percentile": 0.51365,
           "score": 0.00619
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.18.7"
@@ -5427,7 +5823,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5447,25 +5843,24 @@
       },
       {
         "aliases": [
-          "CVE-2026-116591",
-          "GHSA-fpmh-frq8-7rj8"
+          "CVE-2026-116591"
         ],
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-116591",
-          "percentile": 0.46348,
+          "percentile": 0.46484,
           "score": 0.0053
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.20.2"
         ],
-        "id": "GO-2026-6865",
+        "id": "GHSA-fpmh-frq8-7rj8",
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5474,13 +5869,13 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-05T23:15:14.472777299Z",
-        "osv_published": "2026-11-05T22:54:32Z",
+        "osv_modified": "2026-12-10T21:15:30.976853836Z",
+        "osv_published": "2026-10-27T15:38:14Z",
         "package": "github.com/klauspost/compress",
         "purl": "pkg:golang/github.com/klauspost/compress@v1.18.0",
         "severity": "High",
-        "summary": "Panic on two-block frames in github.com/klauspost/compress",
-        "url": "https://github.com/klauspost/compress/security/advisories/GHSA-fpmh-frq8-7rj8",
+        "summary": "compress zstd: Panic on two-block frames",
+        "url": "https://github.com/advisories/GHSA-fpmh-frq8-7rj8",
         "version": "v1.18.0"
       },
       {
@@ -5490,10 +5885,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-46597",
-          "percentile": 0.42502,
+          "percentile": 0.42578,
           "score": 0.00473
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -5502,7 +5897,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5511,7 +5906,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-04T10:27:31.208775957Z",
+        "osv_modified": "2026-12-10T09:42:38.011043622Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -5527,10 +5922,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39829",
-          "percentile": 0.42096,
+          "percentile": 0.42159,
           "score": 0.00467
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -5539,7 +5934,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5548,7 +5943,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-25T10:42:40.832436546Z",
+        "osv_modified": "2026-12-10T09:42:38.227526250Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -5564,10 +5959,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-47913",
-          "percentile": 0.53311,
+          "percentile": 0.53593,
           "score": 0.00668
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.43.0"
@@ -5576,7 +5971,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5601,10 +5996,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56854",
-          "percentile": 0.40513,
+          "percentile": 0.4053,
           "score": 0.00446
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -5613,7 +6008,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5622,7 +6017,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-08-29T10:10:52.440319762Z",
+        "osv_modified": "2026-12-08T03:42:33.023885977Z",
         "osv_published": "2026-08-28T14:47:45Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -5638,10 +6033,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78662",
-          "percentile": 0.37818,
+          "percentile": 0.37808,
           "score": 0.00415
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.56.0"
@@ -5650,7 +6045,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5675,10 +6070,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56855",
-          "percentile": 0.43832,
+          "percentile": 0.43917,
           "score": 0.00491
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.56.0"
@@ -5687,7 +6082,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5713,10 +6108,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-33814",
-          "percentile": 0.83353,
-          "score": 0.02227
+          "percentile": 0.60573,
+          "score": 0.00873
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.53.0"
@@ -5725,7 +6120,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -5735,7 +6130,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.088176688Z",
+        "osv_modified": "2026-12-10T15:27:40.461991374Z",
         "osv_published": "2026-05-07T19:21:40Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -5751,10 +6146,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-33814",
-          "percentile": 0.83353,
-          "score": 0.02227
+          "percentile": 0.60573,
+          "score": 0.00873
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.53.0"
@@ -5763,7 +6158,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5772,7 +6167,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.088176688Z",
+        "osv_modified": "2026-12-10T15:27:40.461991374Z",
         "osv_published": "2026-05-07T19:21:40Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -5789,10 +6184,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39821",
-          "percentile": 0.80096,
-          "score": 0.0187
+          "percentile": 0.58395,
+          "score": 0.00802
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.57.0"
@@ -5801,7 +6196,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -5811,7 +6206,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.236504030Z",
+        "osv_modified": "2026-12-10T21:38:58.623851882Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -5827,10 +6222,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39821",
-          "percentile": 0.80096,
-          "score": 0.0187
+          "percentile": 0.58395,
+          "score": 0.00802
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.57.0"
@@ -5839,7 +6234,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5848,7 +6243,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.236504030Z",
+        "osv_modified": "2026-12-10T21:38:58.623851882Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -5865,10 +6260,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-46600",
-          "percentile": 0.48063,
+          "percentile": 0.48228,
           "score": 0.0056
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.56.0"
@@ -5877,7 +6272,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -5903,10 +6298,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-46600",
-          "percentile": 0.48063,
+          "percentile": 0.48228,
           "score": 0.0056
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.56.0"
@@ -5915,7 +6310,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -5941,10 +6336,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78659",
-          "percentile": 0.59521,
-          "score": 0.00851
+          "percentile": 0.5123,
+          "score": 0.00616
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -5953,7 +6348,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -5979,10 +6374,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78659",
-          "percentile": 0.59521,
-          "score": 0.00851
+          "percentile": 0.5123,
+          "score": 0.00616
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -5991,7 +6386,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6017,10 +6412,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78660",
-          "percentile": 0.45854,
-          "score": 0.00523
+          "percentile": 0.3729,
+          "score": 0.0041
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -6029,7 +6424,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6039,7 +6434,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.293635566Z",
+        "osv_modified": "2026-12-09T03:42:34.931314238Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -6055,10 +6450,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78660",
-          "percentile": 0.45854,
-          "score": 0.00523
+          "percentile": 0.3729,
+          "score": 0.0041
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -6067,7 +6462,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6076,7 +6471,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.293635566Z",
+        "osv_modified": "2026-12-09T03:42:34.931314238Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -6093,10 +6488,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78669",
-          "percentile": 0.58478,
-          "score": 0.00817
+          "percentile": 0.49931,
+          "score": 0.00592
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -6105,7 +6500,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6115,7 +6510,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-04T10:27:31.497050892Z",
+        "osv_modified": "2026-12-10T09:42:37.876096923Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -6131,10 +6526,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78669",
-          "percentile": 0.58478,
-          "score": 0.00817
+          "percentile": 0.49931,
+          "score": 0.00592
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -6143,7 +6538,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6152,7 +6547,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-04T10:27:31.497050892Z",
+        "osv_modified": "2026-12-10T09:42:37.876096923Z",
         "osv_published": "2026-10-08T22:31:09Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -6169,10 +6564,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97032",
-          "percentile": 0.52644,
-          "score": 0.00651
+          "percentile": 0.42508,
+          "score": 0.00472
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -6181,7 +6576,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6207,10 +6602,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97032",
-          "percentile": 0.52644,
-          "score": 0.00651
+          "percentile": 0.42508,
+          "score": 0.00472
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.60.0"
@@ -6219,7 +6614,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6245,10 +6640,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78661",
-          "percentile": 0.43115,
+          "percentile": 0.43196,
           "score": 0.00481
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -6257,7 +6652,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6267,7 +6662,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-10-27T21:30:04.890809062Z",
+        "osv_modified": "2026-12-08T03:42:32.982878199Z",
         "osv_published": "2026-10-27T21:16:18Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -6283,10 +6678,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-78661",
-          "percentile": 0.43115,
+          "percentile": 0.43196,
           "score": 0.00481
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -6295,7 +6690,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6304,7 +6699,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-10-27T21:30:04.890809062Z",
+        "osv_modified": "2026-12-08T03:42:32.982878199Z",
         "osv_published": "2026-10-27T21:16:18Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -6321,10 +6716,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56852",
-          "percentile": 0.42668,
+          "percentile": 0.42746,
           "score": 0.00475
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.39.0"
@@ -6333,7 +6728,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6359,10 +6754,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56852",
-          "percentile": 0.42668,
+          "percentile": 0.42746,
           "score": 0.00475
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.39.0"
@@ -6371,7 +6766,7 @@
         "in_binary": "package in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6397,10 +6792,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56851",
-          "percentile": 0.41998,
+          "percentile": 0.42058,
           "score": 0.00466
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.41.0"
@@ -6409,7 +6804,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6435,10 +6830,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-56851",
-          "percentile": 0.41998,
+          "percentile": 0.42058,
           "score": 0.00466
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.41.0"
@@ -6447,7 +6842,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6472,10 +6867,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-84445",
-          "percentile": 0.52154,
+          "percentile": 0.52407,
           "score": 0.00641
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.82.2"
@@ -6484,7 +6879,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6508,7 +6903,7 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.82.1"
@@ -6517,7 +6912,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6544,10 +6939,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-84304",
-          "percentile": 0.50629,
+          "percentile": 0.50858,
           "score": 0.00609
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.83.1"
@@ -6556,7 +6951,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -6583,10 +6978,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-53495",
-          "percentile": 0.05507,
+          "percentile": 0.05387,
           "score": 0.00162
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.7.35"
@@ -6595,7 +6990,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6620,10 +7015,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-47262",
-          "percentile": 0.19588,
+          "percentile": 0.19401,
           "score": 0.00265
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.7.33"
@@ -6632,7 +7027,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6657,10 +7052,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-53493",
-          "percentile": 0.31361,
+          "percentile": 0.31278,
           "score": 0.00356
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.7.36"
@@ -6669,7 +7064,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6694,10 +7089,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-95838",
-          "percentile": 0.1373,
+          "percentile": 0.13558,
           "score": 0.00223
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.7.35"
@@ -6706,7 +7101,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6734,14 +7129,14 @@
           "percentile": 0.00039,
           "score": 0.00068
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-6m9p-4h64-m6vh",
-        "in_binary": "vulnerable code not in binary",
+        "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6750,7 +7145,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T01:30:03.251997912Z",
+        "osv_modified": "2026-12-10T22:10:38.130362232Z",
         "osv_published": "2026-12-03T01:24:21Z",
         "package": "github.com/docker/docker",
         "purl": "pkg:golang/github.com/docker/docker@v28.1.1%2Bincompatible",
@@ -6766,17 +7161,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-33997",
-          "percentile": 0.40873,
+          "percentile": 0.40901,
           "score": 0.0045
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-pxq6-2prw-chj9",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6801,17 +7196,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-41568",
-          "percentile": 0.03974,
-          "score": 0.00146
+          "percentile": 0.03493,
+          "score": 0.0014
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-vp62-88p7-qqf5",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6833,7 +7228,7 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.5.3"
@@ -6842,7 +7237,7 @@
         "in_binary": "vulnerable code not in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6851,7 +7246,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-09-10T03:50:54.128553228Z",
+        "osv_modified": "2026-12-10T22:26:15.265087805Z",
         "osv_published": "2026-08-24T21:00:54Z",
         "package": "github.com/gorilla/websocket",
         "purl": "pkg:golang/github.com/gorilla/websocket@v1.5.1",
@@ -6867,10 +7262,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-61801",
-          "percentile": 0.11044,
+          "percentile": 0.10856,
           "score": 0.00205
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.4.1"
@@ -6879,7 +7274,7 @@
         "in_binary": "package in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6905,10 +7300,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-128086",
-          "percentile": 0.41738,
+          "percentile": 0.4178,
           "score": 0.00462
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.47.0"
@@ -6917,7 +7312,7 @@
         "in_binary": "package in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6942,10 +7337,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39828",
-          "percentile": 0.32784,
+          "percentile": 0.3274,
           "score": 0.00369
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -6954,7 +7349,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6963,7 +7358,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-23T21:12:29.218623708Z",
+        "osv_modified": "2026-12-10T09:42:38.068053663Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -6979,10 +7374,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39835",
-          "percentile": 0.4468,
+          "percentile": 0.44782,
           "score": 0.00504
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -6991,7 +7386,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7000,7 +7395,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-25T10:42:40.736965019Z",
+        "osv_modified": "2026-12-10T09:42:38.206682393Z",
         "osv_published": "2026-05-22T02:08:34Z",
         "package": "golang.org/x/crypto",
         "purl": "pkg:golang/golang.org/x/crypto@v0.40.0",
@@ -7016,10 +7411,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-46598",
-          "percentile": 0.37548,
+          "percentile": 0.37536,
           "score": 0.00412
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -7028,7 +7423,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7053,10 +7448,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-47914",
-          "percentile": 0.47278,
+          "percentile": 0.47441,
           "score": 0.00546
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.45.0"
@@ -7065,7 +7460,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7090,10 +7485,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-58181",
-          "percentile": 0.4998,
+          "percentile": 0.50185,
           "score": 0.00597
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.45.0"
@@ -7102,7 +7497,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7127,10 +7522,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39827",
-          "percentile": 0.21837,
+          "percentile": 0.21667,
           "score": 0.00279
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.52.0"
@@ -7139,7 +7534,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7165,10 +7560,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-25680",
-          "percentile": 0.33329,
+          "percentile": 0.33271,
           "score": 0.00373
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7177,7 +7572,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7203,10 +7598,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-25680",
-          "percentile": 0.33329,
+          "percentile": 0.33271,
           "score": 0.00373
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7215,7 +7610,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7241,10 +7636,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-47911",
-          "percentile": 0.48128,
+          "percentile": 0.48294,
           "score": 0.00561
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.45.0"
@@ -7253,7 +7648,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7279,10 +7674,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-47911",
-          "percentile": 0.48128,
+          "percentile": 0.48294,
           "score": 0.00561
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.45.0"
@@ -7291,7 +7686,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7317,10 +7712,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-58190",
-          "percentile": 0.4926,
+          "percentile": 0.49455,
           "score": 0.00582
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.45.0"
@@ -7329,7 +7724,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7355,10 +7750,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2025-58190",
-          "percentile": 0.4926,
+          "percentile": 0.49455,
           "score": 0.00582
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.45.0"
@@ -7367,7 +7762,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7393,10 +7788,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42506",
-          "percentile": 0.2031,
+          "percentile": 0.20124,
           "score": 0.00269
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7405,7 +7800,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7431,10 +7826,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42506",
-          "percentile": 0.2031,
+          "percentile": 0.20124,
           "score": 0.00269
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7443,7 +7838,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7469,10 +7864,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42502",
-          "percentile": 0.18172,
+          "percentile": 0.18004,
           "score": 0.00255
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7481,7 +7876,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7491,7 +7886,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-23T21:12:29.472586555Z",
+        "osv_modified": "2026-12-10T09:42:38.255809340Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -7507,10 +7902,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42502",
-          "percentile": 0.18172,
+          "percentile": 0.18004,
           "score": 0.00255
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7519,7 +7914,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7528,7 +7923,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-23T21:12:29.472586555Z",
+        "osv_modified": "2026-12-10T09:42:38.255809340Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -7545,10 +7940,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-25681",
-          "percentile": 0.18855,
+          "percentile": 0.1868,
           "score": 0.0026
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7557,7 +7952,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7567,7 +7962,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.023519728Z",
+        "osv_modified": "2026-12-09T03:42:34.699850300Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -7583,10 +7978,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-25681",
-          "percentile": 0.18855,
+          "percentile": 0.1868,
           "score": 0.0026
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7595,7 +7990,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7604,7 +7999,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T10:27:22.023519728Z",
+        "osv_modified": "2026-12-09T03:42:34.699850300Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -7621,10 +8016,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-27136",
-          "percentile": 0.18173,
-          "score": 0.00255
+          "percentile": 0.1868,
+          "score": 0.0026
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7633,7 +8028,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7643,7 +8038,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-23T21:12:28.405165939Z",
+        "osv_modified": "2026-12-09T03:42:35.177734051Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.38.0",
@@ -7659,10 +8054,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-27136",
-          "percentile": 0.18173,
-          "score": 0.00255
+          "percentile": 0.1868,
+          "score": 0.0026
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.55.0"
@@ -7671,7 +8066,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7680,7 +8075,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-11-23T21:12:28.405165939Z",
+        "osv_modified": "2026-12-09T03:42:35.177734051Z",
         "osv_published": "2026-05-22T02:46:43Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.42.0",
@@ -7697,10 +8092,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97045",
-          "percentile": 0.2714,
-          "score": 0.00322
+          "percentile": 0.2546,
+          "score": 0.0031
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -7709,7 +8104,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7735,10 +8130,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97045",
-          "percentile": 0.2714,
-          "score": 0.00322
+          "percentile": 0.2546,
+          "score": 0.0031
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.62.0"
@@ -7747,7 +8142,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7772,10 +8167,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-84303",
-          "percentile": 0.25784,
+          "percentile": 0.25642,
           "score": 0.00311
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.83.1"
@@ -7784,7 +8179,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7812,10 +8207,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39824",
-          "percentile": 0.04147,
+          "percentile": 0.04076,
           "score": 0.00148
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.44.0"
@@ -7824,7 +8219,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "api/go.mod",
         "locations": [
           "api/go.mod",
@@ -7851,10 +8246,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39824",
-          "percentile": 0.04147,
+          "percentile": 0.04076,
           "score": 0.00148
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.44.0"
@@ -7863,7 +8258,7 @@
         "in_binary": "different version in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "common/go.mod",
         "locations": [
           "common/go.mod"
@@ -7888,10 +8283,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-39824",
-          "percentile": 0.04147,
+          "percentile": 0.04076,
           "score": 0.00148
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.44.0"
@@ -7900,7 +8295,7 @@
         "in_binary": "vulnerable code not in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7922,7 +8317,7 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.58.1-0.20261009181718-2f1f834330b2"
@@ -7931,7 +8326,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -7948,6 +8343,158 @@
         "summary": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used. If you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained f",
         "url": "https://go.dev/issue/44226",
         "version": "v0.40.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-97044"
+        ],
+        "binary_version": "v0.42.0",
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-97044",
+          "percentile": 0.36092,
+          "score": 0.00398
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.64.0"
+        ],
+        "id": "GO-2026-7051",
+        "in_binary": "different version in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "api/go.mod",
+        "locations": [
+          "api/go.mod",
+          "cmd/traceectl/go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-10T22:00:15.016958313Z",
+        "osv_published": "2026-12-08T23:02:11Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.38.0",
+        "severity": "Unknown",
+        "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+        "url": "https://go.dev/cl/851666",
+        "version": "v0.38.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-97044"
+        ],
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-97044",
+          "percentile": 0.36092,
+          "score": 0.00398
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.64.0"
+        ],
+        "id": "GO-2026-7051",
+        "in_binary": "vulnerable code in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "go.mod",
+        "locations": [
+          "go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-10T22:00:15.016958313Z",
+        "osv_published": "2026-12-08T23:02:11Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.42.0",
+        "severity": "Unknown",
+        "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+        "url": "https://go.dev/cl/851666",
+        "version": "v0.42.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-97047"
+        ],
+        "binary_version": "v0.42.0",
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-97047",
+          "percentile": 0.36092,
+          "score": 0.00398
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.64.0"
+        ],
+        "id": "GO-2026-7052",
+        "in_binary": "different version in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "api/go.mod",
+        "locations": [
+          "api/go.mod",
+          "cmd/traceectl/go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-10T22:00:10.303806871Z",
+        "osv_published": "2026-12-08T23:02:11Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.38.0",
+        "severity": "Unknown",
+        "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+        "url": "https://go.dev/cl/862201",
+        "version": "v0.38.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-97047"
+        ],
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-97047",
+          "percentile": 0.36092,
+          "score": 0.00398
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.64.0"
+        ],
+        "id": "GO-2026-7052",
+        "in_binary": "package in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "go.mod",
+        "locations": [
+          "go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-10T22:00:10.303806871Z",
+        "osv_published": "2026-12-08T23:02:11Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.42.0",
+        "severity": "Unknown",
+        "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+        "url": "https://go.dev/cl/862201",
+        "version": "v0.42.0"
       }
     ],
     "workflow_audit": {
@@ -8356,5 +8903,5 @@
       ]
     }
   },
-  "updated": "2026-12-06"
+  "updated": "2026-12-13"
 }

@@ -381,6 +381,71 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "7625e203c17c88c91fa1b1b8e2937907f22a1523",
+      "date": "2026-12-13",
+      "dependencies": 41,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "0.45.2",
+      "release_changed": false,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": null,
+        "signature": null
+      },
+      "release_integrity": "none",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 7.5,
+      "scorecard_date": "2026-12-09",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 106,
+        "Low": 34,
+        "Medium": 13,
+        "files": 21
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -394,8 +459,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "46230827192",
-        "sbom_sha256": "094de87cfe1414931f88a1179f9e1ad8268d672d213a10c4cb36100224454a28"
+        "run_id": "47614935534",
+        "sbom_sha256": "8aa4ef933961a93e6f0177945eb54299cc8cd1e54d2583ac8fbea1bf7b3127b3"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -451,15 +516,18 @@
         },
         "cisa": {
           "failed_checks": [
-            "Software Producer",
+            "Component Producer",
             "Dependency Relationship",
-            "License Information",
-            "Component Hash",
-            "SBOM Author"
+            "Component License",
+            "Component Hash Value",
+            "Component Hash Algorithm",
+            "SBOM Author",
+            "SBOM Author Signature",
+            "SBOM Generation Context"
           ],
-          "passed": 5,
-          "score": 50,
-          "total": 10
+          "passed": 9,
+          "score": 52,
+          "total": 17
         },
         "ntia": {
           "failed_checks": [
@@ -841,7 +909,7 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-06T05:53:10+00:00",
+      "queried_at": "2026-12-13T05:53:27+00:00",
       "states": {}
     },
     "ref": "0.45.2",
@@ -863,20 +931,20 @@
     },
     "released_at": "2026-10-29T16:48:27Z",
     "repository": "falcosecurity/falco",
-    "sbom_sha256": "8aa4ef933961a93e6f0177945eb54299cc8cd1e54d2583ac8fbea1bf7b3127b3",
+    "sbom_sha256": "003d5ff04c29c9bb7c0d143e185f70a5eb0d604c055696260977ea817f1d5082",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "46230827192"
+        "run_id": "47614935534"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
       "drift": {},
       "findings": [
-        "0 version changes among 77 shared packages \u2014 no actual upgrades",
+        "No version changes among 77 shared packages",
         "Integrity drift checked only 0 of 77 same-version packages; the rest carry no comparable digest",
-        "Core system packages stable: github (57), library (20) unchanged"
+        "Unchanged package types: github (57), library (20)"
       ],
       "occurrences": {
         "added": [],
@@ -910,11 +978,11 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "094de87cfe1414931f88a1179f9e1ad8268d672d213a10c4cb36100224454a28",
+      "previous_sbom_sha256": "8aa4ef933961a93e6f0177945eb54299cc8cd1e54d2583ac8fbea1bf7b3127b3",
       "removed": 0,
-      "sbom_sha256": "8aa4ef933961a93e6f0177945eb54299cc8cd1e54d2583ac8fbea1bf7b3127b3"
+      "sbom_sha256": "003d5ff04c29c9bb7c0d143e185f70a5eb0d604c055696260977ea817f1d5082"
     },
-    "scanned_at": "2026-12-06T05:53:06+00:00",
+    "scanned_at": "2026-12-13T05:53:24+00:00",
     "scorecard": {
       "checks": [
         {
@@ -954,7 +1022,7 @@
         },
         {
           "name": "CI-Tests",
-          "reason": "19 out of 19 merged PRs checked by a CI test -- score normalized to 10",
+          "reason": "20 out of 20 merged PRs checked by a CI test -- score normalized to 10",
           "score": 10
         },
         {
@@ -984,7 +1052,7 @@
         },
         {
           "name": "Maintained",
-          "reason": "30 commit(s) and 9 issue activity found in the last 90 days -- score normalized to 10",
+          "reason": "30 commit(s) and 6 issue activity found in the last 90 days -- score normalized to 10",
           "score": 10
         },
         {
@@ -1008,7 +1076,7 @@
           "score": -1
         }
       ],
-      "date": "2026-12-03",
+      "date": "2026-12-09",
       "score": 7.5,
       "source": "openssf-api",
       "version": "v5.5.0"
@@ -2560,5 +2628,5 @@
       ]
     }
   },
-  "updated": "2026-12-06"
+  "updated": "2026-12-13"
 }

@@ -366,6 +366,66 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "c82fe5d21aaa61c7f1a213db20a46f10bb3f411a",
+      "date": "2026-12-13",
+      "dependencies": 22,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 8,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 7,
+      "osv_only": 0,
+      "ref": "v3.1.0",
+      "release_changed": false,
+      "release_evidence": null,
+      "release_integrity": "no-linux-binary",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 6.5,
+      "scorecard_date": "2026-11-09",
+      "scorecard_note": null,
+      "scorecard_source": "carried-forward",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 1,
+        "High": 5,
+        "Low": 0,
+        "Medium": 2,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 2,
+      "workflow": {
+        "High": 4,
+        "Low": 2,
+        "Medium": 0,
+        "files": 3
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -379,8 +439,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "46230827192",
-        "sbom_sha256": "c807598d7944638874915021725a1817c2e30c0011069149f50864b1bb68a7e2"
+        "run_id": "47614935534",
+        "sbom_sha256": "13f338b2c0cf57cda65e20aa88d40ddfdda1e877bcbf2672d252f504c0203aba"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -439,15 +499,18 @@
         },
         "cisa": {
           "failed_checks": [
-            "Software Producer",
+            "Component Producer",
             "Dependency Relationship",
-            "License Information",
-            "Component Hash",
-            "SBOM Author"
+            "Component License",
+            "Component Hash Value",
+            "Component Hash Algorithm",
+            "SBOM Author",
+            "SBOM Author Signature",
+            "SBOM Generation Context"
           ],
-          "passed": 5,
-          "score": 50,
-          "total": 10
+          "passed": 9,
+          "score": 52,
+          "total": 17
         },
         "ntia": {
           "failed_checks": [
@@ -670,7 +733,7 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-06T05:54:20+00:00",
+      "queried_at": "2026-12-13T05:54:41+00:00",
       "states": {
         "confirmed": 1
       }
@@ -688,20 +751,20 @@
     },
     "released_at": "2026-05-04T16:20:30Z",
     "repository": "in-toto/in-toto",
-    "sbom_sha256": "13f338b2c0cf57cda65e20aa88d40ddfdda1e877bcbf2672d252f504c0203aba",
+    "sbom_sha256": "8ec35f457226fb6931d615a7e1442f3a2daf30df03f9578f8425f0d45e17ece4",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "46230827192"
+        "run_id": "47614935534"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
       "drift": {},
       "findings": [
-        "0 version changes among 23 shared packages \u2014 no actual upgrades",
+        "No version changes among 23 shared packages",
         "Integrity drift checked only 0 of 23 same-version packages; the rest carry no comparable digest",
-        "Core system packages stable: pypi (13) unchanged"
+        "Unchanged package types: pypi (13)"
       ],
       "occurrences": {
         "added": [],
@@ -735,12 +798,13 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "c807598d7944638874915021725a1817c2e30c0011069149f50864b1bb68a7e2",
+      "previous_sbom_sha256": "13f338b2c0cf57cda65e20aa88d40ddfdda1e877bcbf2672d252f504c0203aba",
       "removed": 0,
-      "sbom_sha256": "13f338b2c0cf57cda65e20aa88d40ddfdda1e877bcbf2672d252f504c0203aba"
+      "sbom_sha256": "8ec35f457226fb6931d615a7e1442f3a2daf30df03f9578f8425f0d45e17ece4"
     },
-    "scanned_at": "2026-12-06T05:54:14+00:00",
+    "scanned_at": "2026-12-13T05:54:35+00:00",
     "scorecard": {
+      "carried_forward": true,
       "checks": [
         {
           "name": "Fuzzing",
@@ -818,12 +882,13 @@
       "source": "openssf-api",
       "version": "v5.6.0"
     },
+    "scorecard_note": "the OpenSSF public dataset entry is 34 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
     "vulnerabilities": [
       {
         "aliases": [],
         "ecosystem": "github",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.14.3"
@@ -831,7 +896,7 @@
         "id": "GHSA-5xjx-3w67-w9x9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": ".github/workflows/cd.yml",
         "locations": [
           ".github/workflows/cd.yml"
@@ -861,10 +926,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69247",
-          "percentile": 0.12288,
+          "percentile": 0.12127,
           "score": 0.00213
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "50.0.0"
@@ -872,7 +937,7 @@
         "id": "CVE-2026-69247",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -895,10 +960,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69249",
-          "percentile": 0.19079,
+          "percentile": 0.18897,
           "score": 0.00262
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "49.0.0"
@@ -906,7 +971,7 @@
         "id": "CVE-2026-69249",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -928,7 +993,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "48.0.1"
@@ -936,7 +1001,7 @@
         "id": "GHSA-537c-gmf6-5ccf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -961,10 +1026,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69247",
-          "percentile": 0.12288,
+          "percentile": 0.12127,
           "score": 0.00213
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "50.0.0"
@@ -972,7 +1037,7 @@
         "id": "GHSA-g6cj-pr64-35w5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -997,10 +1062,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69249",
-          "percentile": 0.19079,
+          "percentile": 0.18897,
           "score": 0.00262
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "49.0.0"
@@ -1008,7 +1073,7 @@
         "id": "GHSA-jwv3-5hgf-82ww",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -1031,10 +1096,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69248",
-          "percentile": 0.16595,
+          "percentile": 0.16427,
           "score": 0.00244
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "49.0.0"
@@ -1042,7 +1107,7 @@
         "id": "CVE-2026-69248",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -1067,10 +1132,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69248",
-          "percentile": 0.16595,
+          "percentile": 0.16427,
           "score": 0.00244
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "49.0.0"
@@ -1078,7 +1143,7 @@
         "id": "GHSA-m2h6-j472-rp4c",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "requirements-pinned.txt",
         "locations": [
           "requirements-pinned.txt"
@@ -1163,5 +1228,5 @@
       ]
     }
   },
-  "updated": "2026-12-06"
+  "updated": "2026-12-13"
 }

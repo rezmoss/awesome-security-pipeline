@@ -381,21 +381,108 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 2,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "fc3705c52827e976b6b49f596aa8aa9919f30149",
+      "date": "2026-12-13",
+      "dependencies": 280,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 2,
+      "fixable": 51,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 3,
+      "new_severe": 3,
+      "new_vulnerabilities": 3,
+      "osv_confirmed": 51,
+      "osv_only": 0,
+      "ref": "1.5.31",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": true,
+        "signature": null
+      },
+      "release_integrity": "immutable",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 5.2,
+      "scorecard_date": "2026-12-13",
+      "scorecard_note": null,
+      "scorecard_source": "scorecard-cli",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 31,
+        "Low": 7,
+        "Medium": 13,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 6,
+      "workflow": {
+        "High": 25,
+        "Low": 2,
+        "Medium": 7,
+        "files": 4
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
     "archived": false,
     "category": "Software Composition Analysis (SCA)",
     "changes": {
-      "added": [],
-      "added_detail": [],
+      "added": [
+        "actions/checkout@v4",
+        "actions/upload-artifact@v4"
+      ],
+      "added_detail": [
+        {
+          "ecosystem": "github",
+          "location": ".github/workflows/build-and-release.yml",
+          "locations": [
+            ".github/workflows/build-and-release.yml"
+          ],
+          "name": "actions/checkout",
+          "version": "v4"
+        },
+        {
+          "ecosystem": "github",
+          "location": ".github/workflows/build-and-release.yml",
+          "locations": [
+            ".github/workflows/build-and-release.yml"
+          ],
+          "name": "actions/upload-artifact",
+          "version": "v4"
+        }
+      ],
       "advisory_state": "ok",
       "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "46230827192",
-        "sbom_sha256": "a1a0d6686cf76f703f18fcc2070619f96543b8ea4c2e67aa7dda080143014ea5"
+        "run_id": "47614935534",
+        "sbom_sha256": "d55e05cc21cb82a0d2a220cc5de30c3e2420bb2481612c46b7614e702470dca4"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -404,12 +491,15 @@
         "by_kind": {},
         "comparable": 0,
         "disjoint_kinds": 0,
-        "packages_total": 287,
+        "packages_total": 289,
         "same_version_pairs": 287
       },
-      "distinct_version_changes": null,
+      "distinct_version_changes": 0,
       "downgraded": [],
-      "file_changes": [],
+      "file_changes": [
+        ".github/workflows/build-and-release.yml",
+        ".github/workflows/bump-endpoint.yml"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
       "kev_method": "snapshot difference",
@@ -419,1020 +509,138 @@
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 24,
-      "new_severe": 20,
+      "new_advisories": 3,
+      "new_severe": 3,
       "new_vulnerabilities": [
         {
           "aliases": [
-            "CVE-2026-140252"
+            "CVE-2026-59972"
           ],
           "ecosystem": "npm",
           "epss": {
-            "cve": "CVE-2026-140252",
-            "percentile": 0.53325,
-            "score": 0.00668
+            "cve": "CVE-2026-59972",
+            "percentile": 0.69423,
+            "score": 0.01189
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fix_state": "fixed",
           "fixed_in": [
-            "8.0.0"
+            "0.12.5"
           ],
-          "id": "GHSA-25mm-r35j-6hgm",
+          "id": "GHSA-2756-j7rr-9464",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "location": "npm-shrinkwrap.json",
           "locations": [
             "npm-shrinkwrap.json"
           ],
           "new": {
             "advisory": "published since last scan",
-            "modified": "2026-12-01T19:45:12.860725013Z",
-            "published": "2026-12-01T19:27:34Z",
+            "modified": "2026-12-11T23:45:03.368226712Z",
+            "published": "2026-12-07T22:12:24Z",
             "reason": "unchanged version"
           },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-12-01T19:45:12.860725013Z",
-          "osv_published": "2026-12-01T19:27:34Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
+          "osv_modified": "2026-12-11T23:45:03.368226712Z",
+          "osv_published": "2026-12-07T22:12:24Z",
+          "package": "unzipper",
+          "purl": "pkg:npm/unzipper@0.12.3",
           "severity": "High",
-          "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
-          "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
-          "version": "7.5.22"
+          "summary": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+          "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+          "version": "0.12.3"
         },
         {
           "aliases": [
-            "CVE-2026-140250"
+            "CVE-2026-140118"
           ],
           "ecosystem": "npm",
           "epss": {
-            "cve": "CVE-2026-140250",
-            "percentile": 0.62242,
-            "score": 0.00942
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-3wwj-8j6r-q339",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.627948823Z",
-            "published": "2026-12-02T00:54:08Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.627948823Z",
-          "osv_published": "2026-12-02T00:54:08Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-          "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140249"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140249",
-            "percentile": 0.62242,
-            "score": 0.00942
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-4pf9-5fpx-xmr6",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:49.665652623Z",
-            "published": "2026-12-02T00:57:44Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:49.665652623Z",
-          "osv_published": "2026-12-02T00:57:44Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
-          "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140248"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140248",
-            "percentile": 0.61478,
-            "score": 0.00917
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-6wwr-g865-f46r",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:49.561022478Z",
-            "published": "2026-12-02T00:58:18Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:49.561022478Z",
-          "osv_published": "2026-12-02T00:58:18Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Nested symlink target can escape node-tar extraction root",
-          "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140241"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140241",
-            "percentile": 0.59103,
-            "score": 0.00838
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-72fp-85cc-g945",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:49.560272768Z",
-            "published": "2026-12-02T01:15:55Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:49.560272768Z",
-          "osv_published": "2026-12-02T01:15:55Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-          "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140240"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140240",
-            "percentile": 0.59967,
-            "score": 0.00866
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.2"
-          ],
-          "id": "GHSA-7c32-79xj-j3jp",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.015916451Z",
-            "published": "2026-12-02T01:23:10Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.015916451Z",
-          "osv_published": "2026-12-02T01:23:10Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
-          "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140229"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140229",
-            "percentile": 0.57943,
-            "score": 0.008
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-9239-v992-p74f",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-05T18:48:25.160105754Z",
-            "published": "2026-12-05T00:16:01Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-05T18:48:25.160105754Z",
-          "osv_published": "2026-12-05T00:16:01Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
-          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140251"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140251",
-            "percentile": 0.49483,
-            "score": 0.00587
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-98v3-7xjr-fg83",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:49.916508138Z",
-            "published": "2026-12-02T00:50:20Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:49.916508138Z",
-          "osv_published": "2026-12-02T00:50:20Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
-          "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140231"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140231",
-            "percentile": 0.52473,
-            "score": 0.00647
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-9hmx-4f52-v64x",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T18:45:12.088525524Z",
-            "published": "2026-12-02T18:28:28Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T18:45:12.088525524Z",
-          "osv_published": "2026-12-02T18:28:28Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
-          "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-144291"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-144291",
-            "percentile": 0.61058,
-            "score": 0.00904
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "14.0.6"
-          ],
-          "id": "GHSA-c6wh-w8c3-cv3g",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-05T18:48:25.055365078Z",
-            "published": "2026-12-04T21:47:55Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-05T18:48:25.055365078Z",
-          "osv_published": "2026-12-04T21:47:55Z",
-          "package": "glob",
-          "purl": "pkg:npm/glob@13.0.0",
-          "severity": "Medium",
-          "summary": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
-          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
-          "version": "13.0.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140006"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140006",
-            "percentile": 0.39079,
-            "score": 0.0043
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "11.0.8"
-          ],
-          "id": "GHSA-c859-jr93-m5j4",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-01T18:15:04.042668500Z",
-            "published": "2026-12-01T18:06:47Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-01T18:15:04.042668500Z",
-          "osv_published": "2026-12-01T18:06:47Z",
-          "package": "minimatch",
-          "purl": "pkg:npm/minimatch@10.2.5",
-          "severity": "Medium",
-          "summary": "minimatch: minimatch.escape() output matches more or less than the literal input",
-          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
-          "version": "10.2.5"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140239"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140239",
-            "percentile": 0.39827,
-            "score": 0.00438
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-ffhw-4r4q-5cwv",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.622427386Z",
-            "published": "2026-12-02T01:25:07Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.622427386Z",
-          "osv_published": "2026-12-02T01:25:07Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
-          "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140247"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140247",
-            "percentile": 0.62242,
-            "score": 0.00942
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-gvrf-jx37-rjv5",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.373833873Z",
-            "published": "2026-12-02T01:01:59Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.373833873Z",
-          "osv_published": "2026-12-02T01:01:59Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
-          "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140246"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140246",
-            "percentile": 0.62242,
-            "score": 0.00942
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-hqgx-p3r3-2cfg",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:49.511568175Z",
-            "published": "2026-12-02T01:09:07Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:49.511568175Z",
-          "osv_published": "2026-12-02T01:09:07Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
-          "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140245"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140245",
-            "percentile": 0.63616,
-            "score": 0.00986
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-jmj2-9c5q-vw73",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.777856678Z",
-            "published": "2026-12-02T01:09:38Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.777856678Z",
-          "osv_published": "2026-12-02T01:09:38Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
-          "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140244"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140244",
-            "percentile": 0.61478,
-            "score": 0.00917
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-mhqm-9wj8-w7r4",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.782426899Z",
-            "published": "2026-12-02T01:10:55Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.782426899Z",
-          "osv_published": "2026-12-02T01:10:55Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
-          "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140238"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140238",
-            "percentile": 0.68625,
-            "score": 0.01174
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-mpg7-vg3p-wc3m",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:50.774107334Z",
-            "published": "2026-12-02T01:26:18Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:50.774107334Z",
-          "osv_published": "2026-12-02T01:26:18Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite \u2192 npm postinstall RCE on Windows)",
-          "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140237"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140237",
-            "percentile": 0.28383,
-            "score": 0.00332
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-p96f-8xj2-g85p",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:51.026968283Z",
-            "published": "2026-12-02T01:33:14Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:51.026968283Z",
-          "osv_published": "2026-12-02T01:33:14Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "Medium",
-          "summary": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling",
-          "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140242"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140242",
-            "percentile": 0.60623,
-            "score": 0.00889
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "7.5.24"
-          ],
-          "id": "GHSA-ph3c-p786-j4rp",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:51.636926715Z",
-            "published": "2026-12-02T01:14:32Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:51.636926715Z",
-          "osv_published": "2026-12-02T01:14:32Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
-          "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140236"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140236",
-            "percentile": 0.54117,
-            "score": 0.00687
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-qv2w-fc3h-pm27",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:51.640327306Z",
-            "published": "2026-12-02T01:38:09Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T01:45:51.640327306Z",
-          "osv_published": "2026-12-02T01:38:09Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
-          "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140235"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140235",
-            "percentile": 0.58768,
+            "cve": "CVE-2026-140118",
+            "percentile": 0.59118,
             "score": 0.00826
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fix_state": "fixed",
           "fixed_in": [
             "8.0.0"
           ],
-          "id": "GHSA-rgjp-p5j7-w36x",
+          "id": "GHSA-343g-5v7x-x325",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "location": "npm-shrinkwrap.json",
           "locations": [
             "npm-shrinkwrap.json"
           ],
           "new": {
             "advisory": "published since last scan",
-            "modified": "2026-12-02T01:45:31.472509437Z",
-            "published": "2026-12-02T01:38:49Z",
+            "modified": "2026-12-07T15:45:09.449093368Z",
+            "published": "2026-12-07T15:34:18Z",
             "reason": "unchanged version"
           },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-12-02T01:45:31.472509437Z",
-          "osv_published": "2026-12-02T01:38:49Z",
+          "osv_modified": "2026-12-07T15:45:09.449093368Z",
+          "osv_published": "2026-12-07T15:34:18Z",
           "package": "tar",
           "purl": "pkg:npm/tar@7.5.22",
           "severity": "High",
-          "summary": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
-          "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+          "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
           "version": "7.5.22"
         },
         {
           "aliases": [
-            "CVE-2026-140099"
+            "CVE-2026-140119"
           ],
           "ecosystem": "npm",
           "epss": {
-            "cve": "CVE-2026-140099",
-            "percentile": 0.37773,
-            "score": 0.00415
+            "cve": "CVE-2026-140119",
+            "percentile": 0.59117,
+            "score": 0.00826
           },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "1.4.4"
-          ],
-          "id": "GHSA-w73w-hhm4-q25p",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-01T19:00:04.195290853Z",
-            "published": "2026-12-01T18:42:05Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-01T19:00:04.195290853Z",
-          "osv_published": "2026-12-01T18:42:05Z",
-          "package": "node-forge",
-          "purl": "pkg:npm/node-forge@1.4.0",
-          "severity": "Low",
-          "summary": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-          "url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
-          "version": "1.4.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140234"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140234",
-            "percentile": 0.54616,
-            "score": 0.00701
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fix_state": "fixed",
           "fixed_in": [
             "8.0.0"
           ],
-          "id": "GHSA-wpwg-r92p-fjjh",
+          "id": "GHSA-5qxq-cgm8-6j7r",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "location": "npm-shrinkwrap.json",
           "locations": [
             "npm-shrinkwrap.json"
           ],
           "new": {
             "advisory": "published since last scan",
-            "modified": "2026-12-02T02:00:05.507557448Z",
-            "published": "2026-12-02T01:45:20Z",
+            "modified": "2026-12-07T15:45:09.446620826Z",
+            "published": "2026-12-07T15:34:40Z",
             "reason": "unchanged version"
           },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-12-02T02:00:05.507557448Z",
-          "osv_published": "2026-12-02T01:45:20Z",
+          "osv_modified": "2026-12-07T15:45:09.446620826Z",
+          "osv_published": "2026-12-07T15:34:40Z",
           "package": "tar",
           "purl": "pkg:npm/tar@7.5.22",
           "severity": "High",
-          "summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
-          "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
-          "version": "7.5.22"
-        },
-        {
-          "aliases": [
-            "CVE-2026-140230"
-          ],
-          "ecosystem": "npm",
-          "epss": {
-            "cve": "CVE-2026-140230",
-            "percentile": 0.58279,
-            "score": 0.0081
-          },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "8.0.0"
-          ],
-          "id": "GHSA-xm6h-2993-3ch9",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
-          "location": "npm-shrinkwrap.json",
-          "locations": [
-            "npm-shrinkwrap.json"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-02T18:45:12.084552901Z",
-            "published": "2026-12-02T18:33:13Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-02T18:45:12.084552901Z",
-          "osv_published": "2026-12-02T18:33:13Z",
-          "package": "tar",
-          "purl": "pkg:npm/tar@7.5.22",
-          "severity": "High",
-          "summary": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth \u2014 uncatchable OOM process kill",
-          "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+          "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
           "version": "7.5.22"
         }
       ],
       "previous_ref": "1.5.30",
-      "release_changed": false,
+      "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
@@ -1445,7 +653,7 @@
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "8dd7e8940c9a5fa94e93e5b4dc812218938232b2",
+    "commit": "fc3705c52827e976b6b49f596aa8aa9919f30149",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -1463,15 +671,18 @@
         },
         "cisa": {
           "failed_checks": [
-            "Software Producer",
+            "Component Producer",
             "Dependency Relationship",
-            "License Information",
-            "Component Hash",
-            "SBOM Author"
+            "Component License",
+            "Component Hash Value",
+            "Component Hash Algorithm",
+            "SBOM Author",
+            "SBOM Author Signature",
+            "SBOM Generation Context"
           ],
-          "passed": 5,
-          "score": 50,
-          "total": 10
+          "passed": 9,
+          "score": 52,
+          "total": 17
         },
         "ntia": {
           "failed_checks": [
@@ -1496,7 +707,7 @@
       {
         "ecosystem": "github",
         "licenses": [],
-        "location": ".github/workflows/bump-endpoint.yml",
+        "location": ".github/workflows/build-and-release.yml",
         "name": "actions/checkout",
         "purl": "pkg:github/actions/checkout@v4",
         "version": "v4"
@@ -1528,7 +739,7 @@
       {
         "ecosystem": "github",
         "licenses": [],
-        "location": ".github/workflows/create-artifact.yml",
+        "location": ".github/workflows/build-and-release.yml",
         "name": "actions/upload-artifact",
         "purl": "pkg:github/actions/upload-artifact@v4",
         "version": "v4"
@@ -4206,21 +3417,21 @@
     ],
     "name": "safe-chain",
     "osv": {
-      "advisories": 48,
+      "advisories": 51,
       "available": true,
-      "confirmed": 48,
+      "confirmed": 51,
       "coverage": {
-        "confirmed": 48
+        "confirmed": 51
       },
       "osv_only": [],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-06T05:52:50+00:00",
+      "queried_at": "2026-12-13T05:53:10+00:00",
       "states": {}
     },
-    "ref": "1.5.30",
+    "ref": "1.5.31",
     "ref_kind": "release",
     "release_integrity": {
       "asset": "safe-chain-linux-x64",
@@ -4243,35 +3454,79 @@
       "signer": null,
       "verdict": "immutable"
     },
-    "released_at": "2026-11-26T12:00:08Z",
+    "released_at": "2026-12-08T14:41:23Z",
     "repository": "AikidoSec/safe-chain",
-    "sbom_sha256": "d55e05cc21cb82a0d2a220cc5de30c3e2420bb2481612c46b7614e702470dca4",
+    "sbom_sha256": "17a6fe166961957d7081a88528f5b7175ed1e2fa5ee227e125d28a57daf0bd08",
     "sbomlyze_diff": {
-      "added": 0,
+      "added": 2,
       "baseline": {
         "attempt": "1",
-        "run_id": "46230827192"
+        "run_id": "47614935534"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {},
+      "drift": {
+        "distinct_version_changes": 0,
+        "downgrades": 0,
+        "file_changes": 2,
+        "integrity_drift": 0,
+        "license_changes": 0,
+        "metadata_drift": 0,
+        "owned_file_drift": 0,
+        "owned_files_changed": 0,
+        "unknown_direction": 0,
+        "upgrades": 0,
+        "version_drift": 0
+      },
       "findings": [
-        "0 version changes among 287 shared packages \u2014 no actual upgrades",
+        "Scanned AikidoSec/safe-chain changed: 1.5.30 \u2192 1.5.31",
+        "Inventory: +2 components (0.7%)",
+        "No version changes among 287 shared packages",
         "Integrity drift checked only 0 of 287 same-version packages; the rest carry no comparable digest",
-        "Core system packages stable: npm (273), github (13) unchanged"
+        "2 file entries changed content (not package integrity drift): /.github/workflows/build-and-release.yml, /.github/workflows/bump-endpoint.yml",
+        "Unchanged package types: npm (273)"
       ],
+      "html": "sbomlyze-diff.html",
       "occurrences": {
-        "added": [],
+        "added": [
+          {
+            "ecosystem": "github",
+            "location": ".github/workflows/build-and-release.yml",
+            "locations": [
+              ".github/workflows/build-and-release.yml"
+            ],
+            "name": "actions/checkout",
+            "version": "v4"
+          },
+          {
+            "ecosystem": "github",
+            "location": ".github/workflows/build-and-release.yml",
+            "locations": [
+              ".github/workflows/build-and-release.yml"
+            ],
+            "name": "actions/upload-artifact",
+            "version": "v4"
+          }
+        ],
         "digest_coverage": {
           "after_only": 0,
           "before_only": 0,
           "by_kind": {},
           "comparable": 0,
           "disjoint_kinds": 0,
-          "packages_total": 287,
+          "packages_total": 289,
           "same_version_pairs": 287
         },
-        "file_changes": [],
+        "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/build-and-release.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/bump-endpoint.yml"
+          }
+        ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -4288,15 +3543,19 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": null,
+        "source_change": {
+          "from": "1.5.30",
+          "name": "AikidoSec/safe-chain",
+          "to": "1.5.31"
+        },
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "a1a0d6686cf76f703f18fcc2070619f96543b8ea4c2e67aa7dda080143014ea5",
+      "previous_sbom_sha256": "d55e05cc21cb82a0d2a220cc5de30c3e2420bb2481612c46b7614e702470dca4",
       "removed": 0,
-      "sbom_sha256": "d55e05cc21cb82a0d2a220cc5de30c3e2420bb2481612c46b7614e702470dca4"
+      "sbom_sha256": "17a6fe166961957d7081a88528f5b7175ed1e2fa5ee227e125d28a57daf0bd08"
     },
-    "scanned_at": "2026-12-06T05:52:45+00:00",
+    "scanned_at": "2026-12-13T05:53:05+00:00",
     "scorecard": {
       "checks": [
         {
@@ -4312,6 +3571,11 @@
         {
           "name": "Fuzzing",
           "reason": "project is not fuzzed",
+          "score": 0
+        },
+        {
+          "name": "Pinned-Dependencies",
+          "reason": "dependency not pinned by hash detected -- score normalized to 0",
           "score": 0
         },
         {
@@ -4331,13 +3595,8 @@
         },
         {
           "name": "Vulnerabilities",
-          "reason": "48 existing vulnerabilities detected",
+          "reason": "51 existing vulnerabilities detected",
           "score": 0
-        },
-        {
-          "name": "Pinned-Dependencies",
-          "reason": "dependency not pinned by hash detected -- score normalized to 1",
-          "score": 1
         },
         {
           "name": "Branch-Protection",
@@ -4356,7 +3615,7 @@
         },
         {
           "name": "CI-Tests",
-          "reason": "16 out of 16 merged PRs checked by a CI test -- score normalized to 10",
+          "reason": "12 out of 12 merged PRs checked by a CI test -- score normalized to 10",
           "score": 10
         },
         {
@@ -4376,7 +3635,7 @@
         },
         {
           "name": "Maintained",
-          "reason": "30 commit(s) and 3 issue activity found in the last 90 days -- score normalized to 10",
+          "reason": "30 commit(s) and 2 issue activity found in the last 90 days -- score normalized to 10",
           "score": 10
         },
         {
@@ -4390,7 +3649,7 @@
           "score": -1
         }
       ],
-      "date": "2026-12-06",
+      "date": "2026-12-13",
       "score": 5.2,
       "source": "scorecard-cli",
       "version": "v5.7.0"
@@ -4403,10 +3662,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-85393",
-          "percentile": 0.26611,
+          "percentile": 0.26484,
           "score": 0.00318
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4414,7 +3673,7 @@
         "id": "GHSA-2g46-22mc-6gwp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4439,10 +3698,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119190",
-          "percentile": 0.13929,
+          "percentile": 0.13763,
           "score": 0.00225
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4450,7 +3709,7 @@
         "id": "GHSA-5x38-2vff-x55p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4475,10 +3734,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119192",
-          "percentile": 0.08319,
+          "percentile": 0.08173,
           "score": 0.00184
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4486,7 +3745,7 @@
         "id": "GHSA-6qrw-m8cv-hcxf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4511,10 +3770,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118779",
-          "percentile": 0.54536,
+          "percentile": 0.54846,
           "score": 0.00698
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4522,7 +3781,7 @@
         "id": "GHSA-7wch-p9px-956x",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4547,10 +3806,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119188",
-          "percentile": 0.46726,
+          "percentile": 0.46871,
           "score": 0.00537
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4558,7 +3817,7 @@
         "id": "GHSA-8hrf-8g6f-7xwp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4583,10 +3842,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119187",
-          "percentile": 0.46726,
+          "percentile": 0.46871,
           "score": 0.00537
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4594,7 +3853,7 @@
         "id": "GHSA-hqq3-7jhf-c5jx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4619,10 +3878,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118782",
-          "percentile": 0.0412,
+          "percentile": 0.04049,
           "score": 0.00148
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4630,7 +3889,7 @@
         "id": "GHSA-jc66-7q78-782g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4655,10 +3914,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119191",
-          "percentile": 0.47726,
+          "percentile": 0.47899,
           "score": 0.00555
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -4666,7 +3925,7 @@
         "id": "GHSA-rhr8-3pm8-cq29",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4691,10 +3950,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140252",
-          "percentile": 0.53325,
+          "percentile": 0.53608,
           "score": 0.00668
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4702,7 +3961,7 @@
         "id": "GHSA-25mm-r35j-6hgm",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4722,15 +3981,51 @@
       },
       {
         "aliases": [
+          "CVE-2026-140118"
+        ],
+        "ecosystem": "npm",
+        "epss": {
+          "cve": "CVE-2026-140118",
+          "percentile": 0.59118,
+          "score": 0.00826
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "8.0.0"
+        ],
+        "id": "GHSA-343g-5v7x-x325",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "npm-shrinkwrap.json",
+        "locations": [
+          "npm-shrinkwrap.json"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-07T15:45:09.449093368Z",
+        "osv_published": "2026-12-07T15:34:18Z",
+        "package": "tar",
+        "purl": "pkg:npm/tar@7.5.22",
+        "severity": "High",
+        "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+        "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+        "version": "7.5.22"
+      },
+      {
+        "aliases": [
           "CVE-2026-140250"
         ],
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140250",
-          "percentile": 0.62242,
+          "percentile": 0.6266,
           "score": 0.00942
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4738,7 +4033,7 @@
         "id": "GHSA-3wwj-8j6r-q339",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4763,10 +4058,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140249",
-          "percentile": 0.62242,
+          "percentile": 0.6266,
           "score": 0.00942
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4774,7 +4069,7 @@
         "id": "GHSA-4pf9-5fpx-xmr6",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4794,15 +4089,51 @@
       },
       {
         "aliases": [
+          "CVE-2026-140119"
+        ],
+        "ecosystem": "npm",
+        "epss": {
+          "cve": "CVE-2026-140119",
+          "percentile": 0.59117,
+          "score": 0.00826
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "8.0.0"
+        ],
+        "id": "GHSA-5qxq-cgm8-6j7r",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "npm-shrinkwrap.json",
+        "locations": [
+          "npm-shrinkwrap.json"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-07T15:45:09.446620826Z",
+        "osv_published": "2026-12-07T15:34:40Z",
+        "package": "tar",
+        "purl": "pkg:npm/tar@7.5.22",
+        "severity": "High",
+        "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+        "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+        "version": "7.5.22"
+      },
+      {
+        "aliases": [
           "CVE-2026-140248"
         ],
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140248",
-          "percentile": 0.61478,
+          "percentile": 0.61881,
           "score": 0.00917
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4810,7 +4141,7 @@
         "id": "GHSA-6wwr-g865-f46r",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4835,10 +4166,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140241",
-          "percentile": 0.59103,
+          "percentile": 0.59475,
           "score": 0.00838
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4846,7 +4177,7 @@
         "id": "GHSA-72fp-85cc-g945",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4871,10 +4202,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140240",
-          "percentile": 0.59967,
+          "percentile": 0.60343,
           "score": 0.00866
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.2"
@@ -4882,7 +4213,7 @@
         "id": "GHSA-7c32-79xj-j3jp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4907,10 +4238,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140229",
-          "percentile": 0.57943,
+          "percentile": 0.5829,
           "score": 0.008
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4918,7 +4249,7 @@
         "id": "GHSA-9239-v992-p74f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4943,10 +4274,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140251",
-          "percentile": 0.49483,
+          "percentile": 0.49682,
           "score": 0.00587
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4954,7 +4285,7 @@
         "id": "GHSA-98v3-7xjr-fg83",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -4979,10 +4310,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140231",
-          "percentile": 0.52473,
+          "percentile": 0.52728,
           "score": 0.00647
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -4990,7 +4321,7 @@
         "id": "GHSA-9hmx-4f52-v64x",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5015,10 +4346,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140239",
-          "percentile": 0.39827,
+          "percentile": 0.3984,
           "score": 0.00438
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5026,7 +4357,7 @@
         "id": "GHSA-ffhw-4r4q-5cwv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5051,10 +4382,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140247",
-          "percentile": 0.62242,
+          "percentile": 0.6266,
           "score": 0.00942
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5062,7 +4393,7 @@
         "id": "GHSA-gvrf-jx37-rjv5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5087,10 +4418,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140246",
-          "percentile": 0.62242,
+          "percentile": 0.62661,
           "score": 0.00942
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5098,7 +4429,7 @@
         "id": "GHSA-hqgx-p3r3-2cfg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5123,10 +4454,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140245",
-          "percentile": 0.63616,
+          "percentile": 0.6403,
           "score": 0.00986
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5134,7 +4465,7 @@
         "id": "GHSA-jmj2-9c5q-vw73",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5159,10 +4490,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140244",
-          "percentile": 0.61478,
+          "percentile": 0.61881,
           "score": 0.00917
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5170,7 +4501,7 @@
         "id": "GHSA-mhqm-9wj8-w7r4",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5195,10 +4526,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140238",
-          "percentile": 0.68625,
+          "percentile": 0.69042,
           "score": 0.01174
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5206,7 +4537,7 @@
         "id": "GHSA-mpg7-vg3p-wc3m",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5231,10 +4562,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140242",
-          "percentile": 0.60623,
+          "percentile": 0.61017,
           "score": 0.00889
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "7.5.24"
@@ -5242,7 +4573,7 @@
         "id": "GHSA-ph3c-p786-j4rp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5267,10 +4598,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140236",
-          "percentile": 0.54117,
+          "percentile": 0.54413,
           "score": 0.00687
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5278,7 +4609,7 @@
         "id": "GHSA-qv2w-fc3h-pm27",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5303,10 +4634,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140235",
-          "percentile": 0.58768,
+          "percentile": 0.59116,
           "score": 0.00826
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5314,7 +4645,7 @@
         "id": "GHSA-rgjp-p5j7-w36x",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5339,10 +4670,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140234",
-          "percentile": 0.54616,
+          "percentile": 0.54931,
           "score": 0.00701
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5350,7 +4681,7 @@
         "id": "GHSA-wpwg-r92p-fjjh",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5375,10 +4706,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140230",
-          "percentile": 0.58279,
+          "percentile": 0.58628,
           "score": 0.0081
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5386,7 +4717,7 @@
         "id": "GHSA-xm6h-2993-3ch9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5406,15 +4737,51 @@
       },
       {
         "aliases": [
+          "CVE-2026-59972"
+        ],
+        "ecosystem": "npm",
+        "epss": {
+          "cve": "CVE-2026-59972",
+          "percentile": 0.69423,
+          "score": 0.01189
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.12.5"
+        ],
+        "id": "GHSA-2756-j7rr-9464",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "npm-shrinkwrap.json",
+        "locations": [
+          "npm-shrinkwrap.json"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-11T23:45:03.368226712Z",
+        "osv_published": "2026-12-07T22:12:24Z",
+        "package": "unzipper",
+        "purl": "pkg:npm/unzipper@0.12.3",
+        "severity": "High",
+        "summary": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+        "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+        "version": "0.12.3"
+      },
+      {
+        "aliases": [
           "CVE-2026-118773"
         ],
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118773",
-          "percentile": 0.41933,
+          "percentile": 0.41987,
           "score": 0.00465
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "13.0.7"
@@ -5422,7 +4789,7 @@
         "id": "GHSA-3g3m-2fjr-6pw4",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5447,10 +4814,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-144291",
-          "percentile": 0.61058,
+          "percentile": 0.61464,
           "score": 0.00904
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "14.0.6"
@@ -5458,7 +4825,7 @@
         "id": "GHSA-c6wh-w8c3-cv3g",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5483,10 +4850,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-111997",
-          "percentile": 0.26254,
+          "percentile": 0.26123,
           "score": 0.00315
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "10.7.4"
@@ -5494,7 +4861,7 @@
         "id": "GHSA-rxp7-6hxx-x8q5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5519,10 +4886,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140006",
-          "percentile": 0.39079,
+          "percentile": 0.39088,
           "score": 0.0043
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "11.0.8"
@@ -5530,7 +4897,7 @@
         "id": "GHSA-c859-jr93-m5j4",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5555,10 +4922,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118764",
-          "percentile": 0.37214,
+          "percentile": 0.37181,
           "score": 0.00409
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "11.0.1"
@@ -5566,7 +4933,7 @@
         "id": "GHSA-g3hv-75wg-m249",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5591,10 +4958,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118778",
-          "percentile": 0.2729,
+          "percentile": 0.27169,
           "score": 0.00323
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5602,7 +4969,7 @@
         "id": "GHSA-525v-9gp9-w22h",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5627,10 +4994,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119186",
-          "percentile": 0.10176,
+          "percentile": 0.10005,
           "score": 0.00199
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5638,7 +5005,7 @@
         "id": "GHSA-5cwg-6vw7-rj6p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5663,10 +5030,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125333",
-          "percentile": 0.47826,
+          "percentile": 0.47992,
           "score": 0.00556
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -5674,7 +5041,7 @@
         "id": "GHSA-6cv4-p8m7-4r25",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5699,10 +5066,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118777",
-          "percentile": 0.32379,
+          "percentile": 0.32327,
           "score": 0.00365
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5710,7 +5077,7 @@
         "id": "GHSA-6wvx-3r32-xmcg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5735,10 +5102,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-119189",
-          "percentile": 0.1321,
+          "percentile": 0.13044,
           "score": 0.0022
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5746,7 +5113,7 @@
         "id": "GHSA-h46v-rmh6-fq4f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5771,10 +5138,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125334",
-          "percentile": 0.28913,
+          "percentile": 0.28789,
           "score": 0.00336
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -5782,7 +5149,7 @@
         "id": "GHSA-j8rw-jp99-435v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5807,10 +5174,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125332",
-          "percentile": 0.46337,
+          "percentile": 0.46473,
           "score": 0.0053
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -5818,7 +5185,7 @@
         "id": "GHSA-w4xr-hqv8-ch44",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5843,10 +5210,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140237",
-          "percentile": 0.28383,
+          "percentile": 0.2826,
           "score": 0.00332
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "8.0.0"
@@ -5854,7 +5221,7 @@
         "id": "GHSA-p96f-8xj2-g85p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5879,10 +5246,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118776",
-          "percentile": 0.06743,
+          "percentile": 0.06582,
           "score": 0.00171
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5890,7 +5257,7 @@
         "id": "GHSA-2vgq-wchc-25w7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5915,10 +5282,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118780",
-          "percentile": 0.168,
+          "percentile": 0.16637,
           "score": 0.00245
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5926,7 +5293,7 @@
         "id": "GHSA-4487-j8r4-4g2f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5951,10 +5318,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118775",
-          "percentile": 0.24796,
+          "percentile": 0.24639,
           "score": 0.00303
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -5962,7 +5329,7 @@
         "id": "GHSA-4642-5mcj-2rqw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -5987,10 +5354,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-125335",
-          "percentile": 0.14524,
+          "percentile": 0.14357,
           "score": 0.00229
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.3"
@@ -5998,7 +5365,7 @@
         "id": "GHSA-6889-vf6x-f3g5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -6023,10 +5390,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118774",
-          "percentile": 0.02509,
+          "percentile": 0.02463,
           "score": 0.00127
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -6034,7 +5401,7 @@
         "id": "GHSA-9wg5-mj3p-v49q",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -6059,10 +5426,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-118781",
-          "percentile": 0.3759,
+          "percentile": 0.37579,
           "score": 0.00413
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.1"
@@ -6070,7 +5437,7 @@
         "id": "GHSA-h6cr-wjv9-3cpp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -6095,10 +5462,10 @@
         "ecosystem": "npm",
         "epss": {
           "cve": "CVE-2026-140099",
-          "percentile": 0.37773,
+          "percentile": 0.37767,
           "score": 0.00415
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.4.4"
@@ -6106,7 +5473,7 @@
         "id": "GHSA-w73w-hhm4-q25p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "npm-shrinkwrap.json",
         "locations": [
           "npm-shrinkwrap.json"
@@ -6130,9 +5497,129 @@
       "findings": [
         {
           "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 60,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 65,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 110,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 174,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 230,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 248,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 253,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 284,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 290,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 298,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 349,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
+          "description": "unpinned action reference",
+          "file": ".github/workflows/build-and-release.yml",
+          "line": 352,
+          "note": "this step",
+          "rule": "unpinned-uses",
+          "severity": "High",
+          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
+        },
+        {
+          "confidence": "High",
           "description": "code injection via template expansion",
           "file": ".github/workflows/build-and-release.yml",
-          "line": 21,
+          "line": 365,
           "note": "this step",
           "rule": "template-injection",
           "severity": "High",
@@ -6140,59 +5627,9 @@
         },
         {
           "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/build-and-release.yml",
-          "line": 46,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/build-and-release.yml",
-          "line": 49,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/build-and-release.yml",
-          "line": 187,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
-          "description": "unpinned action reference",
-          "file": ".github/workflows/build-and-release.yml",
-          "line": 190,
-          "note": "this step",
-          "rule": "unpinned-uses",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#unpinned-uses"
-        },
-        {
-          "confidence": "High",
           "description": "code injection via template expansion",
           "file": ".github/workflows/build-and-release.yml",
-          "line": 203,
-          "note": "this step",
-          "rule": "template-injection",
-          "severity": "High",
-          "url": "https://docs.zizmor.sh/audits/#template-injection"
-        },
-        {
-          "confidence": "High",
-          "description": "code injection via template expansion",
-          "file": ".github/workflows/build-and-release.yml",
-          "line": 221,
+          "line": 383,
           "note": "this step",
           "rule": "template-injection",
           "severity": "High",
@@ -6312,7 +5749,7 @@
           "confidence": "High",
           "description": "secrets unconditionally inherited by called workflow",
           "file": ".github/workflows/build-and-release.yml",
-          "line": 32,
+          "line": 42,
           "note": "this reusable workflow",
           "rule": "secrets-inherit",
           "severity": "Medium",
@@ -6382,7 +5819,7 @@
           "confidence": "High",
           "description": "use GitHub's dedicated self-repository syntax",
           "file": ".github/workflows/build-and-release.yml",
-          "line": 27,
+          "line": 37,
           "note": "this job",
           "rule": "self-repository",
           "severity": "Low",
@@ -6392,7 +5829,7 @@
           "confidence": "High",
           "description": "ad-hoc installation of packages",
           "file": ".github/workflows/build-and-release.yml",
-          "line": 196,
+          "line": 358,
           "note": "this step",
           "rule": "adhoc-packages",
           "severity": "Low",
@@ -6401,5 +5838,5 @@
       ]
     }
   },
-  "updated": "2026-12-06"
+  "updated": "2026-12-13"
 }

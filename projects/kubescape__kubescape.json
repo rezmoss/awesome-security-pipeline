@@ -414,6 +414,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "42df4e161a97a8a0f4e656d45bba3d60cffb08f7",
+      "date": "2026-12-13",
+      "dependencies": 667,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 6,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.27.4",
+      "in_binary": {
+        "dependencies": 5,
+        "records": 11,
+        "stdlib": 6,
+        "total": 10
+      },
+      "in_binary_new": 8,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 2,
+      "new_severe": 0,
+      "new_vulnerabilities": 2,
+      "osv_confirmed": 14,
+      "osv_only": 2,
+      "ref": "v4.0.21",
+      "release_changed": false,
+      "release_evidence": {
+        "build_provenance": "verified",
+        "failed": [],
+        "immutable_release": null,
+        "signature": "own-workflow"
+      },
+      "release_integrity": "verified",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 8,
+      "scorecard_date": "2026-12-12",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 5,
+        "Low": 0,
+        "Medium": 6,
+        "Negligible": 0,
+        "Unknown": 5
+      },
+      "vulnerable_packages": 8,
+      "workflow": {
+        "High": 2,
+        "Low": 4,
+        "Medium": 2,
+        "files": 10
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -427,8 +497,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "46230827192",
-        "sbom_sha256": "684c26dea52f3ee981324a44a58400b3b832602b8613353f4f437e106d5f9766"
+        "run_id": "47614935534",
+        "sbom_sha256": "ac00ed6fd3f45bb8026bd596277d485f51f8bfbe2d6fb6370acad39f9ef10c19"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -445,7 +515,16 @@
       "distinct_version_changes": null,
       "downgraded": [],
       "file_changes": [],
-      "in_binary_new": [],
+      "in_binary_new": [
+        "GO-2026-7037",
+        "GO-2026-7038",
+        "GO-2026-7039",
+        "GO-2026-7043",
+        "GO-2026-7049",
+        "GO-2026-7051",
+        "GO-2026-7052",
+        "GO-2026-7067"
+      ],
       "in_binary_resolved": [],
       "integrity_changes": [],
       "integrity_drift": 0,
@@ -457,83 +536,93 @@
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
       "new_advisories": 2,
-      "new_severe": 1,
+      "new_severe": 0,
       "new_vulnerabilities": [
         {
           "aliases": [
-            "CVE-2026-92542"
+            "CVE-2026-97044"
           ],
           "ecosystem": "golang",
           "epss": {
-            "cve": "CVE-2026-92542",
-            "percentile": 0.00039,
-            "score": 0.00068
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
           },
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-6m9p-4h64-m6vh",
-          "in_binary": "vulnerable code not in binary",
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.64.0"
+          ],
+          "id": "GO-2026-7051",
+          "in_binary": "vulnerable code in binary",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "location": "go.mod",
           "locations": [
             "go.mod"
           ],
           "new": {
             "advisory": "published since last scan",
-            "modified": "2026-12-03T01:30:03.251997912Z",
-            "published": "2026-12-03T01:24:21Z",
+            "modified": "2026-12-10T22:00:15.016958313Z",
+            "published": "2026-12-08T23:02:11Z",
             "reason": "unchanged version"
           },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-12-03T01:30:03.251997912Z",
-          "osv_published": "2026-12-03T01:24:21Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "Medium",
-          "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
-          "url": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh",
-          "version": "v28.5.2+incompatible"
+          "osv_modified": "2026-12-10T22:00:15.016958313Z",
+          "osv_published": "2026-12-08T23:02:11Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.62.0",
+          "severity": "Unknown",
+          "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "url": "https://go.dev/cl/851666",
+          "version": "v0.62.0"
         },
         {
-          "aliases": [],
+          "aliases": [
+            "CVE-2026-97047"
+          ],
           "ecosystem": "golang",
-          "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-8r27-mm5g-38ww",
-          "in_binary": "vulnerable code not in binary",
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.64.0"
+          ],
+          "id": "GO-2026-7052",
+          "in_binary": "package in binary",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "location": "go.mod",
           "locations": [
             "go.mod"
           ],
           "new": {
             "advisory": "published since last scan",
-            "modified": "2026-12-01T01:45:03.937742305Z",
-            "published": "2026-12-01T01:27:06Z",
+            "modified": "2026-12-10T22:00:10.303806871Z",
+            "published": "2026-12-08T23:02:11Z",
             "reason": "unchanged version"
           },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
           },
-          "osv_modified": "2026-12-01T01:45:03.937742305Z",
-          "osv_published": "2026-12-01T01:27:06Z",
-          "package": "github.com/blakesmith/ar",
-          "purl": "pkg:golang/github.com/blakesmith/ar@v0.0.0-20190502131153-809d4375e1fb",
-          "severity": "High",
-          "summary": "blakesmith/ar: Denial of service through negative archive-member size",
-          "url": "https://github.com/advisories/GHSA-8r27-mm5g-38ww",
-          "version": "v0.0.0-20190502131153-809d4375e1fb"
+          "osv_modified": "2026-12-10T22:00:10.303806871Z",
+          "osv_published": "2026-12-08T23:02:11Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.62.0",
+          "severity": "Unknown",
+          "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "url": "https://go.dev/cl/862201",
+          "version": "v0.62.0"
         }
       ],
       "previous_ref": "v4.0.21",
@@ -543,8 +632,8 @@
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
       "scorecard": {
-        "from": 7.8,
-        "to": 7.6
+        "from": 7.6,
+        "to": 8
       },
       "still_affected_version_changed": [],
       "unknown_direction": [],
@@ -572,15 +661,18 @@
         },
         "cisa": {
           "failed_checks": [
-            "Software Producer",
+            "Component Producer",
             "Dependency Relationship",
-            "License Information",
-            "Component Hash",
-            "SBOM Author"
+            "Component License",
+            "Component Hash Value",
+            "Component Hash Algorithm",
+            "SBOM Author",
+            "SBOM Author Signature",
+            "SBOM Generation Context"
           ],
-          "passed": 5,
-          "score": 50,
-          "total": 10
+          "passed": 9,
+          "score": 52,
+          "total": 17
         },
         "ntia": {
           "failed_checks": [
@@ -5937,17 +6029,149 @@
       "asset": "kubescape_4.0.21_linux_amd64.tar.gz",
       "binary": "kubescape",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-12-04T21:12:45Z",
+      "db_last_modified": "2026-12-11T21:51:05Z",
       "findings": [
+        {
+          "aliases": [
+            "CVE-2026-97048"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97048",
+            "percentile": 0.34903,
+            "score": 0.00387
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.27.5",
+          "id": "GO-2026-7037",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
+          "version": "v1.27.4"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97050"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97050",
+            "percentile": 0.34903,
+            "score": 0.00387
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.27.5",
+          "id": "GO-2026-7038",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-11T21:51:05Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive memory consumption from unused JSON errors in decoding in encoding/json",
+          "version": "v1.27.4"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97049"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97049",
+            "percentile": 0.34903,
+            "score": 0.00387
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.27.5",
+          "id": "GO-2026-7039",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
+          "version": "v1.27.4"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97053"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97053",
+            "percentile": 0.33717,
+            "score": 0.00377
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.27.5",
+          "id": "GO-2026-7049",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
+          "version": "v1.27.4"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97044"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.27.5",
+          "id": "GO-2026-7051",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU consumption in IDNA processing in net/http",
+          "version": "v1.27.4"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97047"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v1.27.5",
+          "id": "GO-2026-7052",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "stdlib",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+          "version": "v1.27.4"
+        },
         {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-6905",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-11-24T15:56:00Z",
           "module": "github.com/blakesmith/ar",
@@ -5957,20 +6181,38 @@
         },
         {
           "aliases": [
+            "GHSA-8r27-mm5g-38ww"
+          ],
+          "epss": null,
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "",
+          "id": "GO-2026-7043",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-09T23:04:42Z",
+          "module": "github.com/blakesmith/ar",
+          "published": "2026-12-09T23:04:42Z",
+          "summary": "blakesmith/ar: Denial of service through negative archive-member size in github.com/blakesmith/ar",
+          "version": "v0.0.0-20190502131153-809d4375e1fb"
+        },
+        {
+          "aliases": [
             "CVE-2026-95839",
             "GHSA-vwhp-8p66-mq4f"
           ],
           "epss": {
             "cve": "CVE-2026-95839",
-            "percentile": 0.42779,
+            "percentile": 0.42853,
             "score": 0.00476
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v2.4.2",
           "id": "GO-2026-7007",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "symbol",
           "modified": "2026-11-23T20:04:59Z",
           "module": "github.com/containerd/containerd/v2",
@@ -5979,14 +6221,59 @@
           "version": "v2.4.1"
         },
         {
+          "aliases": [
+            "CVE-2026-92542",
+            "GHSA-6m9p-4h64-m6vh"
+          ],
+          "epss": {
+            "cve": "CVE-2026-92542",
+            "percentile": 0.00039,
+            "score": 0.00068
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "",
+          "id": "GO-2026-7067",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-09T23:04:42Z",
+          "module": "github.com/docker/docker-credential-helpers",
+          "published": "2026-12-09T23:04:42Z",
+          "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker",
+          "version": "v0.9.8"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97044"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97044",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v0.64.0",
+          "id": "GO-2026-7051",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "symbol",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "golang.org/x/net",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU consumption in IDNA processing in net/http",
+          "version": "v0.62.0"
+        },
+        {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-6225",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "package",
           "modified": "2026-08-25T19:43:05Z",
           "module": "github.com/chrismellard/docker-credential-acr-env",
@@ -5996,20 +6283,42 @@
         },
         {
           "aliases": [
+            "CVE-2026-97047"
+          ],
+          "epss": {
+            "cve": "CVE-2026-97047",
+            "percentile": 0.36092,
+            "score": 0.00398
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "v0.64.0",
+          "id": "GO-2026-7052",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "package",
+          "modified": "2026-12-08T23:02:11Z",
+          "module": "golang.org/x/net",
+          "published": "2026-12-08T23:02:11Z",
+          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+          "version": "v0.62.0"
+        },
+        {
+          "aliases": [
             "CVE-2020-8912",
             "GHSA-7f33-f4f5-xwgw"
           ],
           "epss": {
             "cve": "CVE-2020-8912",
-            "percentile": 0.14889,
+            "percentile": 0.14716,
             "score": 0.00231
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2022-0635",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2024-12-12T22:00:07Z",
           "module": "github.com/aws/aws-sdk-go",
@@ -6024,15 +6333,15 @@
           ],
           "epss": {
             "cve": "CVE-2020-8911",
-            "percentile": 0.30168,
+            "percentile": 0.30079,
             "score": 0.00346
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2022-0646",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2024-12-13T15:52:31Z",
           "module": "github.com/aws/aws-sdk-go",
@@ -6047,15 +6356,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-85747",
-            "percentile": 0.12961,
+            "percentile": 0.12805,
             "score": 0.00218
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v2.8.4-0.20260923142519-db037680f2ac+incompatible",
           "id": "GO-2026-6778",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-23T20:05:14Z",
           "module": "github.com/docker/distribution",
@@ -6070,15 +6379,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-33997",
-            "percentile": 0.40873,
+            "percentile": 0.40901,
             "score": 0.0045
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-4883",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-23T20:03:11Z",
           "module": "github.com/docker/docker",
@@ -6093,15 +6402,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-34040",
-            "percentile": 0.9562,
-            "score": 0.096
+            "percentile": 0.96147,
+            "score": 0.11031
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-4887",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-23T20:03:11Z",
           "module": "github.com/docker/docker",
@@ -6116,15 +6425,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-42306",
-            "percentile": 0.03293,
-            "score": 0.00137
+            "percentile": 0.02883,
+            "score": 0.00132
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5617",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-07-27T20:14:16Z",
           "module": "github.com/docker/docker",
@@ -6139,15 +6448,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-41568",
-            "percentile": 0.03974,
-            "score": 0.00146
+            "percentile": 0.03493,
+            "score": 0.0014
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5668",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-08-11T23:21:33Z",
           "module": "github.com/docker/docker",
@@ -6162,15 +6471,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-41567",
-            "percentile": 0.26656,
+            "percentile": 0.26529,
             "score": 0.00318
           },
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "",
           "id": "GO-2026-5746",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-07-23T17:09:44Z",
           "module": "github.com/docker/docker",
@@ -6179,14 +6488,37 @@
           "version": "v28.5.2+incompatible"
         },
         {
+          "aliases": [
+            "CVE-2026-92542",
+            "GHSA-6m9p-4h64-m6vh"
+          ],
+          "epss": {
+            "cve": "CVE-2026-92542",
+            "percentile": 0.00039,
+            "score": 0.00068
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fixed_version": "",
+          "id": "GO-2026-7067",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "level": "module",
+          "modified": "2026-12-09T23:04:42Z",
+          "module": "github.com/docker/docker",
+          "published": "2026-12-09T23:04:42Z",
+          "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker",
+          "version": "v28.5.2+incompatible"
+        },
+        {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-12-05T12:00:22Z",
+          "epss_date": "2026-12-12T12:00:23Z",
           "fixed_version": "v1.5.1-0.20261109144041-2f5b9637ea84",
           "id": "GO-2026-6911",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.04",
+          "kev_snapshot": "2026.12.11",
           "level": "module",
           "modified": "2026-11-23T20:03:37Z",
           "module": "github.com/mark3labs/mcp-go",
@@ -6221,11 +6553,11 @@
     ],
     "name": "kubescape",
     "osv": {
-      "advisories": 14,
+      "advisories": 16,
       "available": true,
-      "confirmed": 12,
+      "confirmed": 14,
       "coverage": {
-        "confirmed": 12,
+        "confirmed": 14,
         "not reported": 2
       },
       "osv_only": [
@@ -6264,7 +6596,7 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-06T05:54:19+00:00",
+      "queried_at": "2026-12-13T05:53:58+00:00",
       "states": {
         "not reported": 2
       }
@@ -6303,19 +6635,19 @@
     },
     "released_at": "2026-11-13T14:12:25Z",
     "repository": "kubescape/kubescape",
-    "sbom_sha256": "ac00ed6fd3f45bb8026bd596277d485f51f8bfbe2d6fb6370acad39f9ef10c19",
+    "sbom_sha256": "fbc81355da66fbe393360675087c2d4cd46ef8470755be7b47d2826b2ef2d992",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "46230827192"
+        "run_id": "47614935534"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
       "drift": {},
       "findings": [
-        "0 version changes among 680 shared packages \u2014 no actual upgrades",
-        "Core system packages stable: golang (643), github (36) unchanged"
+        "No version changes among 680 shared packages",
+        "Unchanged package types: golang (643), github (36)"
       ],
       "occurrences": {
         "added": [],
@@ -6351,18 +6683,13 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "684c26dea52f3ee981324a44a58400b3b832602b8613353f4f437e106d5f9766",
+      "previous_sbom_sha256": "ac00ed6fd3f45bb8026bd596277d485f51f8bfbe2d6fb6370acad39f9ef10c19",
       "removed": 0,
-      "sbom_sha256": "ac00ed6fd3f45bb8026bd596277d485f51f8bfbe2d6fb6370acad39f9ef10c19"
+      "sbom_sha256": "fbc81355da66fbe393360675087c2d4cd46ef8470755be7b47d2826b2ef2d992"
     },
-    "scanned_at": "2026-12-06T05:54:15+00:00",
+    "scanned_at": "2026-12-13T05:53:54+00:00",
     "scorecard": {
       "checks": [
-        {
-          "name": "Fuzzing",
-          "reason": "project is not fuzzed",
-          "score": 0
-        },
         {
           "name": "SAST",
           "reason": "SAST tool is not run on all commits -- score normalized to 0",
@@ -6429,13 +6756,18 @@
           "score": 10
         },
         {
+          "name": "Fuzzing",
+          "reason": "project is fuzzed",
+          "score": 10
+        },
+        {
           "name": "License",
           "reason": "license file detected",
           "score": 10
         },
         {
           "name": "Maintained",
-          "reason": "30 commit(s) and 3 issue activity found in the last 90 days -- score normalized to 10",
+          "reason": "30 commit(s) and 1 issue activity found in the last 90 days -- score normalized to 10",
           "score": 10
         },
         {
@@ -6449,8 +6781,8 @@
           "score": 10
         }
       ],
-      "date": "2026-12-05",
-      "score": 7.6,
+      "date": "2026-12-12",
+      "score": 8,
       "source": "openssf-api",
       "version": "v5.7.0"
     },
@@ -6459,14 +6791,14 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-8r27-mm5g-38ww",
-        "in_binary": "vulnerable code not in binary",
+        "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6475,7 +6807,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-01T01:45:03.937742305Z",
+        "osv_modified": "2026-12-10T22:11:15.391396941Z",
         "osv_published": "2026-12-01T01:27:06Z",
         "package": "github.com/blakesmith/ar",
         "purl": "pkg:golang/github.com/blakesmith/ar@v0.0.0-20190502131153-809d4375e1fb",
@@ -6491,10 +6823,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-95839",
-          "percentile": 0.42779,
+          "percentile": 0.42853,
           "score": 0.00476
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.4.2"
@@ -6503,7 +6835,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6528,17 +6860,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-42306",
-          "percentile": 0.03293,
-          "score": 0.00137
+          "percentile": 0.02883,
+          "score": 0.00132
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-rg2x-37c3-w2rh",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6563,17 +6895,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-41567",
-          "percentile": 0.26656,
+          "percentile": 0.26529,
           "score": 0.00318
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-x86f-5xw2-fm2r",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6599,17 +6931,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-34040",
-          "percentile": 0.9562,
-          "score": 0.096
+          "percentile": 0.96147,
+          "score": 0.11031
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "unknown",
         "fixed_in": [],
         "id": "GO-2026-4887",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6634,17 +6966,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-85747",
-          "percentile": 0.12961,
+          "percentile": 0.12805,
           "score": 0.00218
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-685w-q87j-wqw3",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6672,14 +7004,14 @@
           "percentile": 0.00039,
           "score": 0.00068
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-6m9p-4h64-m6vh",
-        "in_binary": "vulnerable code not in binary",
+        "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6688,7 +7020,7 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-03T01:30:03.251997912Z",
+        "osv_modified": "2026-12-10T22:10:38.130362232Z",
         "osv_published": "2026-12-03T01:24:21Z",
         "package": "github.com/docker/docker",
         "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
@@ -6704,17 +7036,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-33997",
-          "percentile": 0.40873,
+          "percentile": 0.40901,
           "score": 0.0045
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-pxq6-2prw-chj9",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6739,17 +7071,17 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-41568",
-          "percentile": 0.03974,
-          "score": 0.00146
+          "percentile": 0.03493,
+          "score": 0.0014
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-vp62-88p7-qqf5",
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6772,10 +7104,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-19585",
-          "percentile": 0.11482,
+          "percentile": 0.11306,
           "score": 0.00208
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.8.10",
@@ -6785,7 +7117,7 @@
         "in_binary": "vulnerable code not in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6811,10 +7143,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-88922",
-          "percentile": 0.00335,
+          "percentile": 0.00347,
           "score": 0.00086
         },
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.8.9",
@@ -6824,7 +7156,7 @@
         "in_binary": "vulnerable code not in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6849,14 +7181,14 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "unknown",
         "fixed_in": [],
         "id": "GO-2026-6905",
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6878,14 +7210,14 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "unknown",
         "fixed_in": [],
         "id": "GO-2026-6225",
         "in_binary": "package in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6907,7 +7239,7 @@
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-05T12:00:22Z",
+        "epss_date": "2026-12-12T12:00:23Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.5.1-0.20261109144041-2f5b9637ea84"
@@ -6916,7 +7248,7 @@
         "in_binary": "module in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.04",
+        "kev_snapshot": "2026.12.11",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -6933,6 +7265,80 @@
         "summary": "In github.com/mark3labs/mcp-go/client/transport, NewStreamableHTTP, NewSSE, and NewOAuthHandler construct default http.Client instances with a nil CheckRedirect policy when no custom HTTP client (WithHTTPBasicClient, WithHTTPClient, or OAuthConfig.HTTPClient) is supplied. Additionally, SSE.handleSSE",
         "url": "https://github.com/mark3labs/mcp-go/commit/2f5b9637ea843f918889293b8d08d600e13b18e2",
         "version": "v1.4.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-97044"
+        ],
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-97044",
+          "percentile": 0.36092,
+          "score": 0.00398
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.64.0"
+        ],
+        "id": "GO-2026-7051",
+        "in_binary": "vulnerable code in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "go.mod",
+        "locations": [
+          "go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-10T22:00:15.016958313Z",
+        "osv_published": "2026-12-08T23:02:11Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.62.0",
+        "severity": "Unknown",
+        "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+        "url": "https://go.dev/cl/851666",
+        "version": "v0.62.0"
+      },
+      {
+        "aliases": [
+          "CVE-2026-97047"
+        ],
+        "ecosystem": "golang",
+        "epss": {
+          "cve": "CVE-2026-97047",
+          "percentile": 0.36092,
+          "score": 0.00398
+        },
+        "epss_date": "2026-12-12T12:00:23Z",
+        "fix_state": "fixed",
+        "fixed_in": [
+          "0.64.0"
+        ],
+        "id": "GO-2026-7052",
+        "in_binary": "package in binary",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.11",
+        "location": "go.mod",
+        "locations": [
+          "go.mod"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-10T22:00:10.303806871Z",
+        "osv_published": "2026-12-08T23:02:11Z",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@v0.62.0",
+        "severity": "Unknown",
+        "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+        "url": "https://go.dev/cl/862201",
+        "version": "v0.62.0"
       }
     ],
     "workflow_audit": {
@@ -7021,5 +7427,5 @@
       ]
     }
   },
-  "updated": "2026-12-06"
+  "updated": "2026-12-13"
 }

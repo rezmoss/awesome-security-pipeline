@@ -366,6 +366,66 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "46a9917e47e71def5fdbc4e95f8b63185f80a64a",
+      "date": "2026-12-13",
+      "dependencies": 7,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "v1.63.0",
+      "release_changed": true,
+      "release_evidence": null,
+      "release_integrity": "no-linux-binary",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 6.1,
+      "scorecard_date": "2026-12-13",
+      "scorecard_note": null,
+      "scorecard_source": "scorecard-cli",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 27,
+        "Low": 0,
+        "Medium": 0,
+        "files": 6
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -375,12 +435,12 @@
       "added": [],
       "added_detail": [],
       "advisory_state": "ok",
-      "any": false,
+      "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "46230827192",
-        "sbom_sha256": "16a6d3ac4dacfb1fc9ab85a80a07b09ff96d3291c30e00778492f4807637bed2"
+        "run_id": "47614935534",
+        "sbom_sha256": "48fe3141cb9731c6303358dc1a34fd3191914b1ce50c04dd23416f1239872598"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -405,11 +465,15 @@
       "new_severe": 0,
       "new_vulnerabilities": [],
       "previous_ref": "v1.61.0",
-      "release_changed": false,
+      "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
+      "scorecard": {
+        "from": 6.2,
+        "to": 6.1
+      },
       "still_affected_version_changed": [],
       "unknown_direction": [],
       "upgraded": [],
@@ -418,7 +482,7 @@
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "720c5cc3d59094baee65a6f5648c111524545061",
+    "commit": "46a9917e47e71def5fdbc4e95f8b63185f80a64a",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -436,15 +500,18 @@
         },
         "cisa": {
           "failed_checks": [
-            "Software Producer",
+            "Component Producer",
             "Dependency Relationship",
-            "License Information",
-            "Component Hash",
-            "SBOM Author"
+            "Component License",
+            "Component Hash Value",
+            "Component Hash Algorithm",
+            "SBOM Author",
+            "SBOM Author Signature",
+            "SBOM Generation Context"
           ],
-          "passed": 5,
-          "score": 50,
-          "total": 10
+          "passed": 9,
+          "score": 52,
+          "total": 17
         },
         "ntia": {
           "failed_checks": [
@@ -540,10 +607,10 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-06T05:52:40+00:00",
+      "queried_at": "2026-12-13T05:53:00+00:00",
       "states": {}
     },
-    "ref": "v1.61.0",
+    "ref": "v1.63.0",
     "ref_kind": "release",
     "release_integrity": {
       "assets": 3,
@@ -554,23 +621,25 @@
       "signatures_published": false,
       "verdict": "no-linux-binary"
     },
-    "released_at": "2026-11-19T22:46:01Z",
+    "released_at": "2026-12-10T20:53:18Z",
     "repository": "aws-cloudformation/cfn-lint",
-    "sbom_sha256": "48fe3141cb9731c6303358dc1a34fd3191914b1ce50c04dd23416f1239872598",
+    "sbom_sha256": "14de6a024467d6fbc9a31f8a9d3e0aa119df785b54e29dba4ef8e05075cdc200",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "46230827192"
+        "run_id": "47614935534"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
       "drift": {},
       "findings": [
-        "0 version changes among 19 shared packages \u2014 no actual upgrades",
+        "Scanned aws-cloudformation/cfn-lint changed: v1.61.0 \u2192 v1.63.0",
+        "No version changes among 19 shared packages",
         "Integrity drift checked only 0 of 19 same-version packages; the rest carry no comparable digest",
-        "Core system packages stable: github (19) unchanged"
+        "Unchanged package types: github (19)"
       ],
+      "html": "sbomlyze-diff.html",
       "occurrences": {
         "added": [],
         "digest_coverage": {
@@ -599,15 +668,19 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": null,
+        "source_change": {
+          "from": "v1.61.0",
+          "name": "aws-cloudformation/cfn-lint",
+          "to": "v1.63.0"
+        },
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "16a6d3ac4dacfb1fc9ab85a80a07b09ff96d3291c30e00778492f4807637bed2",
+      "previous_sbom_sha256": "48fe3141cb9731c6303358dc1a34fd3191914b1ce50c04dd23416f1239872598",
       "removed": 0,
-      "sbom_sha256": "48fe3141cb9731c6303358dc1a34fd3191914b1ce50c04dd23416f1239872598"
+      "sbom_sha256": "14de6a024467d6fbc9a31f8a9d3e0aa119df785b54e29dba4ef8e05075cdc200"
     },
-    "scanned_at": "2026-12-06T05:52:37+00:00",
+    "scanned_at": "2026-12-13T05:52:57+00:00",
     "scorecard": {
       "checks": [
         {
@@ -647,17 +720,17 @@
         },
         {
           "name": "Code-Review",
-          "reason": "Found 21/28 approved changesets -- score normalized to 7",
-          "score": 7
+          "reason": "Found 19/28 approved changesets -- score normalized to 6",
+          "score": 6
+        },
+        {
+          "name": "CI-Tests",
+          "reason": "29 out of 30 merged PRs checked by a CI test -- score normalized to 9",
+          "score": 9
         },
         {
           "name": "Binary-Artifacts",
           "reason": "no binaries found in the repo",
-          "score": 10
-        },
-        {
-          "name": "CI-Tests",
-          "reason": "30 out of 30 merged PRs checked by a CI test -- score normalized to 10",
           "score": 10
         },
         {
@@ -701,8 +774,8 @@
           "score": 10
         }
       ],
-      "date": "2026-12-06",
-      "score": 6.2,
+      "date": "2026-12-13",
+      "score": 6.1,
       "source": "scorecard-cli",
       "version": "v5.7.0"
     },
@@ -993,5 +1066,5 @@
       ]
     }
   },
-  "updated": "2026-12-06"
+  "updated": "2026-12-13"
 }
