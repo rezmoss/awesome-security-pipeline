@@ -9,6 +9,7 @@ manual correction. Also writes CSV exports, Atom feeds, and shields.io badge end
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import pathlib
@@ -122,6 +123,46 @@ def load_json(path: pathlib.Path) -> Any:
 
 def project_path(repository: str) -> str:
     return f"projects/{repository}/"
+
+
+def file_change_commits(stored: dict[str, Any]) -> tuple[str, str] | None:
+    """The previous and current scanned commits behind this week's file changes, when both are known and differ."""
+    project, history = stored.get("latest") or {}, stored.get("history") or []
+    if project.get("stale") or len(history) < 2:
+        return None
+    before, after = history[-2].get("commit"), history[-1].get("commit")
+    if not before or not after or before == after or after != project.get("commit"):
+        return None
+    return before, after
+
+
+def file_change_links(repository: str, commits: tuple[str, str], path: str) -> str:
+    """GitHub links for one changed file: its diff within the two-commit comparison, and the file at each commit."""
+    before, after = commits
+    base = f"https://github.com/{repository}"
+    quoted = urllib.parse.quote(path.lstrip("/"))
+    digest = hashlib.sha256(path.lstrip("/").encode("utf-8")).hexdigest()
+    return (f'<a href="{esc(base)}/compare/{esc(before)}...{esc(after)}#diff-{digest}">diff</a> · '
+            f'<a href="{esc(base)}/blob/{esc(before)}/{quoted}">before</a> · '
+            f'<a href="{esc(base)}/blob/{esc(after)}/{quoted}">after</a>')
+
+
+def link_sbomlyze_file_changes(page: str, repository: str, commits: tuple[str, str], paths: list[str]) -> str:
+    """Add GitHub links to each row of the File Changes table in sbomlyze's HTML diff; other content is unchanged."""
+    start = page.find("File Changes (")
+    end = page.find("</table>", start)
+    if start < 0 or end < 0:
+        return page
+    known = {path.lstrip("/") for path in paths}
+
+    def row(match: re.Match[str]) -> str:
+        path = html.unescape(match.group(1)).strip().lstrip("/")
+        if path not in known:
+            return match.group(0)
+        return (f'{match.group(0)[:-5]} <span style="font-size:.85em;white-space:nowrap">'
+                f'({file_change_links(repository, commits, path)})</span></td>')
+
+    return page[:start] + re.sub(r"<td>([^<]+)</td>", row, page[start:end]) + page[end:]
 
 
 # Weeks dated before this were published without the catalog-changes panel and are rendered as they were.
@@ -1115,7 +1156,7 @@ class ReportSite:
         parts.append(f'<div class="cards">{"".join(cards)}</div>')
         if change and not change.get("baseline"):
             parts.append(self.method_change_notice(self.latest and self.latest["date"], "../../../"))
-        parts.append(self.project_changes(change))
+        parts.append(self.project_changes(change, repository, None if retired else file_change_commits(stored)))
         parts.append(self.project_vulnerabilities(project))
         parts.append(sections.osv_section(project.get("osv"), project.get("osv_api")))
         binary_only = {(item["id"], item["package"]): item for item in exports.binary_matches(project)}
@@ -1168,7 +1209,7 @@ class ReportSite:
         self.project_feed(repository, stored)
 
     @staticmethod
-    def project_changes(change: dict[str, Any]) -> str:
+    def project_changes(change: dict[str, Any], repository: str = "", commits: tuple[str, str] | None = None) -> str:
         if not change or change.get("baseline"):
             return '<h2 id="changes">Changes since last week</h2><p>First scan; changes appear from next week.</p>'
         if change.get("scan_failed"):
@@ -1253,10 +1294,14 @@ class ReportSite:
                 f"<li><code>{esc(item['package'])}</code>{versions_text(item)}: {esc(', '.join(item['from']) or 'none')} → {esc(', '.join(item['to']) or 'none')}</li>"
                 for item in change["license_changes"]) + "</ul>")
         if change.get("file_changes"):
+            listed = ("<ul>" + "".join(f"<li><code>{esc(path)}</code> <span class=\"small\">({file_change_links(repository, commits, path)})</span></li>"
+                                       for path in change["file_changes"]) + "</ul>"
+                      if commits else "<p>" + ", ".join(f"<code>{esc(path)}</code>" for path in change["file_changes"]) + "</p>")
             parts.append(f"<h3>Manifest and workflow files changed ({len(change['file_changes'])})</h3>"
                          '<p class="small">The content of these files differs from last week. This is expected with a new release and is not '
-                         "a package integrity problem; workflow edits can still matter for security.</p><p>"
-                         + ", ".join(f"<code>{esc(path)}</code>" for path in change["file_changes"]) + "</p>")
+                         "a package integrity problem; workflow edits can still matter for security."
+                         + (f" <em>diff</em> opens GitHub's comparison of <code>{esc(commits[0][:12])}</code> and <code>{esc(commits[1][:12])}</code> "
+                            "at that file." if commits else "") + "</p>" + listed)
         if change.get("integrity_drift"):
             details = change.get("integrity_changes") or []
             parts.append(f'<p class="warn">sbomlyze found {change["integrity_drift"]} package(s) whose hash changed without a version change'
@@ -1951,6 +1996,13 @@ class ReportSite:
                 for name in ("sbom.cdx.json", "grype.json", "sbomlyze-diff.html"):
                     if (summary.parent / name).is_file():
                         shutil.copyfile(summary.parent / name, target / name)
+                stored = self.projects[repository]
+                commits = file_change_commits(stored)
+                paths = ((stored["latest"].get("changes") or {}).get("file_changes")) or []
+                page = target / "sbomlyze-diff.html"
+                if commits and paths and page.is_file():
+                    page.write_text(link_sbomlyze_file_changes(page.read_text(encoding="utf-8"), repository, commits, paths),
+                                    encoding="utf-8")
 
     def build(self) -> None:
         self.assets()

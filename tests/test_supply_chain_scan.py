@@ -1124,5 +1124,31 @@ class CatalogChangesTest(unittest.TestCase):
                          [("a/one", "repository archived upstream; moved to Legacy")])
 
 
+class FileChangeLinksTest(unittest.TestCase):
+    STORED = {"latest": {"commit": "bbb"}, "history": [{"date": "2026-12-06", "commit": "aaa"}, {"date": "2026-12-13", "commit": "bbb"}]}
+
+    def test_commits_come_from_the_last_two_weeks(self):
+        self.assertEqual(build_site.file_change_commits(self.STORED), ("aaa", "bbb"))
+        self.assertIsNone(build_site.file_change_commits(dict(self.STORED, latest={"commit": "bbb", "stale": True})))
+        self.assertIsNone(build_site.file_change_commits({"latest": {"commit": "bbb"}, "history": self.STORED["history"][1:]}))
+
+    def test_links_point_at_one_file(self):
+        path = ".github/workflows/build-and-release.yml"
+        links = build_site.file_change_links("o/r", ("aaa", "bbb"), "/" + path)
+        digest = "20e0e050358c0425896e7b9edb659fec4ed949bb350a35841c0d616e1971cc6b"  # sha256 of the path: GitHub's diff anchor
+        self.assertIn(f"https://github.com/o/r/compare/aaa...bbb#diff-{digest}", links)
+        self.assertIn(f"https://github.com/o/r/blob/aaa/{path}", links)
+        self.assertIn(f"https://github.com/o/r/blob/bbb/{path}", links)
+
+    def test_only_listed_file_rows_of_the_sbomlyze_page_change(self):
+        page = ("<table><tr><td>/go.mod</td></tr></table><summary>📄 File Changes (1, not package drift)</summary>"
+                "<table><tr><th>Path</th></tr><tr><td>/go.mod</td></tr><tr><td>/other</td></tr></table>")
+        result = build_site.link_sbomlyze_file_changes(page, "o/r", ("aaa", "bbb"), ["go.mod"])
+        self.assertTrue(result.startswith("<table><tr><td>/go.mod</td></tr></table>"))
+        self.assertIn("<td>/go.mod <span", result)
+        self.assertIn("<td>/other</td>", result)
+        self.assertEqual(build_site.link_sbomlyze_file_changes("<p>no changes</p>", "o/r", ("aaa", "bbb"), ["go.mod"]), "<p>no changes</p>")
+
+
 if __name__ == "__main__":
     unittest.main()
