@@ -1124,6 +1124,23 @@ class CatalogChangesTest(unittest.TestCase):
                          [("a/one", "repository archived upstream; moved to Legacy")])
 
 
+class SbomlyzeReportTest(unittest.TestCase):
+    def test_the_html_report_is_kept_when_nothing_changed(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = pathlib.Path(temporary.name)
+        sbom = root / "sbom.cdx.json"
+        sbom.write_text("{}")
+        binary = root / "sbomlyze"
+        binary.write_text('#!/bin/sh\ncase "$*" in *--json*) echo \'{"diff": {"digest_coverage": {}}}\';; '
+                          '*) echo "<html>no changes</html>";; esac\n')
+        binary.chmod(0o755)
+        summary = scan.sbomlyze_diff(str(binary), sbom, sbom, root / "out" / "sbomlyze-diff.html")
+        self.assertEqual((summary["added"], summary["removed"], summary["changed"]), (0, 0, 0))
+        self.assertEqual(summary["html"], "sbomlyze-diff.html")
+        self.assertIn("no changes", (root / "out" / "sbomlyze-diff.html").read_text())
+
+
 class FileChangeLinksTest(unittest.TestCase):
     STORED = {"latest": {"commit": "bbb"}, "history": [{"date": "2026-12-06", "commit": "aaa"}, {"date": "2026-12-13", "commit": "bbb"}]}
 
