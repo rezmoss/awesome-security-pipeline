@@ -124,6 +124,38 @@ def project_path(repository: str) -> str:
     return f"projects/{repository}/"
 
 
+# Weeks dated before this were published without the catalog-changes panel and are rendered as they were.
+CATALOG_CHANGES_FROM = "2026-12-14"
+
+
+def removal_reason(tool: dict[str, Any] | None, date: str) -> str:
+    """Why a project scanned last week is not in the week `date`, from its tools/ file."""
+    if tool is None:
+        return "removed from the catalog"
+    automated = tool.get("automated") or {}
+    status, changed = automated.get("status"), str(automated.get("status_changed") or "")
+    if automated.get("section", "active") != "active" and (not changed or changed <= date):
+        if status == "archived":
+            return "repository archived upstream; moved to Legacy"
+        if status == "unmaintained":
+            last = automated.get("last_commit")
+            return "no commit for over 12 months" + (f" (last commit {last})" if last else "") + "; moved to Legacy"
+    return "left the active catalog"
+
+
+def catalog_changes(previous: list[dict[str, Any]], current: list[dict[str, Any]], earlier: set[str],
+                    tools: dict[str, dict[str, Any]], date: str) -> tuple[list[tuple[dict[str, Any], str]], list[tuple[dict[str, Any], str]]]:
+    """Projects added to and removed from the scan since the previous week, each with a short reason.
+    `earlier` holds the repositories of weeks before the previous one; `tools` is keyed by lowercased repository."""
+    before = {entry["repository"]: entry for entry in previous}
+    after = {entry["repository"]: entry for entry in current}
+    added = [(after[name], "back in the active catalog" if name in earlier else "added to the catalog")
+             for name in sorted(set(after) - set(before), key=str.lower)]
+    removed = [(before[name], removal_reason(tools.get(name.lower()), date))
+               for name in sorted(set(before) - set(after), key=str.lower)]
+    return added, removed
+
+
 def anchor(*parts: Any) -> str:
     """A stable fragment id, for example adv-ghsa-xxxx-golang-org-x-net."""
     return re.sub(r"[^a-z0-9]+", "-", "-".join(str(part) for part in parts).lower()).strip("-")
@@ -374,6 +406,10 @@ class ReportSite:
         self.previous_rows = ({row["repository"]: row for row in self.runs[-2].get("projects") or []}
                               if len(self.runs) > 1 else {})
         self.triage = self.latest_triage()
+        self.catalog_tools = {
+            str((tool.get("listing") or {}).get("repository") or "").lower(): tool
+            for tool in catalog.load_tools(args.tools).values()
+        } if args.tools.is_dir() else {}
         self.superseded = {
             path.relative_to(data).as_posix(): load_json(path) for path in sorted((data / "runs" / "superseded").glob("*/*.json"))
         } if data and (data / "runs" / "superseded").is_dir() else {}
@@ -387,6 +423,32 @@ class ReportSite:
         previous = dates[dates.index(date) - 1]
         return next((entry for entry in self.corrections.get("method_changes") or []
                      if previous < entry.get("date", "") <= date), None)
+
+    def catalog_changes_notice(self, date: str, root: str) -> str:
+        """Which projects joined or left the scan this week, and why; shown at the top of each week's report."""
+        dates = [run["date"] for run in self.runs]
+        if date < CATALOG_CHANGES_FROM or date not in dates or dates.index(date) == 0:
+            return ""
+        position = dates.index(date)
+        earlier = {entry["repository"] for run in self.runs[:position - 1] for entry in run.get("projects") or []}
+        added, removed = catalog_changes(self.runs[position - 1].get("projects") or [], self.runs[position].get("projects") or [],
+                                         earlier, self.catalog_tools, date)
+        count = len(self.runs[position].get("projects") or [])
+        if not added and not removed:
+            return (f'<p class="note" id="catalog-changes"><strong>Projects this week:</strong> none added or removed; '
+                    f'{count} scanned, the same as the previous week.</p>')
+
+        def item(entry: dict[str, Any], label: str, reason: str) -> str:
+            name = esc(entry.get("name") or entry["repository"])
+            return (f'<li>{label} <a href="{root}{esc(project_path(entry["repository"]))}index.html">{name}</a> '
+                    f'<span class="small">({esc(entry["repository"])})</span>: {esc(reason)}</li>')
+
+        items = [item(entry, "Added", reason) for entry, reason in added] + [item(entry, "Removed", reason) for entry, reason in removed]
+        return (f'<div class="note" id="catalog-changes"><strong>Projects this week:</strong> {len(added)} added, {len(removed)} removed; '
+                f'{count} scanned (previous week {len(self.runs[position - 1].get("projects") or [])}).'
+                f'<ul>{"".join(items)}</ul>'
+                '<p class="small">Tools with no commit for over 12 months, or archived upstream, move to the catalog\'s Legacy '
+                'section and are no longer scanned; their last report stays available. They return when active again.</p></div>')
 
     def method_change_notice(self, date: str | None, root: str) -> str:
         entry = self.method_change(date)
@@ -863,7 +925,8 @@ class ReportSite:
                 f'<p class="meta">Week of {esc(run["date"])} · <a href="#how-it-works">How this report is made</a> · '
                 f'<a href="data/runs/{esc(run["date"])}.json">JSON</a> · <a href="data/projects.csv">CSV</a> · '
                 '<a href="feed.xml">Atom feed</a></p>'
-                '<div class="cards">'
+                + self.catalog_changes_notice(run["date"], "")
+                + '<div class="cards">'
                 f'<div class="card"><div class="big">{len(entries)}</div><div class="small">projects scanned, {sum(item.get("dependencies") or 0 for item in entries)} declared dependencies{delta["projects"]}</div></div>'
                 f'<div class="card"><div class="big">{totals["Critical"]} / {totals["High"]}</div><div class="small">critical / high matches in {with_findings} projects '
                 f'({len(serious)} distinct <a href="advisories/index.html">advisories</a>; {sum(totals.values())} matches of any severity){delta["severe"]}</div></div>'
@@ -1659,6 +1722,7 @@ class ReportSite:
                 f"<h1>Supply-chain report: week of {esc(run['date'])}</h1>"
                 f'<p class="meta">{self.tools_line(run)} · <a href="../../data/runs/{esc(run["date"])}.json">JSON</a>'
                 + (f" · raw evidence: {release}" if release else "") + "</p>"
+                + self.catalog_changes_notice(run["date"], "../../")
                 + self.project_table(entries, depth=2)
             )
             self.write(f"history/{run['date']}/index.html", self.page(

@@ -1099,5 +1099,30 @@ class SupplyChainScanTest(unittest.TestCase):
                 self.assertTrue(meta.get("added") and meta.get("pr"), f"{path.name} has an undocumented catalog exception")
 
 
+class CatalogChangesTest(unittest.TestCase):
+    def test_removal_reasons_come_from_the_tool_status(self):
+        legacy = {"section": "legacy", "status_changed": "2026-11-15"}
+        archived = {"automated": dict(legacy, status="archived")}
+        unmaintained = {"automated": dict(legacy, status="unmaintained", last_commit="2025-11-12")}
+        self.assertIn("archived upstream", build_site.removal_reason(archived, "2026-11-15"))
+        self.assertIn("last commit 2025-11-12", build_site.removal_reason(unmaintained, "2026-11-15"))
+        self.assertEqual(build_site.removal_reason(None, "2026-11-15"), "removed from the catalog")
+        # Back to active since, or reclassified after that week: no specific reason is claimed.
+        self.assertEqual(build_site.removal_reason({"automated": {"section": "active", "status": "active"}}, "2026-11-15"),
+                         "left the active catalog")
+        self.assertEqual(build_site.removal_reason(archived, "2026-11-08"), "left the active catalog")
+
+    def test_added_and_removed_projects_between_weeks(self):
+        previous = [{"repository": "a/one", "name": "one"}, {"repository": "b/two", "name": "two"}]
+        current = [{"repository": "b/two", "name": "two"}, {"repository": "c/three", "name": "three"},
+                   {"repository": "d/four", "name": "four"}]
+        tools = {"a/one": {"automated": {"section": "legacy", "status": "archived", "status_changed": "2026-12-20"}}}
+        added, removed = build_site.catalog_changes(previous, current, {"d/four"}, tools, "2026-12-20")
+        self.assertEqual([(entry["repository"], reason) for entry, reason in added],
+                         [("c/three", "added to the catalog"), ("d/four", "back in the active catalog")])
+        self.assertEqual([(entry["repository"], reason) for entry, reason in removed],
+                         [("a/one", "repository archived upstream; moved to Legacy")])
+
+
 if __name__ == "__main__":
     unittest.main()
