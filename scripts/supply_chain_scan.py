@@ -476,14 +476,14 @@ def sbomlyze_diff(binary: str, previous: pathlib.Path, current: pathlib.Path, ht
         summary["contract"] = "sbomlyze-diff-0.7" if "digest_coverage" in diff or not sbomlyze_change(diff) else "unsupported"
         if summary["contract"] != "unsupported":
             summary["occurrences"] = sbomlyze_occurrences(diff, aliases_before or {}, aliases_after or {})
-        if sbomlyze_change(diff):
-            page = run([binary, "previous.cdx.json", "current.cdx.json", "--format", "html", "--no-pager"], cwd=work)
-            if page.returncode in (0, 1) and page.stdout.strip():
-                html_target.parent.mkdir(parents=True, exist_ok=True)
-                html_target.write_text(page.stdout, encoding="utf-8")
-                summary["html"] = html_target.name
-            else:
-                summary["html_error"] = f"sbomlyze --format html exited with {page.returncode}"
+        # The HTML report is kept even when nothing changed, so readers can see the unchanged comparison for themselves.
+        page = run([binary, "previous.cdx.json", "current.cdx.json", "--format", "html", "--no-pager"], cwd=work)
+        if page.returncode in (0, 1) and page.stdout.strip():
+            html_target.parent.mkdir(parents=True, exist_ok=True)
+            html_target.write_text(page.stdout, encoding="utf-8")
+            summary["html"] = html_target.name
+        else:
+            summary["html_error"] = f"sbomlyze --format html exited with {page.returncode}"
         return summary
 
 
