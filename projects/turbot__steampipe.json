@@ -484,6 +484,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "6017253aec592b3706b4151c986d603d0aba8e44",
+      "date": "2026-12-20",
+      "dependencies": 224,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 2,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.26.11",
+      "in_binary": {
+        "dependencies": 4,
+        "records": 9,
+        "stdlib": 5,
+        "total": 7
+      },
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 2,
+      "osv_only": 2,
+      "ref": "v2.6.0",
+      "release_changed": false,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": true,
+        "signature": null
+      },
+      "release_integrity": "immutable",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 6.4,
+      "scorecard_date": "2026-12-14",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 2,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 1,
+      "workflow": {
+        "High": 4,
+        "Low": 7,
+        "Medium": 1,
+        "files": 8
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -493,38 +563,29 @@
       "added": [],
       "added_detail": [],
       "advisory_state": "ok",
-      "any": true,
+      "any": false,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "47614935534",
-        "sbom_sha256": "b181823d147e24a52d004be80dbee9a51f5f05959b097af8a067be9607d49cbd"
+        "run_id": "49073617220",
+        "sbom_sha256": "58a4ab8d237b39454fdc67d90e29df2ca88b06d11ced61cf5b81dceff7d8891a"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 208
+          "go-h1": 210
         },
-        "comparable": 208,
+        "comparable": 210,
         "disjoint_kinds": 0,
         "packages_total": 227,
-        "same_version_pairs": 225
+        "same_version_pairs": 227
       },
-      "distinct_version_changes": 2,
+      "distinct_version_changes": null,
       "downgraded": [],
-      "file_changes": [
-        ".github/workflows/12-test-post-release-linux-distros.yaml",
-        "go.mod"
-      ],
-      "in_binary_new": [
-        "GO-2026-7037",
-        "GO-2026-7039",
-        "GO-2026-7049",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ],
+      "file_changes": [],
+      "in_binary_new": [],
       "in_binary_resolved": [],
       "integrity_changes": [],
       "integrity_drift": 0,
@@ -535,144 +596,19 @@
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 2,
+      "new_advisories": 0,
       "new_severe": 0,
-      "new_vulnerabilities": [
-        {
-          "aliases": [
-            "CVE-2026-97044"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-97044",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "0.64.0"
-          ],
-          "id": "GO-2026-7051",
-          "in_binary": "vulnerable code in binary",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-10T22:00:15.016958313Z",
-            "published": "2026-12-08T23:02:11Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-10T22:00:15.016958313Z",
-          "osv_published": "2026-12-08T23:02:11Z",
-          "package": "golang.org/x/net",
-          "purl": "pkg:golang/golang.org/x/net@v0.63.0",
-          "severity": "Unknown",
-          "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-          "url": "https://go.dev/cl/851666",
-          "version": "v0.63.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97047"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-97047",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "0.64.0"
-          ],
-          "id": "GO-2026-7052",
-          "in_binary": "vulnerable code in binary",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-10T22:00:10.303806871Z",
-            "published": "2026-12-08T23:02:11Z",
-            "reason": "unchanged version"
-          },
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-10T22:00:10.303806871Z",
-          "osv_published": "2026-12-08T23:02:11Z",
-          "package": "golang.org/x/net",
-          "purl": "pkg:golang/golang.org/x/net@v0.63.0",
-          "severity": "Unknown",
-          "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-          "url": "https://go.dev/cl/862201",
-          "version": "v0.63.0"
-        }
-      ],
-      "previous_ref": "v2.5.5",
-      "release_changed": true,
+      "new_vulnerabilities": [],
+      "previous_ref": "v2.6.0",
+      "release_changed": false,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v2.10.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/turbot/pipe-fittings/v2",
-          "to": "v2.12.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.0.0-20260326173411-f13124d16b98",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/turbot/terraform-components",
-          "to": "v0.1.0"
-        }
-      ],
-      "version_changes": [
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v2.10.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/turbot/pipe-fittings/v2",
-          "to": "v2.12.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.0.0-20260326173411-f13124d16b98",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/turbot/terraform-components",
-          "to": "v0.1.0"
-        }
-      ],
+      "upgraded": [],
+      "version_changes": [],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
@@ -2519,7 +2455,7 @@
       "asset": "steampipe_linux_amd64.tar.gz",
       "binary": "steampipe",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-12-11T21:51:05Z",
+      "db_last_modified": "2026-12-16T21:59:06Z",
       "findings": [
         {
           "aliases": [
@@ -2527,15 +2463,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97048",
-            "percentile": 0.34903,
-            "score": 0.00387
+            "percentile": 0.68355,
+            "score": 0.01142
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v1.26.12",
           "id": "GO-2026-7037",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "stdlib",
@@ -2549,15 +2485,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97049",
-            "percentile": 0.34903,
-            "score": 0.00387
+            "percentile": 0.64691,
+            "score": 0.01003
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v1.26.12",
           "id": "GO-2026-7039",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "stdlib",
@@ -2571,15 +2507,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97053",
-            "percentile": 0.33717,
-            "score": 0.00377
+            "percentile": 0.56061,
+            "score": 0.00731
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v1.26.12",
           "id": "GO-2026-7049",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "stdlib",
@@ -2593,15 +2529,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97044",
-            "percentile": 0.36092,
-            "score": 0.00398
+            "percentile": 0.72016,
+            "score": 0.01302
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v1.26.12",
           "id": "GO-2026-7051",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "stdlib",
@@ -2615,15 +2551,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97047",
-            "percentile": 0.36092,
-            "score": 0.00398
+            "percentile": 0.72016,
+            "score": 0.01302
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v1.26.12",
           "id": "GO-2026-7052",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "stdlib",
@@ -2638,15 +2574,15 @@
           ],
           "epss": {
             "cve": "CVE-2020-8912",
-            "percentile": 0.14716,
+            "percentile": 0.14524,
             "score": 0.00231
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "",
           "id": "GO-2022-0635",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2024-12-12T22:00:07Z",
           "module": "github.com/aws/aws-sdk-go",
@@ -2661,15 +2597,15 @@
           ],
           "epss": {
             "cve": "CVE-2020-8911",
-            "percentile": 0.30079,
+            "percentile": 0.29867,
             "score": 0.00346
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "",
           "id": "GO-2022-0646",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2024-12-13T15:52:31Z",
           "module": "github.com/aws/aws-sdk-go",
@@ -2683,15 +2619,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97044",
-            "percentile": 0.36092,
-            "score": 0.00398
+            "percentile": 0.72016,
+            "score": 0.01302
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v0.64.0",
           "id": "GO-2026-7051",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "golang.org/x/net",
@@ -2705,15 +2641,15 @@
           ],
           "epss": {
             "cve": "CVE-2026-97047",
-            "percentile": 0.36092,
-            "score": 0.00398
+            "percentile": 0.72016,
+            "score": 0.01302
           },
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "v0.64.0",
           "id": "GO-2026-7052",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-12-08T23:02:11Z",
           "module": "golang.org/x/net",
@@ -2788,7 +2724,7 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-13T05:54:55+00:00",
+      "queried_at": "2026-12-20T05:55:02+00:00",
       "states": {}
     },
     "ref": "v2.6.0",
@@ -2816,34 +2752,19 @@
     },
     "released_at": "2026-12-08T09:46:42Z",
     "repository": "turbot/steampipe",
-    "sbom_sha256": "58a4ab8d237b39454fdc67d90e29df2ca88b06d11ced61cf5b81dceff7d8891a",
+    "sbom_sha256": "2318b23a1327216847f4f0ca4c9ffbe8e14a46624a7655cb7ec4c836faa4f40e",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "47614935534"
+        "run_id": "49073617220"
       },
-      "changed": 2,
+      "changed": 0,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {
-        "distinct_version_changes": 2,
-        "downgrades": 0,
-        "file_changes": 2,
-        "integrity_drift": 0,
-        "license_changes": 0,
-        "metadata_drift": 0,
-        "owned_file_drift": 0,
-        "owned_files_changed": 0,
-        "unknown_direction": 0,
-        "upgrades": 2,
-        "version_drift": 2
-      },
+      "drift": {},
       "findings": [
-        "Scanned turbot/steampipe changed: v2.5.5 \u2192 v2.6.0",
-        "2 version upgrades (2 minor) among 227 shared packages",
-        "2 file entries changed content (not package integrity drift): /.github/workflows/12-test-post-release-linux-distros.yaml, /go.mod",
-        "Unchanged package types: github (15)",
-        "golang: 210 packages before and after (2 version changes)"
+        "No version changes among 227 shared packages",
+        "Unchanged package types: golang (210), github (15)"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
@@ -2852,23 +2773,14 @@
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 208
+            "go-h1": 210
           },
-          "comparable": 208,
+          "comparable": 210,
           "disjoint_kinds": 0,
           "packages_total": 227,
-          "same_version_pairs": 225
+          "same_version_pairs": 227
         },
-        "file_changes": [
-          {
-            "owners": [],
-            "path": ".github/workflows/12-test-post-release-linux-distros.yaml"
-          },
-          {
-            "owners": [],
-            "path": "go.mod"
-          }
-        ],
+        "file_changes": [],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -2885,38 +2797,15 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": {
-          "from": "v2.5.5",
-          "name": "turbot/steampipe",
-          "to": "v2.6.0"
-        },
-        "version_changes": [
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v2.10.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/turbot/pipe-fittings/v2",
-            "to": "v2.12.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.0.0-20260326173411-f13124d16b98",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/turbot/terraform-components",
-            "to": "v0.1.0"
-          }
-        ],
+        "source_change": null,
+        "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "b181823d147e24a52d004be80dbee9a51f5f05959b097af8a067be9607d49cbd",
+      "previous_sbom_sha256": "58a4ab8d237b39454fdc67d90e29df2ca88b06d11ced61cf5b81dceff7d8891a",
       "removed": 0,
-      "sbom_sha256": "58a4ab8d237b39454fdc67d90e29df2ca88b06d11ced61cf5b81dceff7d8891a"
+      "sbom_sha256": "2318b23a1327216847f4f0ca4c9ffbe8e14a46624a7655cb7ec4c836faa4f40e"
     },
-    "scanned_at": "2026-12-13T05:54:51+00:00",
+    "scanned_at": "2026-12-20T05:54:58+00:00",
     "scorecard": {
       "checks": [
         {
@@ -2936,8 +2825,8 @@
         },
         {
           "name": "Code-Review",
-          "reason": "Found 5/19 approved changesets -- score normalized to 2",
-          "score": 2
+          "reason": "Found 3/17 approved changesets -- score normalized to 1",
+          "score": 1
         },
         {
           "name": "Branch-Protection",
@@ -2951,8 +2840,8 @@
         },
         {
           "name": "SAST",
-          "reason": "SAST tool is not run on all commits -- score normalized to 7",
-          "score": 7
+          "reason": "SAST tool is not run on all commits -- score normalized to 6",
+          "score": 6
         },
         {
           "name": "Binary-Artifacts",
@@ -2971,7 +2860,7 @@
         },
         {
           "name": "Maintained",
-          "reason": "30 commit(s) and 16 issue activity found in the last 90 days -- score normalized to 10",
+          "reason": "30 commit(s) and 23 issue activity found in the last 90 days -- score normalized to 10",
           "score": 10
         },
         {
@@ -2990,8 +2879,8 @@
           "score": 10
         }
       ],
-      "date": "2026-11-30",
-      "score": 6.5,
+      "date": "2026-12-14",
+      "score": 6.4,
       "source": "openssf-api",
       "version": "v5.7.0"
     },
@@ -3003,10 +2892,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97044",
-          "percentile": 0.36092,
-          "score": 0.00398
+          "percentile": 0.72016,
+          "score": 0.01302
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.64.0"
@@ -3015,7 +2904,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -3024,11 +2913,11 @@
         "osv_coverage": {
           "state": "confirmed"
         },
-        "osv_modified": "2026-12-10T22:00:15.016958313Z",
+        "osv_modified": "2026-12-19T07:12:41.235282941Z",
         "osv_published": "2026-12-08T23:02:11Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.63.0",
-        "severity": "Unknown",
+        "severity": "High",
         "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
         "url": "https://go.dev/cl/851666",
         "version": "v0.63.0"
@@ -3040,10 +2929,10 @@
         "ecosystem": "golang",
         "epss": {
           "cve": "CVE-2026-97047",
-          "percentile": 0.36092,
-          "score": 0.00398
+          "percentile": 0.72016,
+          "score": 0.01302
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "0.64.0"
@@ -3052,7 +2941,7 @@
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -3065,7 +2954,7 @@
         "osv_published": "2026-12-08T23:02:11Z",
         "package": "golang.org/x/net",
         "purl": "pkg:golang/golang.org/x/net@v0.63.0",
-        "severity": "Unknown",
+        "severity": "High",
         "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
         "url": "https://go.dev/cl/862201",
         "version": "v0.63.0"
@@ -3197,5 +3086,5 @@
       ]
     }
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-20"
 }

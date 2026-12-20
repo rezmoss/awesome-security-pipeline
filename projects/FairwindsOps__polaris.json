@@ -484,6 +484,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "ba14907c86a7b64fedc2483e9ccbd038cb9dd45c",
+      "date": "2026-12-20",
+      "dependencies": 93,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 1,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.27.5",
+      "in_binary": {
+        "dependencies": 1,
+        "records": 1,
+        "stdlib": 0,
+        "total": 1
+      },
+      "in_binary_new": 0,
+      "in_binary_resolved": 8,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 1,
+      "osv_only": 0,
+      "ref": "v10.2.9",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": null,
+        "signature": "key-unchecked"
+      },
+      "release_integrity": "signed",
+      "removed": 1,
+      "resolved_advisories": 4,
+      "resolved_vulnerabilities": 4,
+      "scorecard": 4.6,
+      "scorecard_date": "2026-12-14",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 8,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 1
+      },
+      "vulnerable_packages": 1,
+      "workflow": {
+        "High": 5,
+        "Low": 1,
+        "Medium": 3,
+        "files": 3
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -497,27 +567,30 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "47614935534",
-        "sbom_sha256": "f28a409703fd73593189bbb93008610db54e4bbdc4428015f7a924f5a1c783d0"
+        "run_id": "49073617220",
+        "sbom_sha256": "b4e8ae1b1eac4f8b5c1e36a488c7633e82e440699af3ee97f395a40210eb5793"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 86
+          "go-h1": 81
         },
-        "comparable": 86,
+        "comparable": 81,
         "disjoint_kinds": 0,
-        "packages_total": 94,
-        "same_version_pairs": 90
+        "packages_total": 93,
+        "same_version_pairs": 85
       },
-      "distinct_version_changes": 4,
+      "distinct_version_changes": 8,
       "downgraded": [],
       "file_changes": [
         "go.mod"
       ],
-      "in_binary_new": [
+      "in_binary_new": [],
+      "in_binary_resolved": [
+        "GO-2026-6860",
+        "GO-2026-6866",
         "GO-2026-7037",
         "GO-2026-7038",
         "GO-2026-7039",
@@ -525,7 +598,6 @@
         "GO-2026-7051",
         "GO-2026-7052"
       ],
-      "in_binary_resolved": [],
       "integrity_changes": [],
       "integrity_drift": 0,
       "kev_method": "snapshot difference",
@@ -535,9 +607,101 @@
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 2,
+      "new_advisories": 0,
       "new_severe": 0,
-      "new_vulnerabilities": [
+      "new_vulnerabilities": [],
+      "previous_ref": "v10.2.8",
+      "release_changed": true,
+      "removed": [
+        "golang.org/x/tools@v0.52.0"
+      ],
+      "removed_detail": [
+        {
+          "ecosystem": "golang",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "name": "golang.org/x/tools",
+          "version": "v0.52.0"
+        }
+      ],
+      "resolved_advisories": 4,
+      "resolved_vulnerabilities": [
+        {
+          "aliases": [
+            "CVE-2026-78661"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-78661",
+            "percentile": 0.43196,
+            "score": 0.00481
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.62.0"
+          ],
+          "id": "GO-2026-6860",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-08T03:42:32.982878199Z",
+          "osv_published": "2026-10-27T21:16:18Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+          "severity": "High",
+          "summary": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") cau",
+          "url": "https://go.dev/cl/849365",
+          "version": "v0.61.0"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97045"
+          ],
+          "ecosystem": "golang",
+          "epss": {
+            "cve": "CVE-2026-97045",
+            "percentile": 0.2546,
+            "score": 0.0031
+          },
+          "epss_date": "2026-12-12T12:00:23Z",
+          "fix_state": "fixed",
+          "fixed_in": [
+            "0.62.0"
+          ],
+          "id": "GO-2026-6866",
+          "in_binary": "vulnerable code in binary",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.11",
+          "location": "go.mod",
+          "locations": [
+            "go.mod"
+          ],
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-10-27T21:45:08.978077289Z",
+          "osv_published": "2026-10-27T21:16:18Z",
+          "package": "golang.org/x/net",
+          "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+          "severity": "Medium",
+          "summary": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> f",
+          "url": "https://go.dev/cl/855121",
+          "version": "v0.61.0"
+        },
         {
           "aliases": [
             "CVE-2026-97044"
@@ -562,12 +726,6 @@
           "locations": [
             "go.mod"
           ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-10T22:00:15.016958313Z",
-            "published": "2026-12-08T23:02:11Z",
-            "reason": "unchanged version"
-          },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
@@ -605,12 +763,6 @@
           "locations": [
             "go.mod"
           ],
-          "new": {
-            "advisory": "published since last scan",
-            "modified": "2026-12-10T22:00:10.303806871Z",
-            "published": "2026-12-08T23:02:11Z",
-            "reason": "unchanged version"
-          },
           "osv_confirmed": true,
           "osv_coverage": {
             "state": "confirmed"
@@ -625,95 +777,161 @@
           "version": "v0.61.0"
         }
       ],
-      "previous_ref": "v10.2.7",
-      "release_changed": true,
-      "removed": [],
-      "removed_detail": [],
-      "resolved_advisories": 0,
-      "resolved_vulnerabilities": [],
       "still_affected_version_changed": [],
       "unknown_direction": [],
       "upgraded": [
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.3.4",
+          "from": "v0.61.0",
           "level": "minor",
           "location": "go.mod",
-          "package": "github.com/fairwindsops/controller-utils",
-          "to": "v0.4.1"
+          "package": "golang.org/x/net",
+          "to": "v0.64.0"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.37.2",
+          "from": "v0.24.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/sync",
+          "to": "v0.25.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.49.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/sys",
+          "to": "v0.50.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.47.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/term",
+          "to": "v0.48.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.43.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/text",
+          "to": "v0.44.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.37.3",
           "level": "patch",
           "location": "go.mod",
           "package": "k8s.io/api",
-          "to": "v0.37.3"
+          "to": "v0.37.4"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.37.2",
+          "from": "v0.37.3",
           "level": "patch",
           "location": "go.mod",
           "package": "k8s.io/apimachinery",
-          "to": "v0.37.3"
+          "to": "v0.37.4"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.37.2",
+          "from": "v0.37.3",
           "level": "patch",
           "location": "go.mod",
           "package": "k8s.io/client-go",
-          "to": "v0.37.3"
+          "to": "v0.37.4"
         }
       ],
       "version_changes": [
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.3.4",
+          "from": "v0.61.0",
           "level": "minor",
           "location": "go.mod",
-          "name": "github.com/fairwindsops/controller-utils",
-          "to": "v0.4.1"
+          "name": "golang.org/x/net",
+          "to": "v0.64.0"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.37.2",
+          "from": "v0.24.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/sync",
+          "to": "v0.25.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.49.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/sys",
+          "to": "v0.50.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.47.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/term",
+          "to": "v0.48.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.43.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/text",
+          "to": "v0.44.0"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.37.3",
           "level": "patch",
           "location": "go.mod",
           "name": "k8s.io/api",
-          "to": "v0.37.3"
+          "to": "v0.37.4"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.37.2",
+          "from": "v0.37.3",
           "level": "patch",
           "location": "go.mod",
           "name": "k8s.io/apimachinery",
-          "to": "v0.37.3"
+          "to": "v0.37.4"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.37.2",
+          "from": "v0.37.3",
           "level": "patch",
           "location": "go.mod",
           "name": "k8s.io/client-go",
-          "to": "v0.37.3"
+          "to": "v0.37.4"
         }
       ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "a2c6a033f475cf3a04ae17e0c4d40e6141e9c460",
+    "commit": "ba14907c86a7b64fedc2483e9ccbd038cb9dd45c",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -1305,8 +1523,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "version": "v0.61.0"
+        "purl": "pkg:golang/golang.org/x/net@v0.64.0",
+        "version": "v0.64.0"
       },
       {
         "ecosystem": "golang",
@@ -1321,32 +1539,32 @@
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/sync",
-        "purl": "pkg:golang/golang.org/x/sync@v0.24.0",
-        "version": "v0.24.0"
+        "purl": "pkg:golang/golang.org/x/sync@v0.25.0",
+        "version": "v0.25.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/sys",
-        "purl": "pkg:golang/golang.org/x/sys@v0.49.0",
-        "version": "v0.49.0"
+        "purl": "pkg:golang/golang.org/x/sys@v0.50.0",
+        "version": "v0.50.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/term",
-        "purl": "pkg:golang/golang.org/x/term@v0.47.0",
-        "version": "v0.47.0"
+        "purl": "pkg:golang/golang.org/x/term@v0.48.0",
+        "version": "v0.48.0"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/text",
-        "purl": "pkg:golang/golang.org/x/text@v0.43.0",
-        "version": "v0.43.0"
+        "purl": "pkg:golang/golang.org/x/text@v0.44.0",
+        "version": "v0.44.0"
       },
       {
         "ecosystem": "golang",
@@ -1355,14 +1573,6 @@
         "name": "golang.org/x/time",
         "purl": "pkg:golang/golang.org/x/time@v0.16.0",
         "version": "v0.16.0"
-      },
-      {
-        "ecosystem": "golang",
-        "licenses": [],
-        "location": "go.mod",
-        "name": "golang.org/x/tools",
-        "purl": "pkg:golang/golang.org/x/tools@v0.52.0",
-        "version": "v0.52.0"
       },
       {
         "ecosystem": "golang",
@@ -1409,8 +1619,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "k8s.io/api",
-        "purl": "pkg:golang/k8s.io/api@v0.37.3",
-        "version": "v0.37.3"
+        "purl": "pkg:golang/k8s.io/api@v0.37.4",
+        "version": "v0.37.4"
       },
       {
         "ecosystem": "golang",
@@ -1425,16 +1635,16 @@
         "licenses": [],
         "location": "go.mod",
         "name": "k8s.io/apimachinery",
-        "purl": "pkg:golang/k8s.io/apimachinery@v0.37.3",
-        "version": "v0.37.3"
+        "purl": "pkg:golang/k8s.io/apimachinery@v0.37.4",
+        "version": "v0.37.4"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "k8s.io/client-go",
-        "purl": "pkg:golang/k8s.io/client-go@v0.37.3",
-        "version": "v0.37.3"
+        "purl": "pkg:golang/k8s.io/client-go@v0.37.4",
+        "version": "v0.37.4"
       },
       {
         "ecosystem": "golang",
@@ -1512,249 +1722,29 @@
     "description": "Validate Kubernetes best practices and policies",
     "errors": [],
     "go_binary": {
-      "asset": "polaris_10.2.8_linux_amd64.tar.gz",
+      "asset": "polaris_10.2.9_linux_amd64.tar.gz",
       "binary": "polaris",
       "db": "https://vuln.go.dev",
-      "db_last_modified": "2026-12-11T21:51:05Z",
+      "db_last_modified": "2026-12-16T21:59:06Z",
       "findings": [
-        {
-          "aliases": [
-            "CVE-2026-97048"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97048",
-            "percentile": 0.34903,
-            "score": 0.00387
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v1.27.5",
-          "id": "GO-2026-7037",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
-          "version": "v1.27.4"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97050"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97050",
-            "percentile": 0.34903,
-            "score": 0.00387
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v1.27.5",
-          "id": "GO-2026-7038",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-11T21:51:05Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive memory consumption from unused JSON errors in decoding in encoding/json",
-          "version": "v1.27.4"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97049"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97049",
-            "percentile": 0.34903,
-            "score": 0.00387
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v1.27.5",
-          "id": "GO-2026-7039",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
-          "version": "v1.27.4"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97053"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97053",
-            "percentile": 0.33717,
-            "score": 0.00377
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v1.27.5",
-          "id": "GO-2026-7049",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
-          "version": "v1.27.4"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97044"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97044",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v1.27.5",
-          "id": "GO-2026-7051",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive CPU consumption in IDNA processing in net/http",
-          "version": "v1.27.4"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97047"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97047",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v1.27.5",
-          "id": "GO-2026-7052",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
-          "version": "v1.27.4"
-        },
         {
           "aliases": [],
           "epss": null,
-          "epss_date": "2026-12-12T12:00:23Z",
+          "epss_date": "2026-12-19T12:00:20Z",
           "fixed_version": "",
           "id": "GO-2026-6941",
           "kev": null,
           "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
+          "kev_snapshot": "2026.12.18",
           "level": "symbol",
           "modified": "2026-11-23T20:04:00Z",
           "module": "github.com/qri-io/jsonschema",
           "published": "2026-11-23T20:04:00Z",
           "summary": "Bypass of additionalProperties validation via nested object property names in github.com/qri-io/jsonschema",
           "version": "v0.2.1"
-        },
-        {
-          "aliases": [
-            "CVE-2026-78661"
-          ],
-          "epss": {
-            "cve": "CVE-2026-78661",
-            "percentile": 0.43196,
-            "score": 0.00481
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v0.62.0",
-          "id": "GO-2026-6860",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-10-27T21:16:18Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-27T21:16:18Z",
-          "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net",
-          "version": "v0.61.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97045"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97045",
-            "percentile": 0.2546,
-            "score": 0.0031
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v0.62.0",
-          "id": "GO-2026-6866",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-10-27T21:16:18Z",
-          "module": "golang.org/x/net",
-          "published": "2026-10-27T21:16:18Z",
-          "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net",
-          "version": "v0.61.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97044"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97044",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v0.64.0",
-          "id": "GO-2026-7051",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "golang.org/x/net",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive CPU consumption in IDNA processing in net/http",
-          "version": "v0.61.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97047"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97047",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fixed_version": "v0.64.0",
-          "id": "GO-2026-7052",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "golang.org/x/net",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
-          "version": "v0.61.0"
         }
       ],
-      "go_version": "go1.27.4",
+      "go_version": "go1.27.5",
       "main_module": "github.com/fairwindsops/polaris"
     },
     "go_binary_status": {
@@ -1773,24 +1763,24 @@
     ],
     "name": "polaris",
     "osv": {
-      "advisories": 5,
+      "advisories": 1,
       "available": true,
-      "confirmed": 5,
+      "confirmed": 1,
       "coverage": {
-        "confirmed": 5
+        "confirmed": 1
       },
       "osv_only": [],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-13T05:56:22+00:00",
+      "queried_at": "2026-12-20T05:53:31+00:00",
       "states": {}
     },
-    "ref": "v10.2.8",
+    "ref": "v10.2.9",
     "ref_kind": "release",
     "release_integrity": {
-      "asset": "polaris_10.2.8_linux_amd64.tar.gz",
+      "asset": "polaris_10.2.9_linux_amd64.tar.gz",
       "assets": 16,
       "build_provenance": null,
       "checksums_published": true,
@@ -1811,19 +1801,19 @@
       "signer": null,
       "verdict": "signed"
     },
-    "released_at": "2026-12-10T13:48:22Z",
+    "released_at": "2026-12-17T18:11:52Z",
     "repository": "FairwindsOps/polaris",
-    "sbom_sha256": "b4e8ae1b1eac4f8b5c1e36a488c7633e82e440699af3ee97f395a40210eb5793",
+    "sbom_sha256": "909d808298c814dba91d2c63243f350408529b3ee79ce52600a048537979b09f",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "47614935534"
+        "run_id": "49073617220"
       },
-      "changed": 4,
+      "changed": 8,
       "contract": "sbomlyze-diff-0.7",
       "drift": {
-        "distinct_version_changes": 4,
+        "distinct_version_changes": 8,
         "downgrades": 0,
         "file_changes": 1,
         "integrity_drift": 0,
@@ -1832,14 +1822,14 @@
         "owned_file_drift": 0,
         "owned_files_changed": 0,
         "unknown_direction": 0,
-        "upgrades": 4,
-        "version_drift": 4
+        "upgrades": 8,
+        "version_drift": 8
       },
       "findings": [
-        "Scanned FairwindsOps/polaris changed: v10.2.7 \u2192 v10.2.8",
-        "4 version upgrades (1 minor, 3 patch) among 94 shared packages",
-        "1 file entries changed content (not package integrity drift): /go.mod",
-        "golang: 90 packages before and after (4 version changes)"
+        "Scanned FairwindsOps/polaris changed: v10.2.8 \u2192 v10.2.9",
+        "Inventory: -1 components (-1.1%)",
+        "8 version upgrades (5 minor, 3 patch) among 93 shared packages",
+        "1 file entries changed content (not package integrity drift): /go.mod"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
@@ -1848,12 +1838,12 @@
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 86
+            "go-h1": 81
           },
-          "comparable": 86,
+          "comparable": 81,
           "disjoint_kinds": 0,
-          "packages_total": 94,
-          "same_version_pairs": 90
+          "packages_total": 93,
+          "same_version_pairs": 85
         },
         "file_changes": [
           {
@@ -1876,57 +1866,103 @@
         "metadata_changes": [],
         "moved": [],
         "owned_file_drift": [],
-        "removed": [],
+        "removed": [
+          {
+            "ecosystem": "golang",
+            "location": "go.mod",
+            "locations": [
+              "go.mod"
+            ],
+            "name": "golang.org/x/tools",
+            "version": "v0.52.0"
+          }
+        ],
         "source_change": {
-          "from": "v10.2.7",
+          "from": "v10.2.8",
           "name": "FairwindsOps/polaris",
-          "to": "v10.2.8"
+          "to": "v10.2.9"
         },
         "version_changes": [
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.3.4",
+            "from": "v0.61.0",
             "level": "minor",
             "location": "go.mod",
-            "name": "github.com/fairwindsops/controller-utils",
-            "to": "v0.4.1"
+            "name": "golang.org/x/net",
+            "to": "v0.64.0"
           },
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.37.2",
+            "from": "v0.24.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/sync",
+            "to": "v0.25.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.49.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/sys",
+            "to": "v0.50.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.47.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/term",
+            "to": "v0.48.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.43.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/text",
+            "to": "v0.44.0"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.37.3",
             "level": "patch",
             "location": "go.mod",
             "name": "k8s.io/api",
-            "to": "v0.37.3"
+            "to": "v0.37.4"
           },
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.37.2",
+            "from": "v0.37.3",
             "level": "patch",
             "location": "go.mod",
             "name": "k8s.io/apimachinery",
-            "to": "v0.37.3"
+            "to": "v0.37.4"
           },
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.37.2",
+            "from": "v0.37.3",
             "level": "patch",
             "location": "go.mod",
             "name": "k8s.io/client-go",
-            "to": "v0.37.3"
+            "to": "v0.37.4"
           }
         ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "f28a409703fd73593189bbb93008610db54e4bbdc4428015f7a924f5a1c783d0",
-      "removed": 0,
-      "sbom_sha256": "b4e8ae1b1eac4f8b5c1e36a488c7633e82e440699af3ee97f395a40210eb5793"
+      "previous_sbom_sha256": "b4e8ae1b1eac4f8b5c1e36a488c7633e82e440699af3ee97f395a40210eb5793",
+      "removed": 1,
+      "sbom_sha256": "909d808298c814dba91d2c63243f350408529b3ee79ce52600a048537979b09f"
     },
-    "scanned_at": "2026-12-13T05:56:15+00:00",
+    "scanned_at": "2026-12-20T05:53:25+00:00",
     "scorecard": {
       "checks": [
         {
@@ -2000,98 +2036,24 @@
           "score": -1
         }
       ],
-      "date": "2026-12-07",
+      "date": "2026-12-14",
       "score": 4.6,
       "source": "openssf-api",
       "version": "v5.7.0"
     },
     "vulnerabilities": [
       {
-        "aliases": [
-          "CVE-2026-78661"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-78661",
-          "percentile": 0.43196,
-          "score": 0.00481
-        },
-        "epss_date": "2026-12-12T12:00:23Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.62.0"
-        ],
-        "id": "GO-2026-6860",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-12-08T03:42:32.982878199Z",
-        "osv_published": "2026-10-27T21:16:18Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "severity": "High",
-        "summary": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") cau",
-        "url": "https://go.dev/cl/849365",
-        "version": "v0.61.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-97045"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-97045",
-          "percentile": 0.2546,
-          "score": 0.0031
-        },
-        "epss_date": "2026-12-12T12:00:23Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.62.0"
-        ],
-        "id": "GO-2026-6866",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-10-27T21:45:08.978077289Z",
-        "osv_published": "2026-10-27T21:16:18Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "severity": "Medium",
-        "summary": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> f",
-        "url": "https://go.dev/cl/855121",
-        "version": "v0.61.0"
-      },
-      {
         "aliases": [],
         "ecosystem": "golang",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "unknown",
         "fixed_in": [],
         "id": "GO-2026-6941",
         "in_binary": "vulnerable code in binary",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "go.mod",
         "locations": [
           "go.mod"
@@ -2108,80 +2070,6 @@
         "summary": "In github.com/qri-io/jsonschema, Properties.ValidateKeyword, PatternProperties.ValidateKeyword, and AdditionalProperties.ValidateKeyword call currentState.UpdateEvaluatedPropsAndItems(subState) after validating nested object properties, merging the child object's evaluated property names into the pa",
         "url": "https://github.com/golang/vulndb/issues/6941",
         "version": "v0.2.1"
-      },
-      {
-        "aliases": [
-          "CVE-2026-97044"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-97044",
-          "percentile": 0.36092,
-          "score": 0.00398
-        },
-        "epss_date": "2026-12-12T12:00:23Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.64.0"
-        ],
-        "id": "GO-2026-7051",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-12-10T22:00:15.016958313Z",
-        "osv_published": "2026-12-08T23:02:11Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "severity": "Unknown",
-        "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-        "url": "https://go.dev/cl/851666",
-        "version": "v0.61.0"
-      },
-      {
-        "aliases": [
-          "CVE-2026-97047"
-        ],
-        "ecosystem": "golang",
-        "epss": {
-          "cve": "CVE-2026-97047",
-          "percentile": 0.36092,
-          "score": 0.00398
-        },
-        "epss_date": "2026-12-12T12:00:23Z",
-        "fix_state": "fixed",
-        "fixed_in": [
-          "0.64.0"
-        ],
-        "id": "GO-2026-7052",
-        "in_binary": "vulnerable code in binary",
-        "kev": null,
-        "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
-        "location": "go.mod",
-        "locations": [
-          "go.mod"
-        ],
-        "osv_confirmed": true,
-        "osv_coverage": {
-          "state": "confirmed"
-        },
-        "osv_modified": "2026-12-10T22:00:10.303806871Z",
-        "osv_published": "2026-12-08T23:02:11Z",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "severity": "Unknown",
-        "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-        "url": "https://go.dev/cl/862201",
-        "version": "v0.61.0"
       }
     ],
     "workflow_audit": {
@@ -2280,5 +2168,5 @@
       ]
     }
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-20"
 }

@@ -426,6 +426,66 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "cff67cf32c09a4d481a096b2b8e0d3ac8ef04f50",
+      "date": "2026-12-20",
+      "dependencies": 133,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 3,
+      "fixable": 90,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": 0,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 3,
+      "new_severe": 2,
+      "new_vulnerabilities": 3,
+      "osv_confirmed": 57,
+      "osv_only": 71,
+      "ref": "3.4.15",
+      "release_changed": true,
+      "release_evidence": null,
+      "release_integrity": "no-assets",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": null,
+      "scorecard_date": null,
+      "scorecard_note": "the OpenSSF public dataset entry is 1483 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
+      "scorecard_source": null,
+      "unknown_direction": 0,
+      "upgraded": 1,
+      "vulnerabilities": {
+        "Critical": 3,
+        "High": 52,
+        "Low": 5,
+        "Medium": 34,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 9,
+      "workflow": {
+        "High": 10,
+        "Low": 3,
+        "Medium": 4,
+        "files": 10
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -435,12 +495,12 @@
       "added": [],
       "added_detail": [],
       "advisory_state": "ok",
-      "any": false,
+      "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "47614935534",
-        "sbom_sha256": "dfeb6501b336fa9a8ec46fe5d652d7ce799f764bac35e4a18ade1bbbaf5af94e"
+        "run_id": "49073617220",
+        "sbom_sha256": "8688a7af60e15f33dd885df7abce34a681277b4d7534cb2b6eee4468a6a026a5"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -450,11 +510,15 @@
         "comparable": 0,
         "disjoint_kinds": 0,
         "packages_total": 156,
-        "same_version_pairs": 156
+        "same_version_pairs": 155
       },
-      "distinct_version_changes": null,
+      "distinct_version_changes": 1,
       "downgraded": [],
-      "file_changes": [],
+      "file_changes": [
+        ".github/workflows/codeql-analysis.yml",
+        ".github/workflows/pr-test.yml",
+        "kubernetes/requirements.txt"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
       "kev_method": "snapshot difference",
@@ -464,24 +528,159 @@
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
       "moved": [],
-      "new_advisories": 0,
-      "new_severe": 0,
-      "new_vulnerabilities": [],
+      "new_advisories": 3,
+      "new_severe": 2,
+      "new_vulnerabilities": [
+        {
+          "aliases": [],
+          "ecosystem": "pypi",
+          "epss": {
+            "cve": "CVE-2026-111182",
+            "percentile": 0.55949,
+            "score": 0.00728
+          },
+          "epss_date": "2026-12-19T12:00:20Z",
+          "fix_state": "unknown",
+          "fixed_in": [],
+          "id": "CVE-2026-111182",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.18",
+          "location": "Pipfile.lock",
+          "locations": [
+            "Pipfile.lock"
+          ],
+          "new": {
+            "advisory": "updated since last scan",
+            "modified": "2026-12-14T22:30:03.313073692Z",
+            "published": "2026-12-10T12:00:01.002Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-14T22:30:03.313073692Z",
+          "osv_published": "2026-12-10T12:00:01.002Z",
+          "package": "orjson",
+          "purl": "pkg:pypi/orjson@3.11.5",
+          "severity": "High",
+          "summary": "Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning with 3.10.6 use XXH3, while earlier releases use WyHash or AHash; none of these hash functions are cryptographically secure. In all affected versions, the decoder reuses a cached k",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111182",
+          "version": "3.11.5"
+        },
+        {
+          "aliases": [],
+          "ecosystem": "pypi",
+          "epss": {
+            "cve": "CVE-2026-111189",
+            "percentile": 0.39751,
+            "score": 0.00439
+          },
+          "epss_date": "2026-12-19T12:00:20Z",
+          "fix_state": "unknown",
+          "fixed_in": [],
+          "id": "CVE-2026-111189",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.18",
+          "location": "Pipfile.lock",
+          "locations": [
+            "Pipfile.lock"
+          ],
+          "new": {
+            "advisory": "updated since last scan",
+            "modified": "2026-12-14T22:30:03.312698069Z",
+            "published": "2026-12-10T12:00:02.881Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-14T22:30:03.312698069Z",
+          "osv_published": "2026-12-10T12:00:02.881Z",
+          "package": "orjson",
+          "purl": "pkg:pypi/orjson@3.11.5",
+          "severity": "Medium",
+          "summary": "Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the buffer address and length from a C-contiguous memoryview without checking whether the view has been released. If an application erroneously passes a released view after its backing storage has been freed, the decoder reads through a dangl",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111189",
+          "version": "3.11.5"
+        },
+        {
+          "aliases": [],
+          "ecosystem": "pypi",
+          "epss": {
+            "cve": "CVE-2026-120506",
+            "percentile": 0.81916,
+            "score": 0.02008
+          },
+          "epss_date": "2026-12-19T12:00:20Z",
+          "fix_state": "unknown",
+          "fixed_in": [],
+          "id": "CVE-2026-120506",
+          "kev": null,
+          "kev_cves": [],
+          "kev_snapshot": "2026.12.18",
+          "location": "Pipfile.lock",
+          "locations": [
+            "Pipfile.lock"
+          ],
+          "new": {
+            "advisory": "updated since last scan",
+            "modified": "2026-12-14T22:30:03.312195049Z",
+            "published": "2026-12-08T17:17:03.635Z",
+            "reason": "unchanged version"
+          },
+          "osv_confirmed": true,
+          "osv_coverage": {
+            "state": "confirmed"
+          },
+          "osv_modified": "2026-12-14T22:30:03.312195049Z",
+          "osv_published": "2026-12-08T17:17:03.635Z",
+          "package": "orjson",
+          "purl": "pkg:pypi/orjson@3.11.5",
+          "severity": "Critical",
+          "summary": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120506",
+          "version": "3.11.5"
+        }
+      ],
       "previous_ref": "3.4.14",
-      "release_changed": false,
+      "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [],
-      "version_changes": [],
+      "upgraded": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "3.4.14",
+          "level": "patch",
+          "location": "kubernetes/requirements.txt",
+          "package": "checkov",
+          "to": "3.4.15"
+        }
+      ],
+      "version_changes": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "pypi",
+          "from": "3.4.14",
+          "level": "patch",
+          "location": "kubernetes/requirements.txt",
+          "name": "checkov",
+          "to": "3.4.15"
+        }
+      ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "e03636b3ef721791280ce0770f501e76785f0d08",
+    "commit": "cff67cf32c09a4d481a096b2b8e0d3ac8ef04f50",
     "compliance": {
       "overall_score": 55,
       "standards": {
@@ -953,8 +1152,8 @@
         "licenses": [],
         "location": "kubernetes/requirements.txt",
         "name": "checkov",
-        "purl": "pkg:pypi/checkov@3.4.14",
-        "version": "3.4.14"
+        "purl": "pkg:pypi/checkov@3.4.15",
+        "version": "3.4.15"
       },
       {
         "ecosystem": "pypi",
@@ -1616,11 +1815,11 @@
     ],
     "name": "checkov",
     "osv": {
-      "advisories": 191,
+      "advisories": 131,
       "available": true,
-      "confirmed": 54,
+      "confirmed": 57,
       "coverage": {
-        "confirmed": 54,
+        "confirmed": 57,
         "not checked": 37
       },
       "osv_only": [
@@ -2243,51 +2442,6 @@
         {
           "ecosystem": "PyPI",
           "ids": [
-            "CVE-2026-111182",
-            "GHSA-8w9h-qcf8-jg86",
-            "PYSEC-2026-4403"
-          ],
-          "modified": "2026-12-10T22:15:04.395705866Z",
-          "package": "orjson",
-          "path": "Pipfile.lock",
-          "published": "2026-12-10T12:00:01.002Z",
-          "score": "",
-          "severity": "Unknown",
-          "version": "3.11.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111189",
-            "GHSA-xx49-6mph-j9xm",
-            "PYSEC-2026-4405"
-          ],
-          "modified": "2026-12-10T22:15:04.393891820Z",
-          "package": "orjson",
-          "path": "Pipfile.lock",
-          "published": "2026-12-10T12:00:02.881Z",
-          "score": "",
-          "severity": "Unknown",
-          "version": "3.11.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-120506",
-            "GHSA-x24x-6cph-g679",
-            "PYSEC-2026-4406"
-          ],
-          "modified": "2026-12-10T22:15:04.382273621Z",
-          "package": "orjson",
-          "path": "Pipfile.lock",
-          "published": "2026-12-08T17:17:03.635Z",
-          "score": "",
-          "severity": "Unknown",
-          "version": "3.11.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
             "CVE-2025-71176",
             "GHSA-6w46-j5rx-g56g",
             "PYSEC-2026-1845"
@@ -2652,827 +2806,32 @@
         {
           "ecosystem": "PyPI",
           "ids": [
-            "CVE-2025-69226",
-            "GHSA-54jq-c3m8-4m76",
-            "PYSEC-2026-1097"
-          ],
-          "modified": "2026-09-10T03:50:32.751498447Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T23:09:51Z",
-          "score": "2.7",
-          "severity": "Low",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69224",
-            "GHSA-69f9-5gxw-wvc2",
-            "PYSEC-2026-1099"
-          ],
-          "modified": "2026-09-10T03:49:54.440954011Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T22:58:57Z",
-          "score": "2.7",
-          "severity": "Low",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69228",
-            "GHSA-6jhg-hg63-jvvf",
-            "PYSEC-2026-1100"
-          ],
-          "modified": "2026-09-10T03:50:32.839537992Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T23:13:14Z",
-          "score": "6.6",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69223",
-            "GHSA-6mq8-rvhq-8wgg",
-            "PYSEC-2026-1101"
-          ],
-          "modified": "2026-09-10T03:50:32.830751052Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T22:58:41Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2024-52304",
-            "GHSA-8495-4g3g-x7pr",
-            "PYSEC-2026-1103"
-          ],
-          "modified": "2026-09-10T03:50:20.487002605Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2024-11-18T21:02:32Z",
-          "score": "6.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-53643",
-            "GHSA-9548-qrrj-x5pj",
-            "PYSEC-2026-1104"
-          ],
-          "modified": "2026-09-10T03:50:26.231846188Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2025-07-14T19:33:31Z",
-          "score": "1.7",
-          "severity": "Low",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69230",
-            "GHSA-fh55-r93g-j68g",
-            "PYSEC-2026-1105"
-          ],
-          "modified": "2026-09-10T03:50:33.047685052Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T23:13:46Z",
-          "score": "2.7",
-          "severity": "Low",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69229",
-            "GHSA-g84x-mcqj-x9qq",
-            "PYSEC-2026-1106"
-          ],
-          "modified": "2026-09-10T03:50:33.073865205Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T23:13:29Z",
-          "score": "6.6",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69227",
-            "GHSA-jj3x-wxrx-4x23",
-            "PYSEC-2026-1107"
-          ],
-          "modified": "2026-09-10T03:50:33.308966616Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T23:10:15Z",
-          "score": "6.6",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-69225",
-            "GHSA-mqqc-3gqh-h2x8",
-            "PYSEC-2026-1109"
-          ],
-          "modified": "2026-09-10T03:50:33.538693726Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-05T23:09:30Z",
-          "score": "2.7",
-          "severity": "Low",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-22815",
-            "GHSA-w2fm-2cpv-w7v5",
-            "PYSEC-2026-2094"
-          ],
-          "modified": "2026-09-10T03:51:03.588955358Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T19:45:17Z",
-          "score": "6.9",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34513",
-            "GHSA-hcc4-c3v8-rx92",
-            "PYSEC-2026-2095"
-          ],
-          "modified": "2026-09-10T03:51:02.067006429Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:16:59.267Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34514",
-            "GHSA-2vrm-gr82-f7m5",
-            "PYSEC-2026-2096"
-          ],
-          "modified": "2026-09-10T03:50:42.288164171Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:16:59.417Z",
-          "score": "5.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34515",
-            "GHSA-p998-jp59-783m",
-            "PYSEC-2026-2097"
-          ],
-          "modified": "2026-09-10T03:51:02.565661873Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:16:59.570Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34516",
-            "GHSA-m5qp-6w8w-w647",
-            "PYSEC-2026-2098"
-          ],
-          "modified": "2026-09-10T03:51:02.372876858Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:16:59.723Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34517",
-            "GHSA-3wq7-rqq7-wx6j",
-            "PYSEC-2026-2099"
-          ],
-          "modified": "2026-09-10T03:50:42.683852324Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:16:59.870Z",
-          "score": "5.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34518",
-            "GHSA-966j-vmvw-g2g9",
-            "PYSEC-2026-2100"
-          ],
-          "modified": "2026-09-10T03:51:01.374434696Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:17:00.020Z",
-          "score": "5.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34519",
-            "GHSA-mwh4-6h8g-pg8w",
-            "PYSEC-2026-2101"
-          ],
-          "modified": "2026-09-10T03:50:44.819886754Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:17:00.170Z",
-          "score": "5.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34520",
-            "GHSA-63hf-3vf5-4wqf",
-            "PYSEC-2026-2102"
-          ],
-          "modified": "2026-09-10T03:50:43.255807027Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:17:00.333Z",
-          "score": "9.1",
-          "severity": "Critical",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34525",
-            "GHSA-c427-h43c-vf67",
-            "PYSEC-2026-2103"
-          ],
-          "modified": "2026-09-10T03:51:01.505705751Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-04-01T21:17:00.490Z",
-          "score": "6.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-34993",
-            "GHSA-jg22-mg44-37j8",
-            "PYSEC-2026-2104"
-          ],
-          "modified": "2026-09-10T03:51:08.847676311Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-02T20:16:34.857Z",
-          "score": "7.3",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-47265",
-            "GHSA-hg6j-4rv6-33pg",
-            "PYSEC-2026-2105"
-          ],
-          "modified": "2026-09-10T03:50:49.888335735Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-02T20:16:37.903Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-50269",
-            "GHSA-m6qw-4cw2-hm4m",
-            "PYSEC-2026-2106"
-          ],
-          "modified": "2026-09-10T03:51:09.078868018Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:07:26Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54273",
-            "GHSA-4fvr-rgm6-gqmc",
-            "PYSEC-2026-2107"
-          ],
-          "modified": "2026-09-10T03:51:07.881817751Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:10:32Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54274",
-            "GHSA-xcgm-r5h9-7989",
-            "PYSEC-2026-2108"
-          ],
-          "modified": "2026-09-10T03:50:12.346397944Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:11:22Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54276",
-            "GHSA-hpj7-wq8m-9hgp",
-            "PYSEC-2026-2109"
-          ],
-          "modified": "2026-09-10T03:50:49.899674354Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:09:06Z",
-          "score": "6.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54277",
-            "GHSA-63hw-fmq6-xxg2",
-            "PYSEC-2026-2110"
-          ],
-          "modified": "2026-09-10T03:50:48.460120366Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:09:16Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54278",
-            "GHSA-g3cq-j2xw-wf74",
-            "PYSEC-2026-2111"
-          ],
-          "modified": "2026-09-10T03:51:08.751749295Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:09:51Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54279",
-            "GHSA-2fqr-mr3j-6wp8",
-            "PYSEC-2026-2112"
-          ],
-          "modified": "2026-11-03T16:45:04.163545105Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:08:51Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54280",
-            "GHSA-9x8q-7h8h-wcw9",
-            "PYSEC-2026-2113"
-          ],
-          "modified": "2026-09-10T03:50:55.382836820Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:10:44Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-54275",
-            "GHSA-4m7w-qmgq-4wj5",
-            "PYSEC-2026-237"
-          ],
-          "modified": "2026-09-10T03:50:48.205198252Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-06-15T20:11:13Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-69244",
-            "GHSA-cq5v-8q36-5273",
-            "PYSEC-2026-3545"
-          ],
-          "modified": "2026-09-10T03:51:13.983479281Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-08-03T20:51:13Z",
-          "score": "7.1",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-69243",
-            "GHSA-mfx4-hv73-q22v",
-            "PYSEC-2026-3546"
-          ],
-          "modified": "2026-09-10T03:51:14.385788837Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-08-03T20:46:10Z",
-          "score": "6.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-59881",
-            "GHSA-mq44-7p77-q5h7",
-            "PYSEC-2026-3547"
-          ],
-          "modified": "2026-09-10T03:51:14.489650589Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-08-03T20:40:55Z",
-          "score": "6.9",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111063",
-            "GHSA-494j-54xm-rwp3",
-            "PYSEC-2026-4365"
-          ],
-          "modified": "2026-11-17T10:11:12.599741715Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:07:47Z",
-          "score": "6.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111064",
-            "GHSA-5wr8-gcqf-gqf3",
-            "PYSEC-2026-4366"
-          ],
-          "modified": "2026-11-17T10:10:43.734182832Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:08:04Z",
-          "score": "8.2",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111065",
-            "GHSA-6cjc-53gc-5rqm",
-            "PYSEC-2026-4367"
-          ],
-          "modified": "2026-11-17T10:10:39.691241149Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:17:03.503Z",
-          "score": "6.9",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111066",
-            "GHSA-9xw5-w5jj-pvcg",
-            "PYSEC-2026-4368"
-          ],
-          "modified": "2026-11-17T10:10:58.542946988Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:17:03.637Z",
-          "score": "8.2",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111748",
-            "GHSA-f9xw-jh8m-3mwq",
-            "PYSEC-2026-4369"
-          ],
-          "modified": "2026-11-17T10:10:54.900080573Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:17:03.877Z",
-          "score": "6.5",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111749",
-            "GHSA-gx76-c99x-2c96",
-            "PYSEC-2026-4370"
-          ],
-          "modified": "2026-11-17T10:10:52.832355883Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:17:04.023Z",
-          "score": "5.4",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-111750",
-            "GHSA-pqxq-w44r-73xw",
-            "PYSEC-2026-4371"
-          ],
-          "modified": "2026-11-17T10:10:50.801247439Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:17:04.253Z",
-          "score": "6.5",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-123817",
-            "GHSA-2g87-pp6c-29x5",
-            "PYSEC-2026-4389"
-          ],
-          "modified": "2026-11-19T09:55:44.992973887Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-10-19T17:07:23Z",
-          "score": "8.7",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128124",
-            "GHSA-jm3w-gw2p-xjfj",
-            "PYSEC-2026-4391"
-          ],
-          "modified": "2026-11-20T10:10:55.174706291Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.003Z",
-          "score": "8.2",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128125",
-            "GHSA-5pv8-vvhc-h7jv",
-            "PYSEC-2026-4392"
-          ],
-          "modified": "2026-11-20T10:11:05.578532113Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.157Z",
-          "score": "6.3",
-          "severity": "Medium",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128126",
-            "GHSA-xgw8-8ccx-rmqh",
-            "PYSEC-2026-4393"
-          ],
-          "modified": "2026-11-20T10:10:52.971916402Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.310Z",
-          "score": "8.7",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128127",
-            "GHSA-24c4-3p7v-29cm",
-            "PYSEC-2026-4394"
-          ],
-          "modified": "2026-11-20T10:11:08.662148714Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.460Z",
-          "score": "8.7",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128128",
-            "GHSA-3rp8-rxj8-mvjw",
-            "PYSEC-2026-4395"
-          ],
-          "modified": "2026-11-20T10:10:48.306298012Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.597Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128129",
-            "GHSA-pw86-h8fm-j323",
-            "PYSEC-2026-4397"
-          ],
-          "modified": "2026-11-24T10:10:48.597990570Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.747Z",
-          "score": "8.2",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128130",
-            "GHSA-28qf-cpwq-vmc2",
-            "PYSEC-2026-4398"
-          ],
-          "modified": "2026-11-24T10:10:57.915655769Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:44.893Z",
-          "score": "8.3",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128131",
-            "GHSA-h4cc-hm5h-fmm9",
-            "PYSEC-2026-4399"
-          ],
-          "modified": "2026-11-24T10:11:05.272614658Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:45.087Z",
-          "score": "8.7",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-128132",
-            "GHSA-5rmc-48h2-hvcm",
-            "PYSEC-2026-4400"
-          ],
-          "modified": "2026-11-24T10:10:35.703988118Z",
-          "package": "aiohttp",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-11-13T21:17:45.600Z",
-          "score": "8.7",
-          "severity": "High",
-          "version": "3.9.5"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-45409",
-            "GHSA-65pc-fj4g-8rjx",
-            "PYSEC-2026-215"
-          ],
-          "modified": "2026-09-10T03:50:45.700124422Z",
-          "package": "idna",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-05-19T14:34:32Z",
-          "score": "6.9",
-          "severity": "Medium",
-          "version": "3.9.0"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2024-27454",
-            "GHSA-pwr2-4v36-6qpr",
-            "PYSEC-2024-40"
-          ],
-          "modified": "2026-09-10T03:50:09.881449775Z",
-          "package": "orjson",
-          "path": "kubernetes/requirements.txt",
-          "published": "2024-02-26T16:28:00Z",
-          "score": "7.5",
-          "severity": "High",
-          "version": "3.9.9"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-67221",
-            "GHSA-hx9q-6w63-j58v",
-            "PYSEC-2026-107"
-          ],
-          "modified": "2026-09-10T03:50:33.258377926Z",
-          "package": "orjson",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-22T17:16:01.433Z",
-          "score": "7.7",
-          "severity": "High",
-          "version": "3.9.9"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
             "CVE-2026-111182",
             "GHSA-8w9h-qcf8-jg86",
             "PYSEC-2026-4403"
           ],
-          "modified": "2026-12-10T22:15:04.395705866Z",
+          "modified": "2026-12-14T22:30:03.313073692Z",
           "package": "orjson",
           "path": "kubernetes/requirements.txt",
           "published": "2026-12-10T12:00:01.002Z",
           "score": "",
           "severity": "Unknown",
-          "version": "3.9.9"
+          "version": "3.13.0"
+        },
+        {
+          "ecosystem": "PyPI",
+          "ids": [
+            "CVE-2026-111186",
+            "GHSA-gxwc-9pfr-x84p",
+            "PYSEC-2026-4404"
+          ],
+          "modified": "2026-12-14T22:30:03.312305877Z",
+          "package": "orjson",
+          "path": "kubernetes/requirements.txt",
+          "published": "2026-12-10T12:00:01.918Z",
+          "score": "",
+          "severity": "Unknown",
+          "version": "3.13.0"
         },
         {
           "ecosystem": "PyPI",
@@ -3481,130 +2840,40 @@
             "GHSA-xx49-6mph-j9xm",
             "PYSEC-2026-4405"
           ],
-          "modified": "2026-12-10T22:15:04.393891820Z",
+          "modified": "2026-12-14T22:30:03.312698069Z",
           "package": "orjson",
           "path": "kubernetes/requirements.txt",
           "published": "2026-12-10T12:00:02.881Z",
           "score": "",
           "severity": "Unknown",
-          "version": "3.9.9"
+          "version": "3.13.0"
         },
         {
           "ecosystem": "PyPI",
           "ids": [
-            "CVE-2026-44431",
-            "GHSA-qccp-gfcp-xxvc",
-            "PYSEC-2026-141"
+            "CVE-2026-120506",
+            "GHSA-x24x-6cph-g679",
+            "PYSEC-2026-4406"
           ],
-          "modified": "2026-09-10T03:50:47.272765640Z",
-          "package": "urllib3",
+          "modified": "2026-12-14T22:30:03.312195049Z",
+          "package": "orjson",
           "path": "kubernetes/requirements.txt",
-          "published": "2026-05-11T14:51:20Z",
-          "score": "8.2",
-          "severity": "High",
-          "version": "1.26.20"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-66471",
-            "GHSA-2xpw-w6gg-jr37",
-            "PYSEC-2026-1994"
-          ],
-          "modified": "2026-09-25T17:15:05.968189421Z",
-          "package": "urllib3",
-          "path": "kubernetes/requirements.txt",
-          "published": "2025-12-05T18:15:54Z",
-          "score": "8.9",
-          "severity": "High",
-          "version": "1.26.20"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-21441",
-            "GHSA-38jv-5279-wg99",
-            "PYSEC-2026-1996"
-          ],
-          "modified": "2026-09-10T03:50:32.562010895Z",
-          "package": "urllib3",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-01-07T19:18:14Z",
-          "score": "8.9",
-          "severity": "High",
-          "version": "1.26.20"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-66418",
-            "GHSA-gm62-xv2j-4w53",
-            "PYSEC-2026-1998"
-          ],
-          "modified": "2026-09-10T03:50:58.741847479Z",
-          "package": "urllib3",
-          "path": "kubernetes/requirements.txt",
-          "published": "2025-12-05T18:15:19Z",
-          "score": "8.9",
-          "severity": "High",
-          "version": "1.26.20"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2025-50181",
-            "GHSA-pq67-6m6q-mj2v",
-            "PYSEC-2026-1999"
-          ],
-          "modified": "2026-09-10T03:50:25.299291456Z",
-          "package": "urllib3",
-          "path": "kubernetes/requirements.txt",
-          "published": "2025-06-18T17:50:00Z",
-          "score": "5.3",
-          "severity": "Medium",
-          "version": "1.26.20"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-97687",
-            "GHSA-8988-9cw3-xx77",
-            "PYSEC-2026-4175"
-          ],
-          "modified": "2026-10-01T17:55:53.793608550Z",
-          "package": "urllib3",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-09-30T14:46:04Z",
-          "score": "7.6",
-          "severity": "High",
-          "version": "1.26.20"
-        },
-        {
-          "ecosystem": "PyPI",
-          "ids": [
-            "CVE-2026-97689",
-            "GHSA-vxq7-64xx-v4gw",
-            "PYSEC-2026-4177"
-          ],
-          "modified": "2026-10-01T17:55:57.514829071Z",
-          "package": "urllib3",
-          "path": "kubernetes/requirements.txt",
-          "published": "2026-09-30T14:46:18Z",
-          "score": "8.9",
-          "severity": "High",
-          "version": "1.26.20"
+          "published": "2026-12-08T17:17:03.635Z",
+          "score": "",
+          "severity": "Unknown",
+          "version": "3.13.0"
         }
       ],
       "warning": null
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-13T05:53:46+00:00",
+      "queried_at": "2026-12-20T05:54:20+00:00",
       "states": {
         "confirmed": 37
       }
     },
-    "ref": "3.4.14",
+    "ref": "3.4.15",
     "ref_kind": "release",
     "release_integrity": {
       "assets": 0,
@@ -3615,23 +2884,39 @@
       "signatures_published": false,
       "verdict": "no-assets"
     },
-    "released_at": "2026-12-01T23:03:17Z",
+    "released_at": "2026-12-13T23:02:27Z",
     "repository": "bridgecrewio/checkov",
-    "sbom_sha256": "8688a7af60e15f33dd885df7abce34a681277b4d7534cb2b6eee4468a6a026a5",
+    "sbom_sha256": "84570ff5e298ab2b9d5dfec2c87a8b93f23cbfb58593b31337a2b624ce84e6c9",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "47614935534"
+        "run_id": "49073617220"
       },
-      "changed": 0,
+      "changed": 1,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {},
+      "drift": {
+        "distinct_version_changes": 1,
+        "downgrades": 0,
+        "file_changes": 3,
+        "integrity_drift": 0,
+        "license_changes": 0,
+        "metadata_drift": 0,
+        "owned_file_drift": 0,
+        "owned_files_changed": 0,
+        "unknown_direction": 0,
+        "upgrades": 1,
+        "version_drift": 1
+      },
       "findings": [
-        "No version changes among 156 shared packages",
-        "Integrity drift checked only 0 of 156 same-version packages; the rest carry no comparable digest",
-        "Unchanged package types: pypi (106), github (48)"
+        "Scanned bridgecrewio/checkov changed: 3.4.14 \u2192 3.4.15",
+        "1 version upgrades among 156 shared packages",
+        "Integrity drift checked only 0 of 155 same-version packages; the rest carry no comparable digest",
+        "3 file entries changed content (not package integrity drift): /.github/workflows/codeql-analysis.yml, /.github/workflows/pr-test.yml, /kubernetes/requirements.txt",
+        "Unchanged package types: github (48)",
+        "pypi: 106 packages before and after (1 version changes)"
       ],
+      "html": "sbomlyze-diff.html",
       "occurrences": {
         "added": [],
         "digest_coverage": {
@@ -3641,9 +2926,22 @@
           "comparable": 0,
           "disjoint_kinds": 0,
           "packages_total": 156,
-          "same_version_pairs": 156
+          "same_version_pairs": 155
         },
-        "file_changes": [],
+        "file_changes": [
+          {
+            "owners": [],
+            "path": ".github/workflows/codeql-analysis.yml"
+          },
+          {
+            "owners": [],
+            "path": ".github/workflows/pr-test.yml"
+          },
+          {
+            "owners": [],
+            "path": "kubernetes/requirements.txt"
+          }
+        ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -3660,17 +2958,31 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": null,
-        "version_changes": [],
+        "source_change": {
+          "from": "3.4.14",
+          "name": "bridgecrewio/checkov",
+          "to": "3.4.15"
+        },
+        "version_changes": [
+          {
+            "direction": "upgrade",
+            "ecosystem": "pypi",
+            "from": "3.4.14",
+            "level": "patch",
+            "location": "kubernetes/requirements.txt",
+            "name": "checkov",
+            "to": "3.4.15"
+          }
+        ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "dfeb6501b336fa9a8ec46fe5d652d7ce799f764bac35e4a18ade1bbbaf5af94e",
+      "previous_sbom_sha256": "8688a7af60e15f33dd885df7abce34a681277b4d7534cb2b6eee4468a6a026a5",
       "removed": 0,
-      "sbom_sha256": "8688a7af60e15f33dd885df7abce34a681277b4d7534cb2b6eee4468a6a026a5"
+      "sbom_sha256": "84570ff5e298ab2b9d5dfec2c87a8b93f23cbfb58593b31337a2b624ce84e6c9"
     },
-    "scanned_at": "2026-12-13T05:53:20+00:00",
+    "scanned_at": "2026-12-20T05:53:59+00:00",
     "scorecard": null,
-    "scorecard_note": "the OpenSSF public dataset entry is 1476 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
+    "scorecard_note": "the OpenSSF public dataset entry is 1483 days old (limit 30); the Scorecard CLI fallback was skipped because this shard's weekly budget was used",
     "vulnerabilities": [
       {
         "aliases": [
@@ -3679,10 +2991,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-144304",
-          "percentile": 0.30531,
+          "percentile": 0.30319,
           "score": 0.0035
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2026.10.18"
@@ -3690,7 +3002,7 @@
         "id": "GHSA-6q48-6c7w-9gw2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3715,10 +3027,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-78676",
-          "percentile": 0.47974,
+          "percentile": 0.47851,
           "score": 0.00556
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.59"
@@ -3726,7 +3038,7 @@
         "id": "GHSA-284h-m62q-gf8w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -3752,16 +3064,48 @@
         "version": "3.1.41"
       },
       {
+        "aliases": [],
+        "ecosystem": "pypi",
+        "epss": {
+          "cve": "CVE-2026-120506",
+          "percentile": 0.81916,
+          "score": 0.02008
+        },
+        "epss_date": "2026-12-19T12:00:20Z",
+        "fix_state": "unknown",
+        "fixed_in": [],
+        "id": "CVE-2026-120506",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.18",
+        "location": "Pipfile.lock",
+        "locations": [
+          "Pipfile.lock"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-14T22:30:03.312195049Z",
+        "osv_published": "2026-12-08T17:17:03.635Z",
+        "package": "orjson",
+        "purl": "pkg:pypi/orjson@3.11.5",
+        "severity": "Critical",
+        "summary": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120506",
+        "version": "3.11.5"
+      },
+      {
         "aliases": [
           "CVE-2026-128127"
         ],
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128127",
-          "percentile": 0.58555,
+          "percentile": 0.58641,
           "score": 0.00808
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3769,7 +3113,7 @@
         "id": "GHSA-24c4-3p7v-29cm",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3794,10 +3138,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128130",
-          "percentile": 0.49579,
+          "percentile": 0.49477,
           "score": 0.00585
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3805,7 +3149,7 @@
         "id": "GHSA-28qf-cpwq-vmc2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3830,10 +3174,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-123817",
-          "percentile": 0.43738,
+          "percentile": 0.43568,
           "score": 0.00489
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3841,7 +3185,7 @@
         "id": "GHSA-2g87-pp6c-29x5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3866,10 +3210,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128128",
-          "percentile": 0.49579,
+          "percentile": 0.49476,
           "score": 0.00585
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3877,7 +3221,7 @@
         "id": "GHSA-3rp8-rxj8-mvjw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3902,10 +3246,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128132",
-          "percentile": 0.51018,
+          "percentile": 0.50905,
           "score": 0.00612
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3913,7 +3257,7 @@
         "id": "GHSA-5rmc-48h2-hvcm",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3938,10 +3282,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111064",
-          "percentile": 0.42777,
+          "percentile": 0.42574,
           "score": 0.00475
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3949,7 +3293,7 @@
         "id": "GHSA-5wr8-gcqf-gqf3",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -3974,10 +3318,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111066",
-          "percentile": 0.44246,
+          "percentile": 0.44082,
           "score": 0.00496
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -3985,7 +3329,7 @@
         "id": "GHSA-9xw5-w5jj-pvcg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4010,10 +3354,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69244",
-          "percentile": 0.29366,
+          "percentile": 0.29162,
           "score": 0.0034
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.3"
@@ -4021,7 +3365,7 @@
         "id": "GHSA-cq5v-8q36-5273",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4046,10 +3390,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128131",
-          "percentile": 0.55044,
+          "percentile": 0.55052,
           "score": 0.00704
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -4057,7 +3401,7 @@
         "id": "GHSA-h4cc-hm5h-fmm9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4082,10 +3426,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128124",
-          "percentile": 0.55605,
+          "percentile": 0.55614,
           "score": 0.00719
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -4093,7 +3437,7 @@
         "id": "GHSA-jm3w-gw2p-xjfj",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4118,10 +3462,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128129",
-          "percentile": 0.55044,
+          "percentile": 0.55052,
           "score": 0.00704
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -4129,7 +3473,7 @@
         "id": "GHSA-pw86-h8fm-j323",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4154,10 +3498,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128126",
-          "percentile": 0.55045,
+          "percentile": 0.55052,
           "score": 0.00704
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -4165,7 +3509,7 @@
         "id": "GHSA-xgw8-8ccx-rmqh",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4190,16 +3534,16 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2024-23342",
-          "percentile": 0.63991,
+          "percentile": 0.64125,
           "score": 0.00985
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "not-fixed",
         "fixed_in": [],
         "id": "GHSA-wj6h-64fc-37mp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4224,10 +3568,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-87817",
-          "percentile": 0.38159,
+          "percentile": 0.37947,
           "score": 0.00419
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.60"
@@ -4235,7 +3579,7 @@
         "id": "GHSA-239g-whfq-7xj9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4267,10 +3611,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-87817",
-          "percentile": 0.38159,
+          "percentile": 0.37947,
           "score": 0.00419
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.60"
@@ -4278,7 +3622,7 @@
         "id": "GHSA-239g-whfq-7xj9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4300,7 +3644,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -4308,7 +3652,7 @@
         "id": "GHSA-23mf-xhv8-69c2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4337,7 +3681,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -4345,7 +3689,7 @@
         "id": "GHSA-23mf-xhv8-69c2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4370,10 +3714,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-67325",
-          "percentile": 0.8351,
+          "percentile": 0.83566,
           "score": 0.02209
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.51"
@@ -4381,7 +3725,7 @@
         "id": "GHSA-2f96-g7mh-g2hx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4410,7 +3754,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.57"
@@ -4418,7 +3762,7 @@
         "id": "GHSA-3f7w-8rr8-f37f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4450,10 +3794,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69097",
-          "percentile": 0.18114,
+          "percentile": 0.17911,
           "score": 0.00256
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.53"
@@ -4461,7 +3805,7 @@
         "id": "GHSA-3rp5-jjmw-4wv2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4493,10 +3837,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-76219",
-          "percentile": 0.24101,
+          "percentile": 0.23894,
           "score": 0.00299
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.58"
@@ -4504,7 +3848,7 @@
         "id": "GHSA-4gmw-gg2m-w46p",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4533,7 +3877,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.54"
@@ -4541,7 +3885,7 @@
         "id": "GHSA-6p8h-3wgx-97gf",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4573,10 +3917,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-44243",
-          "percentile": 0.39608,
+          "percentile": 0.394,
           "score": 0.00435
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.48"
@@ -4584,7 +3928,7 @@
         "id": "GHSA-7545-fcxq-7j24",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4616,10 +3960,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-78675",
-          "percentile": 0.05914,
+          "percentile": 0.05797,
           "score": 0.00166
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.59"
@@ -4627,7 +3971,7 @@
         "id": "GHSA-7833-fr7j-v32q",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4659,10 +4003,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-114145",
-          "percentile": 0.38581,
+          "percentile": 0.38378,
           "score": 0.00423
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.1"
@@ -4670,7 +4014,7 @@
         "id": "GHSA-83vg-56qc-22m7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4702,10 +4046,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-114145",
-          "percentile": 0.38581,
+          "percentile": 0.38378,
           "score": 0.00423
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.1"
@@ -4713,7 +4057,7 @@
         "id": "GHSA-83vg-56qc-22m7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4738,10 +4082,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-78677",
-          "percentile": 0.44914,
+          "percentile": 0.44759,
           "score": 0.00506
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.59"
@@ -4749,7 +4093,7 @@
         "id": "GHSA-8mcc-hrx5-hvxc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4778,7 +4122,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.55"
@@ -4786,7 +4130,7 @@
         "id": "GHSA-94p4-4cq8-9g67",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4818,10 +4162,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-67323",
-          "percentile": 0.70855,
+          "percentile": 0.70987,
           "score": 0.01251
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.51"
@@ -4829,7 +4173,7 @@
         "id": "GHSA-956x-8gvw-wg5v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4861,10 +4205,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-76218",
-          "percentile": 0.48209,
+          "percentile": 0.48088,
           "score": 0.0056
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.58"
@@ -4872,7 +4216,7 @@
         "id": "GHSA-9rj7-rf2p-w77r",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4901,7 +4245,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -4909,7 +4253,7 @@
         "id": "GHSA-f9j4-qggq-h239",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -4938,7 +4282,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -4946,7 +4290,7 @@
         "id": "GHSA-f9j4-qggq-h239",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -4968,7 +4312,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.54"
@@ -4976,7 +4320,7 @@
         "id": "GHSA-fjr4-x663-mwxc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5008,10 +4352,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-87819",
-          "percentile": 0.38562,
+          "percentile": 0.3836,
           "score": 0.00423
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.60"
@@ -5019,7 +4363,7 @@
         "id": "GHSA-g5vv-9gxw-82hx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5051,10 +4395,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-87819",
-          "percentile": 0.38562,
+          "percentile": 0.3836,
           "score": 0.00423
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.60"
@@ -5062,7 +4406,7 @@
         "id": "GHSA-g5vv-9gxw-82hx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5087,10 +4431,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-76222",
-          "percentile": 0.2846,
+          "percentile": 0.28256,
           "score": 0.00333
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.58"
@@ -5098,7 +4442,7 @@
         "id": "GHSA-hmq2-w58f-27jc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5127,7 +4471,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.58"
@@ -5135,7 +4479,7 @@
         "id": "GHSA-jm78-9fvv-mhgr",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5164,7 +4508,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -5172,7 +4516,7 @@
         "id": "GHSA-m64x-33q8-m5h7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5201,7 +4545,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -5209,7 +4553,7 @@
         "id": "GHSA-m64x-33q8-m5h7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5231,7 +4575,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.50"
@@ -5239,7 +4583,7 @@
         "id": "GHSA-mv93-w799-cj2w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5268,7 +4612,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.54"
@@ -5276,7 +4620,7 @@
         "id": "GHSA-r9mr-m37c-5fr3",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5308,10 +4652,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-42215",
-          "percentile": 0.57078,
+          "percentile": 0.57128,
           "score": 0.00762
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.47"
@@ -5319,7 +4663,7 @@
         "id": "GHSA-rpm5-65cw-6hj4",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5351,10 +4695,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-67322",
-          "percentile": 0.27769,
+          "percentile": 0.27556,
           "score": 0.00328
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.52"
@@ -5362,7 +4706,7 @@
         "id": "GHSA-rwj8-pgh3-r573",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5394,10 +4738,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-44244",
-          "percentile": 0.16743,
+          "percentile": 0.16536,
           "score": 0.00246
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.49"
@@ -5405,7 +4749,7 @@
         "id": "GHSA-v87r-6q3f-2j67",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5434,7 +4778,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -5442,7 +4786,7 @@
         "id": "GHSA-w8jc-g24h-crhw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5471,7 +4815,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -5479,7 +4823,7 @@
         "id": "GHSA-w8jc-g24h-crhw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5504,10 +4848,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-76220",
-          "percentile": 0.49876,
+          "percentile": 0.49784,
           "score": 0.0059
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.58"
@@ -5515,7 +4859,7 @@
         "id": "GHSA-wvpp-8hx9-p66j",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5547,10 +4891,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-42284",
-          "percentile": 0.50026,
+          "percentile": 0.49933,
           "score": 0.00593
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.47"
@@ -5558,7 +4902,7 @@
         "id": "GHSA-x2qx-6953-8485",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -5584,16 +4928,48 @@
         "version": "3.1.41"
       },
       {
+        "aliases": [],
+        "ecosystem": "pypi",
+        "epss": {
+          "cve": "CVE-2026-111182",
+          "percentile": 0.55949,
+          "score": 0.00728
+        },
+        "epss_date": "2026-12-19T12:00:20Z",
+        "fix_state": "unknown",
+        "fixed_in": [],
+        "id": "CVE-2026-111182",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.18",
+        "location": "Pipfile.lock",
+        "locations": [
+          "Pipfile.lock"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-14T22:30:03.313073692Z",
+        "osv_published": "2026-12-10T12:00:01.002Z",
+        "package": "orjson",
+        "purl": "pkg:pypi/orjson@3.11.5",
+        "severity": "High",
+        "summary": "Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning with 3.10.6 use XXH3, while earlier releases use WyHash or AHash; none of these hash functions are cryptographically secure. In all affected versions, the decoder reuses a cached k",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111182",
+        "version": "3.11.5"
+      },
+      {
         "aliases": [
           "CVE-2025-67221"
         ],
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2025-67221",
-          "percentile": 0.52054,
+          "percentile": 0.5195,
           "score": 0.00633
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.11.6"
@@ -5601,7 +4977,7 @@
         "id": "GHSA-hx9q-6w63-j58v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5626,10 +5002,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-126191",
-          "percentile": 0.48734,
+          "percentile": 0.48598,
           "score": 0.00569
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.0.2"
@@ -5637,7 +5013,7 @@
         "id": "GHSA-6655-6qjp-jx7x",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5662,10 +5038,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-126190",
-          "percentile": 0.49347,
+          "percentile": 0.49238,
           "score": 0.0058
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "4.0.0"
@@ -5673,7 +5049,7 @@
         "id": "GHSA-mmhr-3c5m-f64f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5698,10 +5074,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111063",
-          "percentile": 0.08686,
+          "percentile": 0.08517,
           "score": 0.00189
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -5709,7 +5085,7 @@
         "id": "GHSA-494j-54xm-rwp3",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5734,10 +5110,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54273",
-          "percentile": 0.21557,
+          "percentile": 0.21329,
           "score": 0.00279
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -5745,7 +5121,7 @@
         "id": "GHSA-4fvr-rgm6-gqmc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5770,10 +5146,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-128125",
-          "percentile": 0.456,
+          "percentile": 0.45452,
           "score": 0.00517
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -5781,7 +5157,7 @@
         "id": "GHSA-5pv8-vvhc-h7jv",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5806,10 +5182,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54277",
-          "percentile": 0.2703,
+          "percentile": 0.26812,
           "score": 0.00322
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -5817,7 +5193,7 @@
         "id": "GHSA-63hw-fmq6-xxg2",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5842,10 +5218,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111065",
-          "percentile": 0.37838,
+          "percentile": 0.37618,
           "score": 0.00416
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -5853,7 +5229,7 @@
         "id": "GHSA-6cjc-53gc-5rqm",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5878,10 +5254,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111748",
-          "percentile": 0.21496,
+          "percentile": 0.21268,
           "score": 0.00278
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -5889,7 +5265,7 @@
         "id": "GHSA-f9xw-jh8m-3mwq",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5914,10 +5290,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54278",
-          "percentile": 0.3598,
+          "percentile": 0.35768,
           "score": 0.00397
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -5925,7 +5301,7 @@
         "id": "GHSA-g3cq-j2xw-wf74",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5950,10 +5326,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-47265",
-          "percentile": 0.04272,
+          "percentile": 0.04175,
           "score": 0.0015
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.0"
@@ -5961,7 +5337,7 @@
         "id": "GHSA-hg6j-4rv6-33pg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -5986,10 +5362,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54276",
-          "percentile": 0.0754,
+          "percentile": 0.07394,
           "score": 0.00178
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -5997,7 +5373,7 @@
         "id": "GHSA-hpj7-wq8m-9hgp",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6022,10 +5398,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-34993",
-          "percentile": 0.0761,
+          "percentile": 0.07462,
           "score": 0.00179
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.0"
@@ -6033,7 +5409,7 @@
         "id": "GHSA-jg22-mg44-37j8",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6058,10 +5434,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-69243",
-          "percentile": 0.26282,
+          "percentile": 0.26069,
           "score": 0.00316
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.2"
@@ -6069,7 +5445,7 @@
         "id": "GHSA-mfx4-hv73-q22v",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6094,10 +5470,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-59881",
-          "percentile": 0.24432,
+          "percentile": 0.24229,
           "score": 0.00302
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.2"
@@ -6105,7 +5481,7 @@
         "id": "GHSA-mq44-7p77-q5h7",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6130,10 +5506,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111750",
-          "percentile": 0.31535,
+          "percentile": 0.31328,
           "score": 0.00359
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -6141,7 +5517,7 @@
         "id": "GHSA-pqxq-w44r-73xw",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6166,10 +5542,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54274",
-          "percentile": 0.24871,
+          "percentile": 0.24664,
           "score": 0.00305
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -6177,7 +5553,7 @@
         "id": "GHSA-xcgm-r5h9-7989",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6202,10 +5578,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-55244",
-          "percentile": 0.08945,
+          "percentile": 0.08785,
           "score": 0.00191
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.0.9"
@@ -6213,7 +5589,7 @@
         "id": "GHSA-89v8-rhwq-hf77",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock",
@@ -6236,7 +5612,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "1.0.9"
@@ -6244,7 +5620,7 @@
         "id": "GHSA-9w56-46f6-3qhx",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock",
@@ -6270,10 +5646,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-78679",
-          "percentile": 0.28755,
+          "percentile": 0.28551,
           "score": 0.00336
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.59"
@@ -6281,7 +5657,7 @@
         "id": "GHSA-3wxw-xv34-2frg",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6310,7 +5686,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.57"
@@ -6318,7 +5694,7 @@
         "id": "GHSA-539m-9xh6-q6rr",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6347,7 +5723,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.62"
@@ -6355,7 +5731,7 @@
         "id": "GHSA-59cr-6r3x-644w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6384,7 +5760,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.62"
@@ -6392,7 +5768,7 @@
         "id": "GHSA-59cr-6r3x-644w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6417,10 +5793,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-78678",
-          "percentile": 0.24459,
+          "percentile": 0.24257,
           "score": 0.00302
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.59"
@@ -6428,7 +5804,7 @@
         "id": "GHSA-5xxx-qhh7-9287",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6457,7 +5833,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -6465,7 +5841,7 @@
         "id": "GHSA-fx3j-rwgx-fr94",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6494,7 +5870,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -6502,7 +5878,7 @@
         "id": "GHSA-fx3j-rwgx-fr94",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6524,7 +5900,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -6532,7 +5908,7 @@
         "id": "GHSA-gq48-pqfc-9p58",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6561,7 +5937,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.2.0"
@@ -6569,7 +5945,7 @@
         "id": "GHSA-gq48-pqfc-9p58",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6594,10 +5970,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-76217",
-          "percentile": 0.31724,
+          "percentile": 0.31523,
           "score": 0.0036
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.58"
@@ -6605,7 +5981,7 @@
         "id": "GHSA-hh9p-6wh2-4mfc",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6634,7 +6010,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.56"
@@ -6642,7 +6018,7 @@
         "id": "GHSA-p538-c434-8v24",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "setup.py",
         "locations": [
           "setup.py"
@@ -6671,7 +6047,7 @@
         "aliases": [],
         "ecosystem": "pypi",
         "epss": null,
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.1.60"
@@ -6679,7 +6055,7 @@
         "id": "GHSA-whh4-5q6c-9v3x",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6704,10 +6080,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-104874",
-          "percentile": 0.40714,
+          "percentile": 0.40501,
           "score": 0.00448
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "6.9.1"
@@ -6715,7 +6091,7 @@
         "id": "GHSA-54p9-h82j-f925",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6734,16 +6110,48 @@
         "version": "6.7.1"
       },
       {
+        "aliases": [],
+        "ecosystem": "pypi",
+        "epss": {
+          "cve": "CVE-2026-111189",
+          "percentile": 0.39751,
+          "score": 0.00439
+        },
+        "epss_date": "2026-12-19T12:00:20Z",
+        "fix_state": "unknown",
+        "fixed_in": [],
+        "id": "CVE-2026-111189",
+        "kev": null,
+        "kev_cves": [],
+        "kev_snapshot": "2026.12.18",
+        "location": "Pipfile.lock",
+        "locations": [
+          "Pipfile.lock"
+        ],
+        "osv_confirmed": true,
+        "osv_coverage": {
+          "state": "confirmed"
+        },
+        "osv_modified": "2026-12-14T22:30:03.312698069Z",
+        "osv_published": "2026-12-10T12:00:02.881Z",
+        "package": "orjson",
+        "purl": "pkg:pypi/orjson@3.11.5",
+        "severity": "Medium",
+        "summary": "Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the buffer address and length from a C-contiguous memoryview without checking whether the view has been released. If an application erroneously passes a released view after its backing storage has been freed, the decoder reads through a dangl",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111189",
+        "version": "3.11.5"
+      },
+      {
         "aliases": [
           "CVE-2026-126192"
         ],
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-126192",
-          "percentile": 0.42935,
+          "percentile": 0.42735,
           "score": 0.00477
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.10.0"
@@ -6751,7 +6159,7 @@
         "id": "GHSA-4j63-6c4x-wfg4",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6776,10 +6184,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-126193",
-          "percentile": 0.44485,
+          "percentile": 0.44322,
           "score": 0.00499
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.0.2"
@@ -6787,7 +6195,7 @@
         "id": "GHSA-7g44-g9rc-x53w",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6812,10 +6220,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-86000",
-          "percentile": 0.40098,
+          "percentile": 0.39892,
           "score": 0.00441
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.9.0"
@@ -6823,7 +6231,7 @@
         "id": "GHSA-gjv8-xp57-g29c",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6848,10 +6256,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-85999",
-          "percentile": 0.30613,
+          "percentile": 0.30402,
           "score": 0.00351
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "2.9.0"
@@ -6859,7 +6267,7 @@
         "id": "GHSA-j934-xhv5-fg8f",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6884,10 +6292,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54279",
-          "percentile": 0.21556,
+          "percentile": 0.21331,
           "score": 0.00279
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -6895,7 +6303,7 @@
         "id": "GHSA-2fqr-mr3j-6wp8",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6920,10 +6328,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54275",
-          "percentile": 0.19506,
+          "percentile": 0.19286,
           "score": 0.00266
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -6931,7 +6339,7 @@
         "id": "GHSA-4m7w-qmgq-4wj5",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6956,10 +6364,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-54280",
-          "percentile": 0.21925,
+          "percentile": 0.21699,
           "score": 0.00281
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.1"
@@ -6967,7 +6375,7 @@
         "id": "GHSA-9x8q-7h8h-wcw9",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -6992,10 +6400,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-111749",
-          "percentile": 0.16549,
+          "percentile": 0.16349,
           "score": 0.00245
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.4"
@@ -7003,7 +6411,7 @@
         "id": "GHSA-gx76-c99x-2c96",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -7028,10 +6436,10 @@
         "ecosystem": "pypi",
         "epss": {
           "cve": "CVE-2026-50269",
-          "percentile": 0.24401,
+          "percentile": 0.24196,
           "score": 0.00301
         },
-        "epss_date": "2026-12-12T12:00:23Z",
+        "epss_date": "2026-12-19T12:00:20Z",
         "fix_state": "fixed",
         "fixed_in": [
           "3.14.0"
@@ -7039,7 +6447,7 @@
         "id": "GHSA-m6qw-4cw2-hm4m",
         "kev": null,
         "kev_cves": [],
-        "kev_snapshot": "2026.12.11",
+        "kev_snapshot": "2026.12.18",
         "location": "Pipfile.lock",
         "locations": [
           "Pipfile.lock"
@@ -7244,5 +6652,5 @@
       ]
     }
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-20"
 }
