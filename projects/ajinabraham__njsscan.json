@@ -486,6 +486,66 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+      "date": "2026-12-27",
+      "dependencies": 8,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 0,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": null,
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": 0,
+      "in_binary_resolved": 0,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "1.0.2",
+      "release_changed": false,
+      "release_evidence": null,
+      "release_integrity": "no-assets",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 5.3,
+      "scorecard_date": "2026-12-27",
+      "scorecard_note": null,
+      "scorecard_source": "scorecard-cli",
+      "unknown_direction": 0,
+      "upgraded": 0,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 0,
+        "Low": 0,
+        "Medium": 3,
+        "files": 4
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -499,8 +559,8 @@
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "49073617220",
-        "sbom_sha256": "1428db970228093c0a81a1d484176173cee7301967b0f777abb981197c44eee5"
+        "run_id": "50587922115",
+        "sbom_sha256": "2d393d878a16cc27ede2f14d2cb1a78f3d742c83cd9a1e969bcc80485ca27d32"
       },
       "dependency_state": "ok",
       "digest_coverage": {
@@ -530,6 +590,11 @@
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
+      "scorecard_not_compared": {
+        "from": 5.7,
+        "reason": "source changed",
+        "to": 5.3
+      },
       "still_affected_version_changed": [],
       "unknown_direction": [],
       "upgraded": [],
@@ -540,7 +605,7 @@
     },
     "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
     "compliance": {
-      "overall_score": 55,
+      "overall_score": 57,
       "standards": {
         "bsi_tr03183": {
           "failed_checks": [
@@ -550,9 +615,9 @@
             "Dependency Relationship",
             "SBOM Creator Contact"
           ],
-          "passed": 4,
-          "score": 44,
-          "total": 9
+          "passed": 5,
+          "score": 50,
+          "total": 10
         },
         "cisa": {
           "failed_checks": [
@@ -669,7 +734,7 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-20T05:53:03+00:00",
+      "queried_at": "2026-12-27T05:53:03+00:00",
       "states": {}
     },
     "ref": "1.0.2",
@@ -685,12 +750,12 @@
     },
     "released_at": "2026-10-27T02:11:00Z",
     "repository": "ajinabraham/njsscan",
-    "sbom_sha256": "2d393d878a16cc27ede2f14d2cb1a78f3d742c83cd9a1e969bcc80485ca27d32",
+    "sbom_sha256": "abbffcdefd04737405c5192f7791af4cebed24f20b0fd527d15a3c6e99c24b48",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "49073617220"
+        "run_id": "50587922115"
       },
       "changed": 0,
       "contract": "sbomlyze-diff-0.7",
@@ -733,11 +798,11 @@
         "version_changes": [],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "1428db970228093c0a81a1d484176173cee7301967b0f777abb981197c44eee5",
+      "previous_sbom_sha256": "2d393d878a16cc27ede2f14d2cb1a78f3d742c83cd9a1e969bcc80485ca27d32",
       "removed": 0,
-      "sbom_sha256": "2d393d878a16cc27ede2f14d2cb1a78f3d742c83cd9a1e969bcc80485ca27d32"
+      "sbom_sha256": "abbffcdefd04737405c5192f7791af4cebed24f20b0fd527d15a3c6e99c24b48"
     },
-    "scanned_at": "2026-12-20T05:53:01+00:00",
+    "scanned_at": "2026-12-27T05:52:59+00:00",
     "scorecard": {
       "checks": [
         {
@@ -748,6 +813,11 @@
         {
           "name": "CII-Best-Practices",
           "reason": "no effort to earn an OpenSSF best practices badge detected",
+          "score": 0
+        },
+        {
+          "name": "Dependency-Update-Tool",
+          "reason": "no update tool detected",
           "score": 0
         },
         {
@@ -766,13 +836,33 @@
           "score": 2
         },
         {
+          "name": "CI-Tests",
+          "reason": "6 out of 19 merged PRs checked by a CI test -- score normalized to 3",
+          "score": 3
+        },
+        {
+          "name": "SAST",
+          "reason": "SAST tool is not run on all commits -- score normalized to 4",
+          "score": 4
+        },
+        {
           "name": "Pinned-Dependencies",
           "reason": "dependency not pinned by hash detected -- score normalized to 5",
           "score": 5
         },
         {
+          "name": "Maintained",
+          "reason": "9 commit(s) and 0 issue activity found in the last 90 days -- score normalized to 7",
+          "score": 7
+        },
+        {
           "name": "Binary-Artifacts",
           "reason": "no binaries found in the repo",
+          "score": 10
+        },
+        {
+          "name": "Contributors",
+          "reason": "project has 4 contributing companies or organizations",
           "score": 10
         },
         {
@@ -786,11 +876,6 @@
           "score": 10
         },
         {
-          "name": "Maintained",
-          "reason": "12 commit(s) and 0 issue activity found in the last 90 days -- score normalized to 10",
-          "score": 10
-        },
-        {
           "name": "Packaging",
           "reason": "packaging workflow detected",
           "score": 10
@@ -801,9 +886,9 @@
           "score": 10
         },
         {
-          "name": "SAST",
-          "reason": "internal error: internal error: Client.Checks.ListCheckRunsForRef: error during graphqlHandler.setupCheckRuns: Although you appear to have the correct authorization credentials, the `cursor` organization has an IP allow list enabled, and your IP address is not permitted to access this resource.",
-          "score": -1
+          "name": "Vulnerabilities",
+          "reason": "0 existing vulnerabilities detected",
+          "score": 10
         },
         {
           "name": "Signed-Releases",
@@ -811,9 +896,9 @@
           "score": -1
         }
       ],
-      "date": "2026-11-30",
-      "score": 5.7,
-      "source": "openssf-api",
+      "date": "2026-12-27",
+      "score": 5.3,
+      "source": "scorecard-cli",
       "version": "v5.7.0"
     },
     "vulnerabilities": [],
@@ -853,5 +938,5 @@
       ]
     }
   },
-  "updated": "2026-12-20"
+  "updated": "2026-12-27"
 }

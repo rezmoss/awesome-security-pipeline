@@ -511,66 +511,106 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47",
+      "date": "2026-12-27",
+      "dependencies": 325,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 6,
+      "fixable": 0,
+      "go_binary_reason": "it may be compressed, for example with UPX, or not built with Go",
+      "go_binary_state": "unreadable-binary",
+      "go_version": null,
+      "in_binary": null,
+      "in_binary_new": null,
+      "in_binary_resolved": null,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "v3.101.0",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": null,
+        "failed": [],
+        "immutable_release": null,
+        "signature": "own-workflow"
+      },
+      "release_integrity": "verified",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 7.7,
+      "scorecard_date": "2026-12-21",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 2,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 3,
+        "Low": 1,
+        "Medium": 2,
+        "files": 11
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
     "archived": false,
     "category": "Pre-commit & Secrets Detection",
     "changes": {
-      "added": [
-        "actions/cache/restore@v6",
-        "actions/cache/save@v6"
-      ],
-      "added_detail": [
-        {
-          "ecosystem": "github",
-          "location": ".github/workflows/test.yml",
-          "locations": [
-            ".github/workflows/test.yml"
-          ],
-          "name": "actions/cache/restore",
-          "version": "v6"
-        },
-        {
-          "ecosystem": "github",
-          "location": ".github/workflows/test.yml",
-          "locations": [
-            ".github/workflows/test.yml"
-          ],
-          "name": "actions/cache/save",
-          "version": "v6"
-        }
-      ],
+      "added": [],
+      "added_detail": [],
       "advisory_state": "ok",
       "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "49073617220",
-        "sbom_sha256": "0672b1303bfb7440c6a37651ae44c772d0f0a536ea7595042821bd2a64d993bb"
+        "run_id": "50587922115",
+        "sbom_sha256": "7522b8744e7b3e14f4181f1dd0eca2f73333ea033511e53c00622b7cf00fa5b9"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 268
+          "go-h1": 301
         },
-        "comparable": 268,
+        "comparable": 301,
         "disjoint_kinds": 0,
         "packages_total": 344,
-        "same_version_pairs": 307
+        "same_version_pairs": 342
       },
-      "distinct_version_changes": 35,
+      "distinct_version_changes": 2,
       "downgraded": [],
       "file_changes": [
         ".github/workflows/codeql-analysis.yml",
         ".github/workflows/detector-corpora-test.yml",
-        ".github/workflows/detector-tests.yml",
         ".github/workflows/lint.yml",
-        ".github/workflows/performance.yml",
-        ".github/workflows/release.yml",
-        ".github/workflows/smoke.yml",
+        ".github/workflows/release-bot.yml",
         ".github/workflows/test.yml",
         "go.mod"
       ],
@@ -584,1049 +624,61 @@
       "new_advisories": 0,
       "new_severe": 0,
       "new_vulnerabilities": [],
-      "previous_ref": "v3.100.1",
+      "previous_ref": "v3.100.2",
       "release_changed": true,
-      "removed": [
-        "github.com/containerd/stargz-snapshotter/estargz@v0.16.3",
-        "github.com/docker/distribution@v2.8.3+incompatible",
-        "github.com/docker/docker@v28.5.2+incompatible",
-        "github.com/kjk/lzma@v0.0.0-20161016003348-3fd93898850d",
-        "github.com/mitchellh/go-homedir@v1.1.0",
-        "github.com/vbatts/tar-split@v0.12.1",
-        "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.45.0",
-        "go.opentelemetry.io/proto/otlp@v1.11.0"
-      ],
-      "removed_detail": [
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "github.com/containerd/stargz-snapshotter/estargz",
-          "version": "v0.16.3"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "github.com/docker/distribution",
-          "version": "v2.8.3+incompatible"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "github.com/docker/docker",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "github.com/kjk/lzma",
-          "version": "v0.0.0-20161016003348-3fd93898850d"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "github.com/mitchellh/go-homedir",
-          "version": "v1.1.0"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "github.com/vbatts/tar-split",
-          "version": "v0.12.1"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
-          "version": "v1.45.0"
-        },
-        {
-          "ecosystem": "golang",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "name": "go.opentelemetry.io/proto/otlp",
-          "version": "v1.11.0"
-        }
-      ],
-      "resolved_advisories": 9,
-      "resolved_vulnerabilities": [
-        {
-          "aliases": [
-            "CVE-2026-85747"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-85747",
-            "percentile": 0.12805,
-            "score": 0.00218
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-685w-q87j-wqw3",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-11-23T20:30:11.205860570Z",
-          "osv_published": "2026-10-15T20:22:02Z",
-          "package": "github.com/docker/distribution",
-          "purl": "pkg:golang/github.com/docker/distribution@v2.8.3%2Bincompatible",
-          "severity": "Medium",
-          "summary": "Distribution: Client `manifests.Get()` does not verify returned content against requested digest",
-          "url": "https://github.com/advisories/GHSA-685w-q87j-wqw3",
-          "version": "v2.8.3+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-92542"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-92542",
-            "percentile": 0.00039,
-            "score": 0.00068
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-6m9p-4h64-m6vh",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-10T22:10:38.130362232Z",
-          "osv_published": "2026-12-03T01:24:21Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "Medium",
-          "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
-          "url": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-33997"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-33997",
-            "percentile": 0.40901,
-            "score": 0.0045
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-pxq6-2prw-chj9",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-11-23T20:30:07.967334947Z",
-          "osv_published": "2026-03-27T17:38:09Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "Medium",
-          "summary": "Moby has an Off-by-one error in its plugin privilege validation",
-          "url": "https://github.com/advisories/GHSA-pxq6-2prw-chj9",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-42306"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-42306",
-            "percentile": 0.02883,
-            "score": 0.00132
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-rg2x-37c3-w2rh",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-09-10T03:50:47.528575532Z",
-          "osv_published": "2026-05-18T17:53:08Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "High",
-          "summary": "Docker: Race condition in docker cp allows bind mount redirection to host path",
-          "url": "https://github.com/advisories/GHSA-rg2x-37c3-w2rh",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-41568"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-41568",
-            "percentile": 0.03493,
-            "score": 0.0014
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-vp62-88p7-qqf5",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-09-10T03:51:07.017544565Z",
-          "osv_published": "2026-05-18T17:52:55Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "Medium",
-          "summary": "Docker: Race condition in docker cp allows creation of arbitrary empty files on the host via symlink swap",
-          "url": "https://github.com/advisories/GHSA-vp62-88p7-qqf5",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-34040",
-            "GHSA-x744-4wpc-v9h2"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-34040",
-            "percentile": 0.96147,
-            "score": 0.11031
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "unknown",
-          "fixed_in": [],
-          "id": "GO-2026-4887",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-11-23T20:30:07.958815145Z",
-          "osv_published": "2026-04-02T18:42:30Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "High",
-          "summary": "Moby has AuthZ plugin bypass when provided oversized request bodies in github.com/docker/docker",
-          "url": "https://github.com/moby/moby/security/advisories/GHSA-x744-4wpc-v9h2",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-41567"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-41567",
-            "percentile": 0.26529,
-            "score": 0.00318
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "not-fixed",
-          "fixed_in": [],
-          "id": "GHSA-x86f-5xw2-fm2r",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-09-10T03:50:47.998689316Z",
-          "osv_published": "2026-05-18T17:47:23Z",
-          "package": "github.com/docker/docker",
-          "purl": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible",
-          "severity": "High",
-          "summary": "Docker: `PUT /containers/{id}/archive` executes container binary on the host",
-          "url": "https://github.com/advisories/GHSA-x86f-5xw2-fm2r",
-          "version": "v28.5.2+incompatible"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97044"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-97044",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "0.64.0"
-          ],
-          "id": "GO-2026-7051",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-10T22:00:15.016958313Z",
-          "osv_published": "2026-12-08T23:02:11Z",
-          "package": "golang.org/x/net",
-          "purl": "pkg:golang/golang.org/x/net@v0.62.0",
-          "severity": "Unknown",
-          "summary": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-          "url": "https://go.dev/cl/851666",
-          "version": "v0.62.0"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97047"
-          ],
-          "ecosystem": "golang",
-          "epss": {
-            "cve": "CVE-2026-97047",
-            "percentile": 0.36092,
-            "score": 0.00398
-          },
-          "epss_date": "2026-12-12T12:00:23Z",
-          "fix_state": "fixed",
-          "fixed_in": [
-            "0.64.0"
-          ],
-          "id": "GO-2026-7052",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.11",
-          "location": "go.mod",
-          "locations": [
-            "go.mod"
-          ],
-          "osv_confirmed": true,
-          "osv_coverage": {
-            "state": "confirmed"
-          },
-          "osv_modified": "2026-12-10T22:00:10.303806871Z",
-          "osv_published": "2026-12-08T23:02:11Z",
-          "package": "golang.org/x/net",
-          "purl": "pkg:golang/golang.org/x/net@v0.62.0",
-          "severity": "Unknown",
-          "summary": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-          "url": "https://go.dev/cl/862201",
-          "version": "v0.62.0"
-        }
-      ],
+      "removed": [],
+      "removed_detail": [],
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": [],
       "still_affected_version_changed": [],
       "unknown_direction": [],
       "upgraded": [
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.0.0-20260423123151-7fcaee440f68",
-          "level": "prerelease",
-          "location": "go.mod",
-          "package": "github.com/avast/apkparser",
-          "to": "v0.0.0-20261208124133-fba114513238"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.48.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2",
-          "to": "v1.49.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.7.27",
+          "from": "v1.3.3",
           "level": "patch",
           "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-          "to": "v1.7.30"
+          "package": "github.com/envoyproxy/protoc-gen-validate",
+          "to": "v1.3.4"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v1.33.19",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/config",
-          "to": "v1.33.30"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.21.1",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/credentials",
-          "to": "v1.21.11"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.20.9",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-          "to": "v1.20.13"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.23.25",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
-          "to": "v1.23.38"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.5.12",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-          "to": "v1.5.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v2.8.12",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-          "to": "v2.8.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.5.12",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-          "to": "v1.5.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.13.25",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-          "to": "v1.13.28"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.11.13",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-          "to": "v1.11.17"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.14.12",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-          "to": "v1.14.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.20.12",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-          "to": "v1.20.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.114.10",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/s3",
-          "to": "v1.118.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.13.1",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/signin",
-          "to": "v1.15.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.48.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/sns",
-          "to": "v1.49.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.39.5",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/sso",
-          "to": "v1.40.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.44.5",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-          "to": "v1.45.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.52.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/aws-sdk-go-v2/service/sts",
-          "to": "v1.56.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.28.9",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/aws/smithy-go",
-          "to": "v1.29.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.3.10",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/charmbracelet/bubbletea",
-          "to": "v1.3.11"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.1.1-0.20250404203927-76690c660834",
-          "level": "prerelease",
-          "location": "go.mod",
-          "package": "github.com/charmbracelet/lipgloss",
-          "to": "v1.1.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v29.3.1+incompatible",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/docker/cli",
-          "to": "v29.7.2+incompatible"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v5.19.3",
+          "from": "v5.19.4",
           "level": "patch",
           "location": "go.mod",
           "package": "github.com/go-git/go-git/v5",
-          "to": "v5.19.4"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.20.6",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/google/go-containerregistry",
-          "to": "v0.22.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.20.3",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/klauspost/compress",
-          "to": "v1.20.5"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.54.2",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/moby/moby/api",
-          "to": "v1.55.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.4.1",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/moby/moby/client",
-          "to": "v0.5.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.7.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "github.com/pjbgf/sha1cd",
-          "to": "v0.8.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.0.0-20261027153024-0f42b087ac22",
-          "level": "prerelease",
-          "location": "go.mod",
-          "package": "github.com/trufflesecurity/ldap-verify",
-          "to": "v0.0.0-20261123214227-951f8aa1edae"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.2.8",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "github.com/trufflesecurity/overseer",
-          "to": "v1.2.9"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.59.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "golang.org/x/crypto",
-          "to": "v0.60.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.62.0",
-          "level": "minor",
-          "location": "go.mod",
-          "package": "golang.org/x/net",
-          "to": "v0.64.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.21.3",
-          "level": "patch",
-          "location": "go.mod",
-          "package": "pault.ag/go/debian",
-          "to": "v0.21.4"
+          "to": "v5.19.5"
         }
       ],
       "version_changes": [
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v0.0.0-20260423123151-7fcaee440f68",
-          "level": "prerelease",
-          "location": "go.mod",
-          "name": "github.com/avast/apkparser",
-          "to": "v0.0.0-20261208124133-fba114513238"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.48.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2",
-          "to": "v1.49.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.7.27",
+          "from": "v1.3.3",
           "level": "patch",
           "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-          "to": "v1.7.30"
+          "name": "github.com/envoyproxy/protoc-gen-validate",
+          "to": "v1.3.4"
         },
         {
           "direction": "upgrade",
           "ecosystem": "golang",
-          "from": "v1.33.19",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/config",
-          "to": "v1.33.30"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.21.1",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/credentials",
-          "to": "v1.21.11"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.20.9",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-          "to": "v1.20.13"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.23.25",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
-          "to": "v1.23.38"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.5.12",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-          "to": "v1.5.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v2.8.12",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-          "to": "v2.8.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.5.12",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-          "to": "v1.5.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.13.25",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-          "to": "v1.13.28"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.11.13",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-          "to": "v1.11.17"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.14.12",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-          "to": "v1.14.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.20.12",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-          "to": "v1.20.16"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.114.10",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/s3",
-          "to": "v1.118.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.13.1",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-          "to": "v1.15.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.48.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/sns",
-          "to": "v1.49.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.39.5",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-          "to": "v1.40.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.44.5",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-          "to": "v1.45.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.52.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-          "to": "v1.56.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.28.9",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/aws/smithy-go",
-          "to": "v1.29.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.3.10",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/charmbracelet/bubbletea",
-          "to": "v1.3.11"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.1.1-0.20250404203927-76690c660834",
-          "level": "prerelease",
-          "location": "go.mod",
-          "name": "github.com/charmbracelet/lipgloss",
-          "to": "v1.1.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v29.3.1+incompatible",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/docker/cli",
-          "to": "v29.7.2+incompatible"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v5.19.3",
+          "from": "v5.19.4",
           "level": "patch",
           "location": "go.mod",
           "name": "github.com/go-git/go-git/v5",
-          "to": "v5.19.4"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.20.6",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/google/go-containerregistry",
-          "to": "v0.22.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.20.3",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/klauspost/compress",
-          "to": "v1.20.5"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.54.2",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/moby/moby/api",
-          "to": "v1.55.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.4.1",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/moby/moby/client",
-          "to": "v0.5.1"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.7.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "github.com/pjbgf/sha1cd",
-          "to": "v0.8.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.0.0-20261027153024-0f42b087ac22",
-          "level": "prerelease",
-          "location": "go.mod",
-          "name": "github.com/trufflesecurity/ldap-verify",
-          "to": "v0.0.0-20261123214227-951f8aa1edae"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v1.2.8",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "github.com/trufflesecurity/overseer",
-          "to": "v1.2.9"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.59.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "golang.org/x/crypto",
-          "to": "v0.60.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.62.0",
-          "level": "minor",
-          "location": "go.mod",
-          "name": "golang.org/x/net",
-          "to": "v0.64.0"
-        },
-        {
-          "direction": "upgrade",
-          "ecosystem": "golang",
-          "from": "v0.21.3",
-          "level": "patch",
-          "location": "go.mod",
-          "name": "pault.ag/go/debian",
-          "to": "v0.21.4"
+          "to": "v5.19.5"
         }
       ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821",
+    "commit": "3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47",
     "compliance": {
-      "overall_score": 55,
+      "overall_score": 57,
       "standards": {
         "bsi_tr03183": {
           "failed_checks": [
@@ -1636,9 +688,9 @@
             "Dependency Relationship",
             "SBOM Creator Contact"
           ],
-          "passed": 4,
-          "score": 44,
-          "total": 9
+          "passed": 5,
+          "score": 50,
+          "total": 10
         },
         "cisa": {
           "failed_checks": [
@@ -2576,8 +1628,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/envoyproxy/protoc-gen-validate",
-        "purl": "pkg:golang/github.com/envoyproxy/protoc-gen-validate@v1.3.3",
-        "version": "v1.3.3"
+        "purl": "pkg:golang/github.com/envoyproxy/protoc-gen-validate@v1.3.4",
+        "version": "v1.3.4"
       },
       {
         "ecosystem": "golang",
@@ -2672,8 +1724,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/go-git/go-git/v5",
-        "purl": "pkg:golang/github.com/go-git/go-git/v5@v5.19.4",
-        "version": "v5.19.4"
+        "purl": "pkg:golang/github.com/go-git/go-git/v5@v5.19.5",
+        "version": "v5.19.5"
       },
       {
         "ecosystem": "golang",
@@ -4270,7 +3322,7 @@
     ],
     "description": "Find credentials in git history and live systems",
     "errors": [],
-    "go_binary_note": "trufflehog_3.100.2_linux_amd64.tar.gz could not be analyzed: no Go build information (the binary may be compressed, for example with UPX, or not built with Go)",
+    "go_binary_note": "trufflehog_3.101.0_linux_amd64.tar.gz could not be analyzed: no Go build information (the binary may be compressed, for example with UPX, or not built with Go)",
     "go_binary_status": {
       "reason": "it may be compressed, for example with UPX, or not built with Go",
       "state": "unreadable-binary"
@@ -4304,13 +3356,13 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-20T05:55:26+00:00",
+      "queried_at": "2026-12-27T05:54:41+00:00",
       "states": {}
     },
-    "ref": "v3.100.2",
+    "ref": "v3.101.0",
     "ref_kind": "release",
     "release_integrity": {
-      "asset": "trufflehog_3.100.2_linux_amd64.tar.gz",
+      "asset": "trufflehog_3.101.0_linux_amd64.tar.gz",
       "assets": 9,
       "build_provenance": null,
       "checksums_published": true,
@@ -4318,10 +3370,10 @@
       "immutable_release": null,
       "methods": [
         {
-          "covers": "checksums file trufflehog_3.100.2_checksums.txt",
+          "covers": "checksums file trufflehog_3.101.0_checksums.txt",
           "identity": "GitHub Actions workflow in trufflesecurity/trufflehog",
           "method": "cosign",
-          "signer": "URI:https://github.com/trufflesecurity/trufflehog/.github/workflows/release.yml@refs/tags/v3.100.2",
+          "signer": "URI:https://github.com/trufflesecurity/trufflehog/.github/workflows/release.yml@refs/tags/v3.101.0",
           "status": "verified"
         }
       ],
@@ -4329,71 +3381,53 @@
       "sbom_published": false,
       "signature": "own-workflow",
       "signatures_published": true,
-      "signer": "URI:https://github.com/trufflesecurity/trufflehog/.github/workflows/release.yml@refs/tags/v3.100.2",
+      "signer": "URI:https://github.com/trufflesecurity/trufflehog/.github/workflows/release.yml@refs/tags/v3.101.0",
       "verdict": "verified"
     },
-    "released_at": "2026-12-17T15:52:12Z",
+    "released_at": "2026-12-22T21:22:59Z",
     "repository": "trufflesecurity/trufflehog",
-    "sbom_sha256": "7522b8744e7b3e14f4181f1dd0eca2f73333ea033511e53c00622b7cf00fa5b9",
+    "sbom_sha256": "f47ae7804f14a12f051060b650f0538469885e2c6bd5d7d85ea8ebe6302b90de",
     "sbomlyze_diff": {
-      "added": 2,
+      "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "49073617220"
+        "run_id": "50587922115"
       },
-      "changed": 35,
+      "changed": 2,
       "contract": "sbomlyze-diff-0.7",
       "drift": {
-        "distinct_version_changes": 35,
+        "distinct_version_changes": 2,
         "downgrades": 0,
-        "file_changes": 9,
+        "file_changes": 6,
         "integrity_drift": 0,
         "license_changes": 0,
         "metadata_drift": 0,
         "owned_file_drift": 0,
         "owned_files_changed": 0,
         "unknown_direction": 0,
-        "upgrades": 35,
-        "version_drift": 35
+        "upgrades": 2,
+        "version_drift": 2
       },
       "findings": [
-        "Scanned trufflesecurity/trufflehog changed: v3.100.1 \u2192 v3.100.2",
-        "Inventory: -6 components (-1.7%)",
-        "35 version upgrades (15 minor, 17 patch, 3 prerelease) among 342 shared packages",
-        "9 file entries changed content (not package integrity drift): /.github/workflows/codeql-analysis.yml, /.github/workflows/detector-corpora-test.yml, /.github/workflows/detector-tests.yml, /.github/workflows/lint.yml, /.github/workflows/performance.yml + 4 more"
+        "Scanned trufflesecurity/trufflehog changed: v3.100.2 \u2192 v3.101.0",
+        "2 version upgrades among 344 shared packages",
+        "6 file entries changed content (not package integrity drift): /.github/workflows/codeql-analysis.yml, /.github/workflows/detector-corpora-test.yml, /.github/workflows/lint.yml, /.github/workflows/release-bot.yml, /.github/workflows/test.yml + 1 more",
+        "Unchanged package types: github (39)",
+        "golang: 304 packages before and after (2 version changes)"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
-        "added": [
-          {
-            "ecosystem": "github",
-            "location": ".github/workflows/test.yml",
-            "locations": [
-              ".github/workflows/test.yml"
-            ],
-            "name": "actions/cache/restore",
-            "version": "v6"
-          },
-          {
-            "ecosystem": "github",
-            "location": ".github/workflows/test.yml",
-            "locations": [
-              ".github/workflows/test.yml"
-            ],
-            "name": "actions/cache/save",
-            "version": "v6"
-          }
-        ],
+        "added": [],
         "digest_coverage": {
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 268
+            "go-h1": 301
           },
-          "comparable": 268,
+          "comparable": 301,
           "disjoint_kinds": 0,
           "packages_total": 344,
-          "same_version_pairs": 307
+          "same_version_pairs": 342
         },
         "file_changes": [
           {
@@ -4406,23 +3440,11 @@
           },
           {
             "owners": [],
-            "path": ".github/workflows/detector-tests.yml"
-          },
-          {
-            "owners": [],
             "path": ".github/workflows/lint.yml"
           },
           {
             "owners": [],
-            "path": ".github/workflows/performance.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/release.yml"
-          },
-          {
-            "owners": [],
-            "path": ".github/workflows/smoke.yml"
+            "path": ".github/workflows/release-bot.yml"
           },
           {
             "owners": [],
@@ -4448,409 +3470,39 @@
         "metadata_changes": [],
         "moved": [],
         "owned_file_drift": [],
-        "removed": [
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "github.com/containerd/stargz-snapshotter/estargz",
-            "version": "v0.16.3"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "github.com/docker/distribution",
-            "version": "v2.8.3+incompatible"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "github.com/docker/docker",
-            "version": "v28.5.2+incompatible"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "github.com/kjk/lzma",
-            "version": "v0.0.0-20161016003348-3fd93898850d"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "github.com/mitchellh/go-homedir",
-            "version": "v1.1.0"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "github.com/vbatts/tar-split",
-            "version": "v0.12.1"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
-            "version": "v1.45.0"
-          },
-          {
-            "ecosystem": "golang",
-            "location": "go.mod",
-            "locations": [
-              "go.mod"
-            ],
-            "name": "go.opentelemetry.io/proto/otlp",
-            "version": "v1.11.0"
-          }
-        ],
+        "removed": [],
         "source_change": {
-          "from": "v3.100.1",
+          "from": "v3.100.2",
           "name": "trufflesecurity/trufflehog",
-          "to": "v3.100.2"
+          "to": "v3.101.0"
         },
         "version_changes": [
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v0.0.0-20260423123151-7fcaee440f68",
-            "level": "prerelease",
-            "location": "go.mod",
-            "name": "github.com/avast/apkparser",
-            "to": "v0.0.0-20261208124133-fba114513238"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.48.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2",
-            "to": "v1.49.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.7.27",
+            "from": "v1.3.3",
             "level": "patch",
             "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-            "to": "v1.7.30"
+            "name": "github.com/envoyproxy/protoc-gen-validate",
+            "to": "v1.3.4"
           },
           {
             "direction": "upgrade",
             "ecosystem": "golang",
-            "from": "v1.33.19",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/config",
-            "to": "v1.33.30"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.21.1",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/credentials",
-            "to": "v1.21.11"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.20.9",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-            "to": "v1.20.13"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.23.25",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
-            "to": "v1.23.38"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.5.12",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-            "to": "v1.5.16"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v2.8.12",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-            "to": "v2.8.16"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.5.12",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-            "to": "v1.5.16"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.13.25",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-            "to": "v1.13.28"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.11.13",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-            "to": "v1.11.17"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.14.12",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-            "to": "v1.14.16"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.20.12",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-            "to": "v1.20.16"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.114.10",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/s3",
-            "to": "v1.118.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.13.1",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-            "to": "v1.15.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.48.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/sns",
-            "to": "v1.49.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.39.5",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-            "to": "v1.40.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.44.5",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-            "to": "v1.45.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.52.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-            "to": "v1.56.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.28.9",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/aws/smithy-go",
-            "to": "v1.29.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.3.10",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/charmbracelet/bubbletea",
-            "to": "v1.3.11"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.1.1-0.20250404203927-76690c660834",
-            "level": "prerelease",
-            "location": "go.mod",
-            "name": "github.com/charmbracelet/lipgloss",
-            "to": "v1.1.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v29.3.1+incompatible",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/docker/cli",
-            "to": "v29.7.2+incompatible"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v5.19.3",
+            "from": "v5.19.4",
             "level": "patch",
             "location": "go.mod",
             "name": "github.com/go-git/go-git/v5",
-            "to": "v5.19.4"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.20.6",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/google/go-containerregistry",
-            "to": "v0.22.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.20.3",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/klauspost/compress",
-            "to": "v1.20.5"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.54.2",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/moby/moby/api",
-            "to": "v1.55.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.4.1",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/moby/moby/client",
-            "to": "v0.5.1"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.7.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "github.com/pjbgf/sha1cd",
-            "to": "v0.8.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.0.0-20261027153024-0f42b087ac22",
-            "level": "prerelease",
-            "location": "go.mod",
-            "name": "github.com/trufflesecurity/ldap-verify",
-            "to": "v0.0.0-20261123214227-951f8aa1edae"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v1.2.8",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "github.com/trufflesecurity/overseer",
-            "to": "v1.2.9"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.59.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "golang.org/x/crypto",
-            "to": "v0.60.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.62.0",
-            "level": "minor",
-            "location": "go.mod",
-            "name": "golang.org/x/net",
-            "to": "v0.64.0"
-          },
-          {
-            "direction": "upgrade",
-            "ecosystem": "golang",
-            "from": "v0.21.3",
-            "level": "patch",
-            "location": "go.mod",
-            "name": "pault.ag/go/debian",
-            "to": "v0.21.4"
+            "to": "v5.19.5"
           }
         ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "0672b1303bfb7440c6a37651ae44c772d0f0a536ea7595042821bd2a64d993bb",
-      "removed": 8,
-      "sbom_sha256": "7522b8744e7b3e14f4181f1dd0eca2f73333ea033511e53c00622b7cf00fa5b9"
+      "previous_sbom_sha256": "7522b8744e7b3e14f4181f1dd0eca2f73333ea033511e53c00622b7cf00fa5b9",
+      "removed": 0,
+      "sbom_sha256": "f47ae7804f14a12f051060b650f0538469885e2c6bd5d7d85ea8ebe6302b90de"
     },
-    "scanned_at": "2026-12-20T05:55:20+00:00",
+    "scanned_at": "2026-12-27T05:54:36+00:00",
     "scorecard": {
       "checks": [
         {
@@ -4885,7 +3537,7 @@
         },
         {
           "name": "Code-Review",
-          "reason": "Found 25/26 approved changesets -- score normalized to 9",
+          "reason": "Found 23/24 approved changesets -- score normalized to 9",
           "score": 9
         },
         {
@@ -4924,7 +3576,7 @@
           "score": -1
         }
       ],
-      "date": "2026-12-07",
+      "date": "2026-12-21",
       "score": 7.7,
       "source": "openssf-api",
       "version": "v5.7.0"
@@ -4996,5 +3648,5 @@
       ]
     }
   },
-  "updated": "2026-12-20"
+  "updated": "2026-12-27"
 }

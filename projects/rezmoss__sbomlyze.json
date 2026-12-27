@@ -554,6 +554,76 @@
       },
       "workflow_new": 0,
       "workflow_resolved": 0
+    },
+    {
+      "added": 0,
+      "advisory_state": "ok",
+      "binary_analysis": null,
+      "commit": "ffae03544306e66079dc3f238d9b4c35e1080286",
+      "date": "2026-12-27",
+      "dependencies": 53,
+      "dependency_state": "ok",
+      "downgraded": 0,
+      "errors": [],
+      "file_changes": 1,
+      "fixable": 0,
+      "go_binary_reason": null,
+      "go_binary_state": "analyzed",
+      "go_version": "go1.26.12",
+      "in_binary": {
+        "dependencies": 0,
+        "records": 0,
+        "stdlib": 0,
+        "total": 0
+      },
+      "in_binary_new": 0,
+      "in_binary_resolved": 5,
+      "kev": null,
+      "kev_new": 0,
+      "kev_new_match": 0,
+      "license_changes": 0,
+      "method": "sbomlyze-occurrence-v1",
+      "moved": 0,
+      "new_advisories": 0,
+      "new_severe": 0,
+      "new_vulnerabilities": 0,
+      "osv_confirmed": 0,
+      "osv_only": 0,
+      "ref": "v0.9.3",
+      "release_changed": true,
+      "release_evidence": {
+        "build_provenance": "verified",
+        "failed": [],
+        "immutable_release": null,
+        "signature": "own-workflow"
+      },
+      "release_integrity": "verified",
+      "removed": 0,
+      "resolved_advisories": 0,
+      "resolved_vulnerabilities": 0,
+      "scorecard": 9.6,
+      "scorecard_date": "2026-12-21",
+      "scorecard_note": null,
+      "scorecard_source": "openssf-api",
+      "unknown_direction": 0,
+      "upgraded": 4,
+      "vulnerabilities": {
+        "Critical": 0,
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "Negligible": 0,
+        "Unknown": 0
+      },
+      "vulnerable_packages": 0,
+      "workflow": {
+        "High": 0,
+        "Low": 0,
+        "Medium": 0,
+        "files": 9
+      },
+      "workflow_new": 0,
+      "workflow_resolved": 0
     }
   ],
   "latest": {
@@ -563,35 +633,40 @@
       "added": [],
       "added_detail": [],
       "advisory_state": "ok",
-      "any": false,
+      "any": true,
       "baseline": false,
       "dependency_baseline": {
         "attempt": "1",
-        "run_id": "49073617220",
-        "sbom_sha256": "72efda42d90441fc39bd9963002398c1253b779c0e4ea1f09d725c1b7afe3971"
+        "run_id": "50587922115",
+        "sbom_sha256": "83ea637d76514e2c2646d5dc3b582d96f7151c0fa523eeaeb3510efc445a7623"
       },
       "dependency_state": "ok",
       "digest_coverage": {
         "after_only": 0,
         "before_only": 0,
         "by_kind": {
-          "go-h1": 36
+          "go-h1": 32
         },
-        "comparable": 36,
+        "comparable": 32,
         "disjoint_kinds": 0,
         "packages_total": 64,
-        "same_version_pairs": 64
+        "same_version_pairs": 60
       },
-      "distinct_version_changes": null,
+      "distinct_version_changes": 4,
       "downgraded": [],
-      "file_changes": [],
+      "file_changes": [
+        "go.mod"
+      ],
       "in_binary_new": [],
-      "in_binary_resolved": [],
+      "in_binary_resolved": [
+        "GO-2026-7037",
+        "GO-2026-7039",
+        "GO-2026-7049",
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ],
       "integrity_changes": [],
       "integrity_drift": 0,
-      "kev_method": "snapshot difference",
-      "kev_new": [],
-      "kev_new_match": [],
       "license_changes": [],
       "metadata_changes": [],
       "method": "sbomlyze-occurrence-v1",
@@ -600,22 +675,100 @@
       "new_severe": 0,
       "new_vulnerabilities": [],
       "previous_ref": "v0.9.0",
-      "release_changed": false,
+      "release_changed": true,
       "removed": [],
       "removed_detail": [],
       "resolved_advisories": 0,
       "resolved_vulnerabilities": [],
+      "scorecard": {
+        "from": 9.2,
+        "to": 9.6
+      },
       "still_affected_version_changed": [],
       "unknown_direction": [],
-      "upgraded": [],
-      "version_changes": [],
+      "upgraded": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v1.0.0",
+          "level": "patch",
+          "location": "go.mod",
+          "package": "github.com/charmbracelet/bubbles",
+          "to": "v1.0.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v1.3.10",
+          "level": "patch",
+          "location": "go.mod",
+          "package": "github.com/charmbracelet/bubbletea",
+          "to": "v1.3.11"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v1.1.0",
+          "level": "patch",
+          "location": "go.mod",
+          "package": "github.com/charmbracelet/lipgloss",
+          "to": "v1.1.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.43.0",
+          "level": "minor",
+          "location": "go.mod",
+          "package": "golang.org/x/mod",
+          "to": "v0.44.0"
+        }
+      ],
+      "version_changes": [
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v1.0.0",
+          "level": "patch",
+          "location": "go.mod",
+          "name": "github.com/charmbracelet/bubbles",
+          "to": "v1.0.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v1.3.10",
+          "level": "patch",
+          "location": "go.mod",
+          "name": "github.com/charmbracelet/bubbletea",
+          "to": "v1.3.11"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v1.1.0",
+          "level": "patch",
+          "location": "go.mod",
+          "name": "github.com/charmbracelet/lipgloss",
+          "to": "v1.1.1"
+        },
+        {
+          "direction": "upgrade",
+          "ecosystem": "golang",
+          "from": "v0.43.0",
+          "level": "minor",
+          "location": "go.mod",
+          "name": "golang.org/x/mod",
+          "to": "v0.44.0"
+        }
+      ],
       "version_set_changes": [],
       "workflow_new": 0,
       "workflow_resolved": 0
     },
-    "commit": "977090671fe53fe1b31a86bc71fe84c268619ec5",
+    "commit": "ffae03544306e66079dc3f238d9b4c35e1080286",
     "compliance": {
-      "overall_score": 55,
+      "overall_score": 57,
       "standards": {
         "bsi_tr03183": {
           "failed_checks": [
@@ -625,9 +778,9 @@
             "Dependency Relationship",
             "SBOM Creator Contact"
           ],
-          "passed": 4,
-          "score": 44,
-          "total": 9
+          "passed": 5,
+          "score": 50,
+          "total": 10
         },
         "cisa": {
           "failed_checks": [
@@ -821,16 +974,16 @@
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/charmbracelet/bubbles",
-        "purl": "pkg:golang/github.com/charmbracelet/bubbles@v1.0.0",
-        "version": "v1.0.0"
+        "purl": "pkg:golang/github.com/charmbracelet/bubbles@v1.0.1",
+        "version": "v1.0.1"
       },
       {
         "ecosystem": "golang",
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/charmbracelet/bubbletea",
-        "purl": "pkg:golang/github.com/charmbracelet/bubbletea@v1.3.10",
-        "version": "v1.3.10"
+        "purl": "pkg:golang/github.com/charmbracelet/bubbletea@v1.3.11",
+        "version": "v1.3.11"
       },
       {
         "ecosystem": "golang",
@@ -845,8 +998,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "github.com/charmbracelet/lipgloss",
-        "purl": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.0",
-        "version": "v1.1.0"
+        "purl": "pkg:golang/github.com/charmbracelet/lipgloss@v1.1.1",
+        "version": "v1.1.1"
       },
       {
         "ecosystem": "golang",
@@ -1053,8 +1206,8 @@
         "licenses": [],
         "location": "go.mod",
         "name": "golang.org/x/mod",
-        "purl": "pkg:golang/golang.org/x/mod@v0.43.0",
-        "version": "v0.43.0"
+        "purl": "pkg:golang/golang.org/x/mod@v0.44.0",
+        "version": "v0.44.0"
       },
       {
         "ecosystem": "golang",
@@ -1084,123 +1237,12 @@
     "description": "Compare SBOMs to detect supply-chain drift",
     "errors": [],
     "go_binary": {
-      "asset": "sbomlyze_0.9.0_Linux_x86_64.tar.gz",
+      "asset": "sbomlyze_0.9.3_Linux_x86_64.tar.gz",
       "binary": "sbomlyze",
       "db": "https://vuln.go.dev",
       "db_last_modified": "2026-12-16T21:59:06Z",
-      "findings": [
-        {
-          "aliases": [
-            "CVE-2026-97048"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97048",
-            "percentile": 0.68355,
-            "score": 0.01142
-          },
-          "epss_date": "2026-12-19T12:00:20Z",
-          "fixed_version": "v1.26.12",
-          "id": "GO-2026-7037",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.18",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
-          "version": "v1.26.11"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97049"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97049",
-            "percentile": 0.64691,
-            "score": 0.01003
-          },
-          "epss_date": "2026-12-19T12:00:20Z",
-          "fixed_version": "v1.26.12",
-          "id": "GO-2026-7039",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.18",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
-          "version": "v1.26.11"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97053"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97053",
-            "percentile": 0.56061,
-            "score": 0.00731
-          },
-          "epss_date": "2026-12-19T12:00:20Z",
-          "fixed_version": "v1.26.12",
-          "id": "GO-2026-7049",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.18",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
-          "version": "v1.26.11"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97044"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97044",
-            "percentile": 0.72016,
-            "score": 0.01302
-          },
-          "epss_date": "2026-12-19T12:00:20Z",
-          "fixed_version": "v1.26.12",
-          "id": "GO-2026-7051",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.18",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive CPU consumption in IDNA processing in net/http",
-          "version": "v1.26.11"
-        },
-        {
-          "aliases": [
-            "CVE-2026-97047"
-          ],
-          "epss": {
-            "cve": "CVE-2026-97047",
-            "percentile": 0.72016,
-            "score": 0.01302
-          },
-          "epss_date": "2026-12-19T12:00:20Z",
-          "fixed_version": "v1.26.12",
-          "id": "GO-2026-7052",
-          "kev": null,
-          "kev_cves": [],
-          "kev_snapshot": "2026.12.18",
-          "level": "symbol",
-          "modified": "2026-12-08T23:02:11Z",
-          "module": "stdlib",
-          "published": "2026-12-08T23:02:11Z",
-          "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
-          "version": "v1.26.11"
-        }
-      ],
-      "go_version": "go1.26.11",
+      "findings": [],
+      "go_version": "go1.26.12",
       "main_module": "github.com/rezmoss/sbomlyze"
     },
     "go_binary_status": {
@@ -1234,13 +1276,13 @@
     },
     "osv_api": {
       "available": true,
-      "queried_at": "2026-12-20T05:55:04+00:00",
+      "queried_at": "2026-12-27T05:54:38+00:00",
       "states": {}
     },
-    "ref": "v0.9.0",
+    "ref": "v0.9.3",
     "ref_kind": "release",
     "release_integrity": {
-      "asset": "sbomlyze_0.9.0_Linux_x86_64.tar.gz",
+      "asset": "sbomlyze_0.9.3_Linux_x86_64.tar.gz",
       "assets": 34,
       "build_provenance": "verified",
       "checksums_published": true,
@@ -1269,21 +1311,36 @@
       "signer": "URI:https://github.com/rezmoss/sbomlyze/.github/workflows/release.yml@refs/heads/main",
       "verdict": "verified"
     },
-    "released_at": "2026-12-06T21:18:15Z",
+    "released_at": "2026-12-20T19:20:39Z",
     "repository": "rezmoss/sbomlyze",
-    "sbom_sha256": "83ea637d76514e2c2646d5dc3b582d96f7151c0fa523eeaeb3510efc445a7623",
+    "sbom_sha256": "cfbd56838f9f0342b6ac161225bd93f4bfbbfd09350979e9cbed30a44c368c4f",
     "sbomlyze_diff": {
       "added": 0,
       "baseline": {
         "attempt": "1",
-        "run_id": "49073617220"
+        "run_id": "50587922115"
       },
-      "changed": 0,
+      "changed": 4,
       "contract": "sbomlyze-diff-0.7",
-      "drift": {},
+      "drift": {
+        "distinct_version_changes": 4,
+        "downgrades": 0,
+        "file_changes": 1,
+        "integrity_drift": 0,
+        "license_changes": 0,
+        "metadata_drift": 0,
+        "owned_file_drift": 0,
+        "owned_files_changed": 0,
+        "unknown_direction": 0,
+        "upgrades": 4,
+        "version_drift": 4
+      },
       "findings": [
-        "No version changes among 64 shared packages",
-        "Unchanged package types: golang (36), github (28)"
+        "Scanned rezmoss/sbomlyze changed: v0.9.0 \u2192 v0.9.3",
+        "4 version upgrades (1 minor, 3 patch) among 64 shared packages",
+        "1 file entry changed content (not package integrity drift): /go.mod",
+        "Unchanged package types: github (28)",
+        "golang: 36 packages before and after (4 version changes)"
       ],
       "html": "sbomlyze-diff.html",
       "occurrences": {
@@ -1292,14 +1349,19 @@
           "after_only": 0,
           "before_only": 0,
           "by_kind": {
-            "go-h1": 36
+            "go-h1": 32
           },
-          "comparable": 36,
+          "comparable": 32,
           "disjoint_kinds": 0,
           "packages_total": 64,
-          "same_version_pairs": 64
+          "same_version_pairs": 60
         },
-        "file_changes": [],
+        "file_changes": [
+          {
+            "owners": [],
+            "path": "go.mod"
+          }
+        ],
         "file_coverage": {
           "ambiguous_paths": 0,
           "config_unknown": 0,
@@ -1316,22 +1378,58 @@
         "moved": [],
         "owned_file_drift": [],
         "removed": [],
-        "source_change": null,
-        "version_changes": [],
+        "source_change": {
+          "from": "v0.9.0",
+          "name": "rezmoss/sbomlyze",
+          "to": "v0.9.3"
+        },
+        "version_changes": [
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v1.0.0",
+            "level": "patch",
+            "location": "go.mod",
+            "name": "github.com/charmbracelet/bubbles",
+            "to": "v1.0.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v1.3.10",
+            "level": "patch",
+            "location": "go.mod",
+            "name": "github.com/charmbracelet/bubbletea",
+            "to": "v1.3.11"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v1.1.0",
+            "level": "patch",
+            "location": "go.mod",
+            "name": "github.com/charmbracelet/lipgloss",
+            "to": "v1.1.1"
+          },
+          {
+            "direction": "upgrade",
+            "ecosystem": "golang",
+            "from": "v0.43.0",
+            "level": "minor",
+            "location": "go.mod",
+            "name": "golang.org/x/mod",
+            "to": "v0.44.0"
+          }
+        ],
         "version_set_changes": []
       },
-      "previous_sbom_sha256": "72efda42d90441fc39bd9963002398c1253b779c0e4ea1f09d725c1b7afe3971",
+      "previous_sbom_sha256": "83ea637d76514e2c2646d5dc3b582d96f7151c0fa523eeaeb3510efc445a7623",
       "removed": 0,
-      "sbom_sha256": "83ea637d76514e2c2646d5dc3b582d96f7151c0fa523eeaeb3510efc445a7623"
+      "sbom_sha256": "cfbd56838f9f0342b6ac161225bd93f4bfbbfd09350979e9cbed30a44c368c4f"
     },
-    "scanned_at": "2026-12-20T05:55:00+00:00",
+    "scanned_at": "2026-12-27T05:54:35+00:00",
     "scorecard": {
       "checks": [
-        {
-          "name": "Code-Review",
-          "reason": "Found 7/16 approved changesets -- score normalized to 4",
-          "score": 4
-        },
         {
           "name": "CII-Best-Practices",
           "reason": "badge detected: Passing",
@@ -1354,7 +1452,12 @@
         },
         {
           "name": "CI-Tests",
-          "reason": "20 out of 20 merged PRs checked by a CI test -- score normalized to 10",
+          "reason": "16 out of 16 merged PRs checked by a CI test -- score normalized to 10",
+          "score": 10
+        },
+        {
+          "name": "Code-Review",
+          "reason": "all changesets reviewed",
           "score": 10
         },
         {
@@ -1418,8 +1521,8 @@
           "score": 10
         }
       ],
-      "date": "2026-12-14",
-      "score": 9.2,
+      "date": "2026-12-21",
+      "score": 9.6,
       "source": "openssf-api",
       "version": "v5.7.0"
     },
@@ -1429,5 +1532,5 @@
       "findings": []
     }
   },
-  "updated": "2026-12-20"
+  "updated": "2026-12-27"
 }
